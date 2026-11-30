@@ -8,6 +8,7 @@ import SectionIntro from "@/components/site/SectionIntro";
 import ServiceSchema from "@/components/site/ServiceSchema";
 import { offerList, SCOPE_STEP } from "@/lib/offers";
 import { pageMetadata } from "@/lib/metadata";
+import { OUTSOURCED_SALES } from "@/lib/site";
 
 const TITLE = "GTM Strategy & Revenue Operations — Services and Engagements";
 const DESCRIPTION =
@@ -169,6 +170,30 @@ export default function WhatWeDo() {
               media management ourselves. Where you need them, we plan them and
               manage the specialists who do them.
             </p>
+          </div>
+        </div>
+      </section>
+      <section className="section" id="managed-execution">
+        <div className="container split">
+          <div>
+            <p className="eyebrow">Managed service</p>
+            <h2 className="h2">When you need the commercial work done.</h2>
+          </div>
+          <div>
+            <p className="lead">
+              The engagements above design and run your revenue systems. Some
+              companies also need people to carry out the sales work itself:
+              prospecting, inquiry handling, quotation follow-up and customer
+              reactivation.
+            </p>
+            <p className="muted">
+              {OUTSOURCED_SALES.name} is a managed monthly service that does
+              that work inside your CRM, alongside your team.
+            </p>
+            <Link className="arrow-link" href={OUTSOURCED_SALES.href}>
+              Explore {OUTSOURCED_SALES.name}
+              <Arrow />
+            </Link>
           </div>
         </div>
       </section>

@@ -1,9 +1,22 @@
 "use client";
 
-import React, { useId, useState } from "react";
+import React, { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import Arrow from "@/components/site/Arrow";
 import { SITE } from "@/lib/site";
+
+/**
+ * Optional "interest" field. Keep the values in sync with the hidden homepage
+ * form (app/page.tsx) and public/netlify-forms.html. A link to
+ * /contact?interest=<value> preselects the option.
+ */
+export const INTEREST_OPTIONS = [
+  { value: "diagnostic", label: "Revenue Leak Diagnostic" },
+  { value: "build-run", label: "Build and Run" },
+  { value: "embedded-growth-team", label: "Embedded Growth Team" },
+  { value: "outsourced-sales", label: "Outsourced Sales & Revenue Operations" },
+  { value: "not-sure", label: "Not sure yet" },
+] as const;
 
 interface ContactFormProps {
   /** Show visible field labels instead of screen-reader-only ones. */
@@ -32,10 +45,21 @@ export default function ContactForm({
     website: "",
     message: "",
   });
+  const interestRef = useRef<HTMLSelectElement>(null);
   const [consent, setConsent] = useState(false);
   const [status, setStatus] = useState<
     "idle" | "submitting" | "success" | "error"
   >("idle");
+
+  // Preselect the interest from ?interest=... Read after mount so the page can
+  // stay statically rendered. The select is uncontrolled; the form is replaced
+  // by the success message after sending, so it never needs resetting.
+  useEffect(() => {
+    const wanted = new URLSearchParams(window.location.search).get("interest");
+    const select = interestRef.current;
+    if (select && !select.value && INTEREST_OPTIONS.some((o) => o.value === wanted))
+      select.value = wanted as string;
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -190,6 +214,27 @@ export default function ContactForm({
             setFormData({ ...formData, website: e.target.value })
           }
         />
+      </div>
+
+      <div className="field">
+        <label htmlFor={id("interest")} className={labelClass}>
+          What are you interested in? <span className="muted">(optional)</span>
+        </label>
+        <select
+          id={id("interest")}
+          name="interest"
+          ref={interestRef}
+          defaultValue=""
+        >
+          <option value="">
+            {visibleLabels ? "Choose one" : "What are you interested in?"}
+          </option>
+          {INTEREST_OPTIONS.map((o) => (
+            <option key={o.value} value={o.value}>
+              {o.label}
+            </option>
+          ))}
+        </select>
       </div>
 
       <div className="field">

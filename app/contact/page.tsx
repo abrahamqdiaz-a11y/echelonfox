@@ -1,6 +1,7 @@
 import PageShell from "@/components/site/PageShell";
 import ContactForm from "@/components/ContactForm";
-import { SITE } from "@/lib/site";
+import Link from "next/link";
+import { OUTSOURCED_SALES, SITE } from "@/lib/site";
 import { pageMetadata } from "@/lib/metadata";
 export const metadata = pageMetadata(
   "Book a Revenue Leak Diagnostic",
@@ -58,6 +59,13 @@ export default function Contact() {
                 </a>
               </p>
               <p>
+                Looking for ongoing sales support rather than a project?
+                <br />
+                <Link className="text-link" href={OUTSOURCED_SALES.href}>
+                  {OUTSOURCED_SALES.name}
+                </Link>
+              </p>
+              <p>
                 Or email directly
                 <br />
                 <a className="text-link" href={`mailto:${SITE.email}`}>
@@ -69,8 +77,9 @@ export default function Contact() {
           <div className="contact-panel">
             <h2 className="h3">Start with what you know.</h2>
             <p className="small muted">
-              Tell us how enquiries and orders reach you today. Fields marked
-              required must be completed.
+              Tell us how enquiries and orders reach you today, and choose the
+              service you are interested in if you know. Fields marked required
+              must be completed.
             </p>
             <ContactForm visibleLabels submitLabel="Request a Diagnostic" />
           </div>

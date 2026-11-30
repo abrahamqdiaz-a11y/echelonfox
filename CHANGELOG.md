@@ -1,3 +1,13 @@
+## Outsourced Sales & Revenue Operations (30 November 2026)
+
+- Added a managed monthly service at `/services/outsourced-sales-revenue-operations`, alongside the existing consulting offers. Covers business development, inside sales, RFQ and quotation management, customer account development, revenue operations, and distributor and channel development; the ideal customer profile; three engagement models; a five-step process; a comparison with the Embedded Growth Team and Build, then Run; and FAQs. No prices, guarantees or claimed industry experience.
+- Structured data: Service (three engagement models as offers, no price fields), BreadcrumbList and FAQPage. The organization offer catalog lists the new service.
+- `next.config.ts`: the `/services/:path` catch-all redirect now excludes the new slug. All retired service URLs still 301 to `/what-we-do`.
+- Homepage: new "Strategy is only valuable when someone executes it." section after the two capabilities. Hero, offers and the rest of the page unchanged.
+- Navigation (What We Do dropdown), footer, How It Works, the industry template and Contact now link to the new page.
+- Contact form: optional "What are you interested in?" field (`interest`), synchronised across the component, the hidden homepage form and `public/netlify-forms.html`, and preselected from `?interest=`.
+- Sitemap entry, `llms.txt` entry and extended site, contact and navigation checks.
+
 ## Prices removed (17 November 2026)
 
 - Removed every published price from the site: offer cards, How It Works details, closing call to action, Contact, Our Approach, About, Embedded Growth Team, industry pages, meta descriptions, Open Graph text, JSON-LD offers and `llms.txt`. Offer cards now read "Book a call to scope your project".

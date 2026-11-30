@@ -10,6 +10,7 @@ import { getIndustry, industries } from "@/lib/industries";
 import { getCase } from "@/lib/work-data";
 import { offerList } from "@/lib/offers";
 import { pageMetadata } from "@/lib/metadata";
+import { OUTSOURCED_SALES } from "@/lib/site";
 
 type Params = { slug: string };
 export const dynamicParams = false;
@@ -125,6 +126,25 @@ export default async function IndustryPage({
             title="The same offers, whatever your industry."
           />
           <OfferLadder />
+        </div>
+      </section>
+      <section className="section section--white">
+        <div className="container split">
+          <div>
+            <p className="eyebrow">Ongoing support</p>
+            <h2 className="h2">Need the follow-up done, not only designed?</h2>
+          </div>
+          <div>
+            <p className="lead">
+              Our managed service handles quote follow-up, inquiry
+              qualification, customer reactivation and new account outreach
+              inside your CRM, alongside your sales team.
+            </p>
+            <Link className="arrow-link" href={OUTSOURCED_SALES.href}>
+              Explore {OUTSOURCED_SALES.name}
+              <Arrow />
+            </Link>
+          </div>
         </div>
       </section>
       {related && (

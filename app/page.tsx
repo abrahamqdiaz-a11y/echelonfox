@@ -8,7 +8,7 @@ import SectionIntro from "@/components/site/SectionIntro";
 import OfferLadder from "@/components/site/OfferLadder";
 import { publishedCases } from "@/lib/work-data";
 import { industries } from "@/lib/industries";
-import { SITE } from "@/lib/site";
+import { OUTSOURCED_SALES, SITE } from "@/lib/site";
 import { pageMetadata } from "@/lib/metadata";
 export const metadata = pageMetadata(
   "GTM Strategy & Revenue Operations for B2B Companies",
@@ -69,6 +69,9 @@ export default function Home() {
         <input name="email" type="email" />
         <input name="company" type="text" />
         <input name="website" type="text" />
+        <select name="interest" defaultValue="">
+          <option value="" />
+        </select>
         <textarea name="message" />
         <input name="consent" type="checkbox" />
       </form>
@@ -135,6 +138,39 @@ export default function Home() {
                 Explore RevOps <Arrow />
               </Link>
             </article>
+          </div>
+        </div>
+      </section>
+      <section className="section section--white" id="managed-execution">
+        <div className="container split">
+          <div>
+            <p className="eyebrow">Managed service</p>
+            <h2 className="h2">
+              Strategy is only valuable when someone executes it.
+            </h2>
+          </div>
+          <div>
+            <p className="lead">
+              Not every business needs to build an internal sales department.
+              EchelonFox provides hands-on commercial support, helping companies
+              develop new accounts, manage sales pipelines, follow up on
+              quotations and capture revenue opportunities.
+            </p>
+            <ul className="check-list">
+              <li>Business development and new account outreach</li>
+              <li>Inside sales and inquiry qualification</li>
+              <li>RFQ tracking and quotation follow-up</li>
+              <li>Dormant customer reactivation</li>
+              <li>CRM and pipeline management</li>
+            </ul>
+            <Link
+              className="arrow-link"
+              href={OUTSOURCED_SALES.href}
+              style={{ marginTop: "1.75rem" }}
+            >
+              Explore {OUTSOURCED_SALES.name}
+              <Arrow />
+            </Link>
           </div>
         </div>
       </section>

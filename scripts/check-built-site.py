@@ -39,7 +39,7 @@ class Page(HTMLParser):
         if tag == 'link' and d.get('rel') == 'canonical': self.canonical = d['href']
         if tag == 'a' and 'href' in d: self.links.append(d['href'])
         if 'id' in d: self.ids.add(d['id'])
-        if tag in ('input', 'textarea') and 'name' in d: self.fields.add(d['name'])
+        if tag in ('input', 'textarea', 'select') and 'name' in d: self.fields.add(d['name'])
         if tag == 'script' and d.get('type') == 'application/ld+json': self.schema = ''
         if tag in ('script', 'style', 'template'): self.skip += 1
         for key in ('alt', 'title', 'aria-label', 'placeholder'):
@@ -65,6 +65,7 @@ sitemap = ET.fromstring((BUILT / 'sitemap.xml.body').read_text())
 paths = [urlparse(e.text).path or '/' for e in sitemap.findall('.//{*}loc')]
 pages = {path: Page(file_for(path).read_text()) for path in paths}
 errors = []
+OUTSOURCED = '/services/outsourced-sales-revenue-operations'
 def check(condition, message):
     if not condition: errors.append(message)
 
@@ -99,7 +100,7 @@ for path, page in pages.items():
 check(len({p.title for p in pages.values()}) == len(pages), 'Duplicate page titles')
 check(len({p.meta['description'] for p in pages.values()}) == len(pages), 'Duplicate descriptions')
 check(len(paths) == len(set(paths)), 'Duplicate sitemap entries')
-expected = {'name', 'email', 'company', 'website', 'message', 'consent', 'bot-field'}
+expected = {'name', 'email', 'company', 'website', 'interest', 'message', 'consent', 'bot-field'}
 static_form = Page((ROOT / 'public/netlify-forms.html').read_text())
 for path in ['/', '/contact']:
     check(expected <= pages[path].fields, f'{path}: missing form fields {expected-pages[path].fields}')
@@ -110,9 +111,9 @@ check(subscribe.canonical == BASE+'/subscribe', 'Subscription canonical mismatch
 check('noindex' in subscribe.meta.get('robots', ''), 'Subscription must remain noindex')
 check('/work/beauty-barber-supply-wholesaler' not in paths, 'Unpublished case exposed')
 for path in paths:
-    if path in ('/what-we-do', '/embedded-growth-team') or path.startswith('/industries/'):
+    if path in ('/what-we-do', '/embedded-growth-team', OUTSOURCED) or path.startswith('/industries/'):
         check(any(s.get('@type') == 'Service' for s in pages[path].schemas), f'{path}: missing Service schema')
-    check(not path.startswith('/services'), f'{path}: retired service page in sitemap')
+    check(path == OUTSOURCED or not path.startswith('/services'), f'{path}: retired service page in sitemap')
 
 # Every public page ends with the same single call to action.
 for path, page in pages.items():
@@ -162,6 +163,12 @@ config = (ROOT / 'next.config.ts').read_text()
 for slug in ['commercial-diagnosis', 'customer-acquisition', 'sales-process-crm', 'technology-operations', 'ai-automation', 'websites-digital-infrastructure', 'ai-strategy', 'ai-assistants', 'ai-adoption']:
     check(f'"{slug}"' in config, f'missing redirect for /services/{slug}')
 check('moved("/services", "/what-we-do")' in config, 'missing /services redirect')
+check('(?!outsourced-sales-revenue-operations' in config, '/services catch-all must exclude the live outsourced sales page')
+check(OUTSOURCED in paths, 'Outsourced sales page missing from sitemap')
+for path in ['/', '/what-we-do', '/contact', '/industries/industrial-manufacturers-distributors']:
+    check(any(urlparse(h).path == OUTSOURCED for h in pages[path].links), f'{path}: no link to the outsourced sales page')
+check(any(s.get('@type') == 'FAQPage' for s in pages[OUTSOURCED].schemas), 'Outsourced sales page: missing FAQ schema')
+check('\u2014' not in ' '.join(pages[OUTSOURCED].text) + pages[OUTSOURCED].title, 'Outsourced sales page: em dash in copy')
 
 css = (ROOT / 'app/globals.css').read_text()
 check('prefers-reduced-motion' in css, 'Missing reduced-motion handling')

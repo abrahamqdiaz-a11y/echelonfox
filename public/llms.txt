@@ -11,6 +11,10 @@ Every engagement starts with the Diagnostic. After it, a client takes one of two
 - [Run](https://echelonfox.com/what-we-do#run) (path A): Three-month minimum, then monthly. We operate what we built, make a fixed number of changes each month and report one revenue number weekly against the starting baseline.
 - [Embedded Growth Team](https://echelonfox.com/embedded-growth-team) (path B): Six-month minimum. A part-time head of growth plus our technical team, working inside the client's business.
 
+## Managed service
+
+- [Outsourced Sales & Revenue Operations](https://echelonfox.com/services/outsourced-sales-revenue-operations): A managed monthly engagement in which EchelonFox carries out defined commercial activities for established B2B companies (typically privately owned, roughly 20 to 100 employees): business development, inside sales, RFQ and quotation follow-up, customer reactivation and account development, CRM and pipeline management, and distributor and channel development. Work happens inside the client's CRM and systems. Engagement models: Business Development Support, Inside Sales Support and Managed Revenue Operations. No published prices and no guaranteed appointment, sales or revenue numbers.
+
 ## Pages
 
 - [How It Works](https://echelonfox.com/what-we-do): What each offer includes and excludes, how long it takes, how to start and the number it moves.

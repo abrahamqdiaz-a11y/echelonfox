@@ -89,7 +89,7 @@ async function send() {
   for (const name of ["name", "email", "message"])
     assert(document.querySelector(`[name="${name}"]`).required);
   assert(!document.querySelector('[name="website"]').required);
-  for (const field of document.querySelectorAll(".field input,.field textarea"))
+  for (const field of document.querySelectorAll(".field input,.field select,.field textarea"))
     assert(document.querySelector(`label[for="${field.id}"]`));
   await act(async () => fill());
   await send();
@@ -102,6 +102,8 @@ async function send() {
   assert.equal(data.get("form-name"), "contact");
   assert.equal(data.get("message"), "Our enquiries need clearer follow-up.");
   assert.equal(data.get("consent"), "on");
+  assert.equal(data.get("interest"), "", "interest is optional and blank by default");
+  assert(!document.querySelector('[name="interest"]'), "form replaced by success state");
   mode = "error";
   await render("error");
   await act(async () => fill());
@@ -118,9 +120,17 @@ async function send() {
   await send();
   assert(document.body.textContent.includes("Please try again"));
   assert(document.querySelector('a[href="mailto:abe.quinn@echelonfox.com"]'));
+  // ?interest= preselects a known option and ignores unknown values.
+  dom.reconfigure({ url: "https://example.test/contact?interest=outsourced-sales" });
+  await render("prefill");
+  assert.equal(document.querySelector('[name="interest"]').value, "outsourced-sales");
+  assert(!document.querySelector('[name="interest"]').required);
+  dom.reconfigure({ url: "https://example.test/contact?interest=bogus" });
+  await render("prefill-unknown");
+  assert.equal(document.querySelector('[name="interest"]').value, "");
   await act(async () => rootNode.unmount());
   console.log(
-    "PASS: contact payload, field labels, consent and honeypot, success, HTTP error and network error; no external submissions sent.",
+    "PASS: contact payload, field labels, optional interest and ?interest= preselection, consent and honeypot, success, HTTP error and network error; no external submissions sent.",
   );
 })().catch((e) => {
   console.error(e);
