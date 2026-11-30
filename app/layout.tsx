@@ -5,7 +5,7 @@ import Motion from "@/components/site/Motion";
 import { offerList } from "@/lib/offers";
 import { offerSchema } from "@/components/site/ServiceSchema";
 import CookieConsent from "@/components/CookieConsent";
-import { SITE } from "@/lib/site";
+import { OUTSOURCED_SALES, SITE } from "@/lib/site";
 const instrumentSans = Instrument_Sans({
   subsets: ["latin"],
   variable: "--font-instrument-sans",
@@ -90,14 +90,17 @@ const organizationSchema = {
   hasOfferCatalog: {
     "@type": "OfferCatalog",
     name: "Go-to-market strategy and revenue operations",
-    itemListElement: offerList.map((o) =>
-      offerSchema(
-        o,
-        o.id === "embedded-growth-team"
-          ? `${SITE.url}/embedded-growth-team`
-          : `${SITE.url}/what-we-do#${o.id}`,
+    itemListElement: [
+      ...offerList.map((o) =>
+        offerSchema(
+          o,
+          o.id === "embedded-growth-team"
+            ? `${SITE.url}/embedded-growth-team`
+            : `${SITE.url}/what-we-do#${o.id}`,
+        ),
       ),
-    ),
+      offerSchema(OUTSOURCED_SALES, `${SITE.url}${OUTSOURCED_SALES.href}`),
+    ],
   },
 };
 

@@ -2,7 +2,9 @@
 
 ## Passing checks
 
-Updated for the revenue operations positioning on 14 November 2026.
+Updated for the revenue operations positioning on 14 November 2026, and for the Outsourced Sales & Revenue Operations page on 30 November 2026 (16 sitemap pages; the new page returns 200 on a local production server while every other `/services/*` URL still returns 301 to `/what-we-do`; screenshots at 1440px and iPhone 13 widths show no horizontal overflow).
+
+Known pre-existing failure: the "Unexpected decorative gradient" check fails because `app/globals.css` already contained gradients before this change. All other checks pass.
 
 - Next.js production build and TypeScript compilation.
 - All 15 sitemap pages: one H1, unique title and description, self-canonical, correct Open Graph URL, page-specific social metadata and valid JSON-LD.

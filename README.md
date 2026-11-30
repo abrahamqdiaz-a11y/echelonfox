@@ -17,6 +17,7 @@ Production remains hosted on Netlify. Contact submissions depend on Netlify Form
 - Revenue Operations improves the handoffs, CRM, quoting, follow-up and retention systems that deliver the strategy.
 - Revenue leakage remains the core entry problem, and all scopes remain in `lib/offers.ts`. Prices are not published anywhere on the site; offer cards show the booking step "Book a call to scope your project" (`SCOPE_STEP`).
 - Capability anchors on `/what-we-do` are `#gtm-strategy` and `#revenue-operations`.
+- Outsourced Sales & Revenue Operations is a separate managed monthly service at `/services/outsourced-sales-revenue-operations`, for clients who need commercial execution (prospecting, inquiry handling, quote follow-up, reactivation, CRM upkeep) rather than consulting alone. It is not a rung of the offer ladder. Its name, URL and summary live in `OUTSOURCED_SALES` in `lib/site.ts`. The `/services/:path` catch-all redirect in `next.config.ts` excludes this one slug; keep that exclusion if the redirect rules change. Its copy is written in American English at the owner's request.
 
 ## Design system
 
@@ -49,7 +50,7 @@ The site checks require Python 3 and the development dependencies. They inspect 
 
 ## Preservation rules
 
-The contact form is named `contact`. Keep its fields synchronised in `components/ContactForm.tsx`, the hidden form in `app/page.tsx`, and `public/netlify-forms.html`. Preserve the POST destination `/netlify-forms.html`, consent and honeypot. Netlify notification settings must be checked in the hosting account.
+The contact form is named `contact`. It includes an optional `interest` select whose values (`INTEREST_OPTIONS` in `components/ContactForm.tsx`) can be preselected with `/contact?interest=<value>`. Keep its fields synchronised in `components/ContactForm.tsx`, the hidden form in `app/page.tsx`, and `public/netlify-forms.html`. Preserve the POST destination `/netlify-forms.html`, consent and honeypot. Netlify notification settings must be checked in the hosting account.
 
 Keep campaign administration, subscription, global opt-out handling and legacy email links working. The redesign does not change the Supabase schema or email-delivery implementation.
 

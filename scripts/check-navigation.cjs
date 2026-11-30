@@ -102,11 +102,17 @@ const rootNode = createRoot(document.getElementById("app"));
   for (const href of [
     "/what-we-do",
     "/embedded-growth-team",
+    "/services/outsourced-sales-revenue-operations",
     "/industries/industrial-manufacturers-distributors",
   ]) {
     assert(document.querySelector(`.nav-dropdown__panel a[href="${href}"]`), href);
   }
-  assert(!document.querySelector('a[href^="/services"]'), "no retired service links");
+  assert(
+    !document.querySelector(
+      'a[href^="/services"]:not([href="/services/outsourced-sales-revenue-operations"])',
+    ),
+    "no retired service links",
+  );
   // Opening one dropdown closes the other.
   dropdowns[0].open = true;
   dropdowns[1].open = true;
@@ -114,6 +120,9 @@ const rootNode = createRoot(document.getElementById("app"));
   assert(!dropdowns[0].open && dropdowns[1].open);
   dropdowns[1].open = false;
   // A child page marks its group as current.
+  pathname = "/services/outsourced-sales-revenue-operations";
+  await act(async () => rootNode.render(React.createElement(Header)));
+  assert(dropdowns[0].querySelector("summary").classList.contains("is-current"));
   pathname = "/embedded-growth-team";
   await act(async () => rootNode.render(React.createElement(Header)));
   assert(dropdowns[0].querySelector("summary").classList.contains("is-current"));

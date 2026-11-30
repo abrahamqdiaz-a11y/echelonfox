@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { offerList, PRIMARY_CTA } from "@/lib/offers";
 import { industries } from "@/lib/industries";
-import { SITE } from "@/lib/site";
+import { OUTSOURCED_SALES, SITE } from "@/lib/site";
 import Arrow from "./Arrow";
 import Wordmark from "./Wordmark";
 export default function Footer() {
@@ -46,6 +46,9 @@ export default function Footer() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link href={OUTSOURCED_SALES.href}>{OUTSOURCED_SALES.name}</Link>
+              </li>
               {industries.map((i) => (
                 <li key={i.slug}>
                   <Link href={`/industries/${i.slug}`}>{i.name}</Link>

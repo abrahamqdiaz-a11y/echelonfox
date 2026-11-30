@@ -5,6 +5,7 @@ import { publishedCases } from "@/lib/work-data";
 const BASE = "https://echelonfox.com";
 const REPOSITION = "2026-11-14";
 const REDESIGN = "2026-11-11";
+const OUTSOURCED_SALES_LAUNCH = "2026-11-30";
 
 type Entry = {
   path: string;
@@ -14,7 +15,7 @@ type Entry = {
 };
 
 const entries: Entry[] = [
-  { path: "", lastModified: REPOSITION, changeFrequency: "monthly", priority: 1 },
+  { path: "", lastModified: OUTSOURCED_SALES_LAUNCH, changeFrequency: "monthly", priority: 1 },
   {
     path: "/contact",
     lastModified: REPOSITION,
@@ -25,13 +26,19 @@ const entries: Entry[] = [
   // Offers
   {
     path: "/what-we-do",
-    lastModified: REPOSITION,
+    lastModified: OUTSOURCED_SALES_LAUNCH,
     changeFrequency: "monthly",
     priority: 0.9,
   },
   {
     path: "/embedded-growth-team",
     lastModified: REPOSITION,
+    changeFrequency: "monthly",
+    priority: 0.8,
+  },
+  {
+    path: "/services/outsourced-sales-revenue-operations",
+    lastModified: OUTSOURCED_SALES_LAUNCH,
     changeFrequency: "monthly",
     priority: 0.8,
   },

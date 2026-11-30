@@ -52,8 +52,9 @@ const nextConfig: NextConfig = {
       moved("/services", "/what-we-do"),
       ...retiredServices.map((s) => moved(`/services/${s}`, "/what-we-do")),
       ...olderServices.map((s) => moved(`/services/${s}`, "/what-we-do")),
-      // Anything else under /services that was ever linked.
-      moved("/services/:path*", "/what-we-do"),
+      // Anything else under /services that was ever linked, except the live
+      // Outsourced Sales & Revenue Operations page (added 30 Nov 2026).
+      moved("/services/:path((?!outsourced-sales-revenue-operations/?$).*)", "/what-we-do"),
       moved("/websites", "/what-we-do"),
       moved("/ai-agents", "/what-we-do"),
 

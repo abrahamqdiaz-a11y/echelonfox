@@ -1387,6 +1387,7 @@ summary {
   display: block;
 }
 .field input,
+.field select,
 .field textarea {
   width: 100%;
   border: 1px solid #cbd5e1;
@@ -1402,6 +1403,7 @@ summary {
   min-height: 150px;
 }
 .field input:focus,
+.field select:focus,
 .field textarea:focus {
   outline: 2px solid var(--ink);
   outline-offset: 2px;
