@@ -83,43 +83,36 @@ const rootNode = createRoot(document.getElementById("app"));
   assert(!details.open);
   await act(async () => toggle.click());
   assert(!mobile.hidden);
-  pathname = "/our-approach";
+  pathname = "/pricing";
   await act(async () => rootNode.render(React.createElement(Header)));
   assert(mobile.hidden);
   assert.equal(
     document
       .querySelector('.site-nav a[aria-current="page"]')
       .getAttribute("href"),
-    "/our-approach",
+    "/pricing",
   );
   assert(document.querySelector('.skip-link[href="#main"]'));
   const dropdowns = document.querySelectorAll(".nav-dropdown");
-  assert.equal(dropdowns.length, 2, "What We Do and Industries dropdowns");
-  assert.equal(
-    dropdowns[0].querySelector("summary").textContent.trim().split(" ")[0],
-    "What",
-  );
-  for (const href of [
-    "/what-we-do",
-    "/embedded-growth-team",
-    "/industries/industrial-manufacturers-distributors",
-  ]) {
+  assert.equal(dropdowns.length, 1, "What’s included dropdown");
+  assert(dropdowns[0].querySelector("summary").textContent.startsWith("What"));
+  const panelLinks = dropdowns[0].querySelectorAll(".nav-dropdown__panel a");
+  assert.equal(panelLinks.length, 13, "overview plus 12 services");
+  for (const href of ["/whats-included", "/whats-included/growth-strategy", "/whats-included/ai-search"]) {
     assert(document.querySelector(`.nav-dropdown__panel a[href="${href}"]`), href);
   }
-  assert(!document.querySelector('a[href^="/services"]'), "no retired service links");
-  // Opening one dropdown closes the other.
-  dropdowns[0].open = true;
-  dropdowns[1].open = true;
-  await act(async () => dropdowns[1].dispatchEvent(new window.Event("toggle")));
-  assert(!dropdowns[0].open && dropdowns[1].open);
-  dropdowns[1].open = false;
-  // A child page marks its group as current.
-  pathname = "/embedded-growth-team";
+  const labels = [...document.querySelectorAll(".site-nav > ul > li")].map((li) => li.textContent.trim());
+  for (const label of ["Pricing", "Results", "Workshops", "Resources", "Tools", "Newsletter", "Book a call"]) {
+    assert(labels.includes(label), label);
+  }
+  assert(document.querySelector('.site-nav a.btn[href="/contact"]'), "Book a call button");
+  // A service page marks its group as current.
+  pathname = "/whats-included/seo";
   await act(async () => rootNode.render(React.createElement(Header)));
   assert(dropdowns[0].querySelector("summary").classList.contains("is-current"));
   await act(async () => rootNode.unmount());
   console.log(
-    "PASS: mobile toggle, Escape and focus return, desktop dropdown dismissal, route-change reset, current page, dropdown groups and offer/industry links.",
+    "PASS: mobile toggle, Escape and focus return, desktop dropdown dismissal, route-change reset, current page, the What’s included dropdown, all nav items and the Book a call button.",
   );
 })().catch((e) => {
   console.error(e);

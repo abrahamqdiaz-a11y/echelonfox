@@ -1,110 +1,43 @@
 import type { MetadataRoute } from "next";
-import { industries } from "@/lib/industries";
-import { publishedCases } from "@/lib/work-data";
+import { services, adChannels } from "@/lib/services";
+import { articles } from "@/lib/articles";
+import { workshops } from "@/lib/workshops";
 
 const BASE = "https://echelonfox.com";
-const REPOSITION = "2026-11-14";
-const REDESIGN = "2026-11-11";
+const REDESIGN = "2026-12-15";
 
-type Entry = {
-  path: string;
-  lastModified: string;
-  changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"];
-  priority: number;
-};
+type Entry = [path: string, priority: number, changeFrequency?: MetadataRoute.Sitemap[number]["changeFrequency"], lastModified?: string];
 
 const entries: Entry[] = [
-  { path: "", lastModified: REPOSITION, changeFrequency: "monthly", priority: 1 },
-  {
-    path: "/contact",
-    lastModified: REPOSITION,
-    changeFrequency: "monthly",
-    priority: 0.9,
-  },
-
-  // Offers
-  {
-    path: "/what-we-do",
-    lastModified: REPOSITION,
-    changeFrequency: "monthly",
-    priority: 0.9,
-  },
-  {
-    path: "/embedded-growth-team",
-    lastModified: REPOSITION,
-    changeFrequency: "monthly",
-    priority: 0.8,
-  },
-
-  // Industries
-  ...industries.map((i) => ({
-    path: `/industries/${i.slug}`,
-    lastModified: REPOSITION,
-    changeFrequency: "monthly" as const,
-    priority: 0.8,
-  })),
-
-  {
-    path: "/our-approach",
-    lastModified: REPOSITION,
-    changeFrequency: "monthly",
-    priority: 0.7,
-  },
-  {
-    path: "/about",
-    lastModified: REPOSITION,
-    changeFrequency: "monthly",
-    priority: 0.7,
-  },
-
-  // Work
-  {
-    path: "/work",
-    lastModified: REPOSITION,
-    changeFrequency: "monthly",
-    priority: 0.7,
-  },
-  ...publishedCases.map((c) => ({
-    path: `/work/${c.slug}`,
-    lastModified: REPOSITION,
-    changeFrequency: "yearly" as const,
-    priority: 0.6,
-  })),
-
-  // Insights
-  {
-    path: "/insights",
-    lastModified: REPOSITION,
-    changeFrequency: "monthly",
-    priority: 0.5,
-  },
-  {
-    path: "/insights/search-visibility-for-insurance-agencies",
-    lastModified: REPOSITION,
-    changeFrequency: "yearly",
-    priority: 0.5,
-  },
-
-  // Legal
-  {
-    path: "/privacy",
-    lastModified: REDESIGN,
-    changeFrequency: "yearly",
-    priority: 0.3,
-  },
-  {
-    path: "/terms",
-    lastModified: "2026-06-15",
-    changeFrequency: "yearly",
-    priority: 0.3,
-  },
+  ["", 1],
+  ["/whats-included", 0.9],
+  ...services.map((s): Entry => [`/whats-included/${s.slug}`, 0.8]),
+  ...adChannels.map((s): Entry => [`/whats-included/paid-ads/${s.slug}`, 0.7]),
+  ["/pricing", 0.9],
+  ["/try-one-task", 0.7],
+  ["/results", 0.7],
+  ["/workshops", 0.6],
+  ...workshops.map((w): Entry => [`/workshops/${w.slug}`, 0.6]),
+  ["/resources", 0.6, "weekly"],
+  ...articles.map((a): Entry => [`/resources/${a.slug}`, 0.5, "yearly", a.date]),
+  ["/resources/search-visibility-for-insurance-agencies", 0.5, "yearly", "2026-09-23"],
+  ["/fractional-cmo", 0.6],
+  ["/fractional-cmo/cost", 0.6],
+  ["/fractional-cmo/first-90-days", 0.6],
+  ["/tools", 0.5],
+  ["/tools/ai-search-check", 0.7],
+  ["/nonprofits", 0.6],
+  ["/newsletter", 0.5],
+  ["/contact", 0.9],
+  ["/privacy", 0.3, "yearly"],
+  ["/terms", 0.3, "yearly", "2026-06-15"],
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return entries.map((entry) => ({
-    url: `${BASE}${entry.path}`,
-    lastModified: new Date(entry.lastModified),
-    changeFrequency: entry.changeFrequency,
-    priority: entry.priority,
+  return entries.map(([path, priority, changeFrequency = "monthly", lastModified = REDESIGN]) => ({
+    url: `${BASE}${path}`,
+    lastModified: new Date(lastModified),
+    changeFrequency,
+    priority,
   }));
 }

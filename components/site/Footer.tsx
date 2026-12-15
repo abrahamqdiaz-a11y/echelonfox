@@ -1,105 +1,86 @@
 import Link from "next/link";
-import { offerList, PRIMARY_CTA } from "@/lib/offers";
-import { industries } from "@/lib/industries";
-import { SITE } from "@/lib/site";
-import Arrow from "./Arrow";
+import { services } from "@/lib/services";
+import { BOOK_CALL, SITE } from "@/lib/site";
 import Wordmark from "./Wordmark";
+import { Campfire, Stars } from "./art";
+
+const columns: { title: string; links: [string, string][] }[] = [
+  {
+    title: "What we do",
+    links: [["All 12 services", "/whats-included"], ...services.slice(0, 6).map((s) => [s.name, `/whats-included/${s.slug}`] as [string, string])],
+  },
+  {
+    title: "…and more",
+    links: services.slice(6).map((s) => [s.name, `/whats-included/${s.slug}`] as [string, string]),
+  },
+  {
+    title: "Around camp",
+    links: [
+      ["Pricing", "/pricing"],
+      ["Try us for one task", "/try-one-task"],
+      ["Results", "/results"],
+      ["Workshops", "/workshops"],
+      ["Nonprofit marketing", "/nonprofits"],
+      ["Contact", "/contact"],
+    ],
+  },
+  {
+    title: "Reading by the fire",
+    links: [
+      ["Resources", "/resources"],
+      ["Fractional CMO guide", "/fractional-cmo"],
+      ["What a fractional CMO costs", "/fractional-cmo/cost"],
+      ["The first 90 days", "/fractional-cmo/first-90-days"],
+      ["Free AI search check", "/tools/ai-search-check"],
+      ["Field Notes newsletter", "/newsletter"],
+    ],
+  },
+];
+
 export default function Footer() {
   return (
-    <footer className="site-footer">
+    <footer className="site-footer on-dark">
+      <Stars className="footer-sky" count={40} seed={11} />
       <div className="container">
         <div className="footer-top">
-          <Link className="brand" href="/" aria-label="EchelonFox, home">
-            <Wordmark />
-          </Link>
-          <p>{SITE.tagline}</p>
-          <Link className="arrow-link" href={PRIMARY_CTA.href}>
-            {PRIMARY_CTA.label} <Arrow />
-          </Link>
+          <div>
+            <Link className="brand" href="/" aria-label="EchelonFox, home">
+              <Wordmark inverse />
+            </Link>
+            <h2 style={{ marginTop: "1.5rem" }}>Pull up a log. Tell us what you’re working on.</h2>
+            <div className="btn-row">
+              <Link className="btn" href={BOOK_CALL.href}>
+                {BOOK_CALL.label}
+              </Link>
+              <a className="text-link" href={`mailto:${SITE.email}`}>
+                {SITE.email}
+              </a>
+            </div>
+          </div>
+          <Campfire />
         </div>
-        <div className="site-footer__grid">
-          <div>
-            <p className="footer-statement">
-              Go-to-market strategy
-              <br />
-              and revenue operations,
-              <br />
-              working as one.
-            </p>
-            <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
-          </div>
-          <div>
-            <h2 className="label">What we do</h2>
-            <ul>
-              <li><Link href="/what-we-do#gtm-strategy">GTM Strategy</Link></li>
-              <li><Link href="/what-we-do#revenue-operations">Revenue Operations</Link></li>
-              {offerList.map((o) => (
-                <li key={o.id}>
-                  <Link
-                    href={
-                      o.id === "embedded-growth-team"
-                        ? "/embedded-growth-team"
-                        : `/what-we-do#${o.id}`
-                    }
-                  >
-                    {o.name}
-                  </Link>
-                </li>
-              ))}
-              {industries.map((i) => (
-                <li key={i.slug}>
-                  <Link href={`/industries/${i.slug}`}>{i.name}</Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <h2 className="label">Explore</h2>
-            <ul>
-              {[
-                ["How It Works", "/what-we-do"],
-                ["Our Approach", "/our-approach"],
-                ["Selected Work", "/work"],
-                ["About", "/about"],
-                ["Insights", "/insights"],
-                ["Contact", "/contact"],
-              ].map(([label, href]) => (
-                <li key={href}>
-                  <Link href={href}>{label}</Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <h2 className="label">Connect</h2>
-            <ul>
-              <li>
-                <a
-                  href={SITE.bookingUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Book a call
-                  <span className="sr-only"> (opens in a new tab)</span>
-                </a>
-              </li>
-              <li>
-                <a
-                  href={SITE.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  LinkedIn<span className="sr-only"> (opens in a new tab)</span>
-                </a>
-              </li>
-            </ul>
-          </div>
+        <div className="footer-grid">
+          {columns.map((col) => (
+            <div key={col.title}>
+              <h3>{col.title}</h3>
+              <ul>
+                {col.links.map(([label, href]) => (
+                  <li key={href}>
+                    <Link href={href}>{label}</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
-        <div className="site-footer__base">
-          <p>© {new Date().getFullYear()} EchelonFox. All rights reserved.</p>
+        <div className="footer-base">
+          <p style={{ margin: 0 }}>© {new Date().getFullYear()} EchelonFox. Drawn by hand, sent from the woods.</p>
           <div>
-            <Link href="/privacy">Privacy Policy</Link>
-            <Link href="/terms">Terms of Service</Link>
+            <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer">
+              LinkedIn<span className="sr-only"> (opens in a new tab)</span>
+            </a>
+            <Link href="/privacy">Privacy</Link>
+            <Link href="/terms">Terms</Link>
           </div>
         </div>
       </div>

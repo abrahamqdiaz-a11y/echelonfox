@@ -1,3 +1,16 @@
+# "Field notes from a fox" redesign (15 December 2026)
+
+- Rebuilt the site as a multi-page marketing-team site with a quirky, handmade look: deep navy, fox orange, warm cream, moss green and pastels; Bricolage Grotesque, Figtree and Caveat; paper grain, soft shadows, small hover wiggles and full reduced-motion support.
+- New homepage in twelve sections: hero with brush-stroke fox tail and hand-circled words, a postcard note from Abe, 12 notebook service cards, an interactive fit checklist that walks a fox along a trail, before and after, client quotes (hidden until real ones exist), a trail-pass pricing ticket at $3,450 a month, four map-pin steps, FAQs, closing call to action, Field Notes signup and a campfire night-sky footer.
+- New navigation: What’s included dropdown, Pricing, Results, Workshops, Resources, Tools, Newsletter and an orange Book a call button, in a floating rounded bar.
+- New pages: What’s included plus 12 service pages and Google, Reddit and ChatGPT ads pages; Pricing; Results; Workshops (sales, and AI for teams); Resources with topic filters and 10 new articles; the fractional CMO guide, cost and first 90 days; Tools with a free AI search check; Try us for one task; Nonprofit marketing; Newsletter; Contact.
+- Prices are public again: one plan, $3,450 a month, month to month, software and ad spend extra.
+- Retired /what-we-do, /embedded-growth-team, /industries, /our-approach, /about, /work and /insights with 301 redirects. The insurance search guide moved to /resources.
+- Privacy policy updated for newsletter sign-ups and the in-browser AI search check. Terms unchanged.
+- Site checks rewritten for the new structure. No production deployment performed.
+
+---
+
 ## Prices removed (17 November 2026)
 
 - Removed every published price from the site: offer cards, How It Works details, closing call to action, Contact, Our Approach, About, Embedded Growth Team, industry pages, meta descriptions, Open Graph text, JSON-LD offers and `llms.txt`. Offer cards now read "Book a call to scope your project".

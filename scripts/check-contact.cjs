@@ -94,7 +94,7 @@ async function send() {
   await act(async () => fill());
   await send();
   assert(document.querySelector('[role="status"]'));
-  assert(document.body.textContent.includes("your message is in"));
+  assert(document.body.textContent.includes("your note has landed"));
   assert.equal(calls[0].url, "/netlify-forms.html");
   assert.equal(calls[0].init.method, "POST");
   const data = new URLSearchParams(calls[0].init.body);

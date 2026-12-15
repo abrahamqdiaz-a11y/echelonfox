@@ -1,34 +1,15 @@
 # Redesign validation
 
+Updated for the "field notes from a fox" redesign on 15 December 2026.
+
 ## Passing checks
 
-Updated for the revenue operations positioning on 14 November 2026.
-
 - Next.js production build and TypeScript compilation.
-- All 15 sitemap pages: one H1, unique title and description, self-canonical, correct Open Graph URL, page-specific social metadata and valid JSON-LD.
-- Internal page destinations, fragment targets, skip-link targets and unpublished-case exclusion.
-- Service schema on How It Works, Embedded Growth Team and each industry page; offers carry no price, currency or price-specification fields.
-- Every public page except Contact and the legal pages ends with exactly one closing call to action.
-- Copy-rule check: no "owner-led", "leverage", "unlock", "synergy", retired tagline or retired brand names in public pages.
-- No price text in any sitemap page (visible text, title, meta and Open Graph tags, JSON-LD) or `llms.txt`; booking step present on the homepage offer cards; redirect rules present for every retired service URL.
-- 301 redirects confirmed against a local production server for `/services`, all nine former service pages, older service URLs, `/websites`, `/ai-agents`, `/pricing`, `/ecommerce`, `/saas` and `/industries`.
-- Contact field parity across the hidden homepage form, rendered component and static Netlify definition.
-- Contact component: labels, required fields, optional website, consent and honeypot, encoded payload, success, non-OK response and network failure. Fetch is mocked; no external submission is sent.
-- Navigation component: mobile disclosure, Escape, focus return, desktop disclosure dismissal, route-change reset, current-page indication, both dropdown groups (one open at a time) and offer and industry destinations.
-- Subscription canonical/noindex and static form-definition noindex.
-- One-time motion: intersection handling, live reduced-motion preference changes and cleanup of observers/timers.
-- Local image references, dimensions and alternative-text attributes in generated HTML.
-- Reduced-motion rule and absence of decorative gradients.
-- API, Supabase helpers, database and drip function, middleware and redirect configuration unchanged.
+- `npm run test:site` across all 45 sitemap pages: one H1, unique titles and descriptions, self-canonicals, Open Graph and social metadata, valid JSON-LD, internal links and anchors, Service schema and a Book a call link on every service page, exactly one closing call to action per page (except Contact and legal), banned-phrase check, the only price shown is $3,450, the quotes section is hidden while `lib/testimonials.ts` is empty, redirects present for retired URLs, contact and newsletter form definitions, reduced-motion rule.
+- Contact form, navigation (What’s included dropdown with 13 links, every nav item, Book a call) and motion component tests in JSDOM.
+- ESLint is clean for every new and changed file. Lint errors that remain are in the admin pages and the Node test scripts, and predate this change.
+- Headless Chromium at 1440px and 390px: no horizontal overflow and no console errors on the homepage, a service page, Pricing, Resources, a workshop page, the paid ads page and the AI search check. The fit checklist moves the fox and updates its verdict. Resource filters update the list and the URL. The AI search check scores answers. With reduced motion on, animations are switched off.
 
-Run `npm run build && npm run test:site` to repeat the automated checks.
+## Not verified
 
-## Remaining verification
-
-Headless Chromium screenshots of the homepage, How It Works, Embedded Growth Team and the industry page were reviewed at 1440px desktop and iPhone 13 widths, with no horizontal overflow. Real keyboard traversal, screen-reader behaviour, other browsers and Core Web Vitals remain unverified.
-
-No Netlify, Supabase, Resend or calendar credentials were available in this executor. Live notifications, delivery, authenticated administration, subscription sending, scheduled email execution and booking completion were not exercised. Use an agreed test recipient and a safe preview environment before production approval.
-
-The existing `middleware` convention generates a Next.js deprecation warning. It is retained to avoid changing authentication infrastructure within the redesign.
-
-No production deployment has been made. Netlify form discovery and notification delivery need confirmation in the intended hosting environment. Production deployment requires separate approval.
+Real keyboard traversal, screen readers, other browsers and Core Web Vitals. Netlify form delivery, newsletter delivery, Supabase and booking were not exercised: no credentials were available here. No production deployment has been made.

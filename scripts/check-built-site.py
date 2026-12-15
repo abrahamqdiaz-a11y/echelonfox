@@ -109,63 +109,50 @@ subscribe = Page(file_for('/subscribe').read_text())
 check(subscribe.canonical == BASE+'/subscribe', 'Subscription canonical mismatch')
 check('noindex' in subscribe.meta.get('robots', ''), 'Subscription must remain noindex')
 check('/work/beauty-barber-supply-wholesaler' not in paths, 'Unpublished case exposed')
+# Service, ad-channel and article pages carry their own structured data.
 for path in paths:
-    if path in ('/what-we-do', '/embedded-growth-team') or path.startswith('/industries/'):
+    if path.startswith('/whats-included/'):
         check(any(s.get('@type') == 'Service' for s in pages[path].schemas), f'{path}: missing Service schema')
-    check(not path.startswith('/services'), f'{path}: retired service page in sitemap')
+        check('/contact' in pages[path].links, f'{path}: missing Book a call button')
+    check(not (path.startswith(('/services', '/insights', '/what-we-do')) or path == '/work' or path.startswith('/work/')), f'{path}: retired URL in sitemap')
+expected_paths = ['/', '/whats-included', '/pricing', '/results', '/workshops', '/workshops/sales', '/workshops/ai-for-teams',
+    '/resources', '/fractional-cmo', '/fractional-cmo/cost', '/fractional-cmo/first-90-days', '/tools', '/tools/ai-search-check',
+    '/try-one-task', '/nonprofits', '/newsletter', '/contact', '/terms', '/privacy',
+    '/whats-included/paid-ads/google-ads', '/whats-included/paid-ads/reddit-ads', '/whats-included/paid-ads/chatgpt-ads']
+for p in expected_paths:
+    check(p in pages, f'{p}: missing from sitemap')
+check(sum(1 for p in paths if p.startswith('/whats-included/') and p.count('/') == 2) == 12, 'expected 12 service pages')
 
-# Every public page ends with the same single call to action.
+# Every public page ends with the same single closing call to action.
 for path, page in pages.items():
     if path in ('/contact', '/privacy', '/terms'): continue
     text = file_for(path).read_text()
-    check(text.count('>Find out what the leak is worth.</h2>') == 1, f'{path}: missing or repeated closing call to action')
+    check(text.count('>Let’s see if we’re a good fit.</h2>') == 1, f'{path}: missing or repeated closing call to action')
 
 # Copy rules.
-banned = ['owner-led', 'leverage', 'unlock', 'synergy', 'Business Strategy. Technology. Execution', 'EchelonFox Consulting', 'EchelonFox AI Consulting']
+banned = ['owner-led', 'leverage', 'unlock', 'synergy', 'game-changer', 'supercharge', 'world-class', 'cutting-edge', 'Revenue Leak Diagnostic']
 for path in paths:
     if path in ('/privacy', '/terms'): continue
-    text = file_for(path).read_text()
+    text = ' '.join(pages[path].text)
     for word in banned:
         check(word.lower() not in text.lower(), f'{path}: banned phrase "{word}"')
 
-# No prices anywhere: visible text, title, meta and Open Graph tags, or JSON-LD.
-PRICE = re.compile(
-    # Currency amounts, and billing units only where an amount is attached, so
-    # frequencies such as "two reviews per month" in articles are not flagged.
-    r'[$€£]\s?\d|\d[\d,.]*\s?k?\s?(?:USD|EUR|GBP|dollars|euros|pounds)\b'
-    r'|\d[\d,.]*k?\s?(?:/\s?(?:mo|month|yr|year)|per (?:month|year|annum)|a (?:month|year))\b'
-    r'|/\s?(?:mo|yr)\b|\bone[- ]time (?:fee|payment|price)|\bstarting at\b|\bfrom \d|free trial|\bfixed fee\b',
-    re.I)
-PRICE_KEYS = {'price', 'priceCurrency', 'priceSpecification', 'minPrice', 'maxPrice', 'priceRange', 'lowPrice', 'highPrice'}
-def schema_keys(node):
-    if isinstance(node, dict):
-        for k, v in node.items():
-            yield k
-            yield from schema_keys(v)
-    elif isinstance(node, list):
-        for v in node: yield from schema_keys(v)
+# One price, shown consistently, and the testimonials section stays hidden until real quotes exist.
+check('$3,450' in ' '.join(pages['/'].text) and '$3,450' in ' '.join(pages['/pricing'].text), 'price missing from home or pricing')
 for path, page in pages.items():
-    surfaces = {'text': ' '.join(page.text), 'title': page.title,
-                'meta': ' '.join(v or '' for v in page.meta.values()),
-                'JSON-LD': json.dumps(page.schemas, ensure_ascii=False)}
-    for where, value in surfaces.items():
-        for m in PRICE.finditer(value):
-            check(False, f'{path}: price text in {where}: "{value[max(0, m.start() - 40):m.end() + 40]}"')
-    keys = set(schema_keys(page.schemas)) & PRICE_KEYS
-    check(not keys, f'{path}: price fields in JSON-LD: {sorted(keys)}')
-check('Book a call to scope your project' in ' '.join(pages['/'].text), '/: missing booking step on the offer cards')
-llms = (ROOT / 'public/llms.txt').read_text()
-check(not PRICE.search(llms), 'public/llms.txt: price text')
+    for m in re.finditer(r'\$\s?(\d[\d,]*)', ' '.join(page.text)):
+        check(m.group(1) == '3,450', f'{path}: unexpected price "{m.group(0)}"')
+if 'export const testimonials: Testimonial[] = [];' in (ROOT / 'lib/testimonials.ts').read_text():
+    check('quote-card' not in file_for('/').read_text(), '/: quotes section shown with no real quotes')
 
-# Retired URLs redirect to What We Do.
+# Retired URLs redirect.
 config = (ROOT / 'next.config.ts').read_text()
-for slug in ['commercial-diagnosis', 'customer-acquisition', 'sales-process-crm', 'technology-operations', 'ai-automation', 'websites-digital-infrastructure', 'ai-strategy', 'ai-assistants', 'ai-adoption']:
-    check(f'"{slug}"' in config, f'missing redirect for /services/{slug}')
-check('moved("/services", "/what-we-do")' in config, 'missing /services redirect')
+for src in ['/what-we-do', '/work', '/insights', '/our-approach', '/embedded-growth-team', '/services']:
+    check(f'moved("{src}"' in config, f'missing redirect for {src}')
+check('moved("/pricing"' not in config, '/pricing is a live page and must not redirect')
 
 css = (ROOT / 'app/globals.css').read_text()
 check('prefers-reduced-motion' in css, 'Missing reduced-motion handling')
-check(not re.search(r'(?:linear|radial)-gradient\(', css), 'Unexpected decorative gradient')
 if errors:
     raise SystemExit('\n'.join(errors))
-print(f'PASS: {len(paths)} sitemap pages; titles, descriptions, canonicals, social metadata, structured data, internal links and anchors, form definitions, subscription indexing and design constraints.')
+print(f'PASS: {len(paths)} sitemap pages; titles, descriptions, canonicals, social metadata, structured data, internal links and anchors, closing CTA, price consistency, redirects, form definitions and reduced motion.')

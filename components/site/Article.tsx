@@ -27,7 +27,7 @@ export function ArticleHeader({
               <Link href="/">Home</Link>
             </li>
             <li>
-              <Link href="/insights">Insights</Link>
+              <Link href="/resources">Resources</Link>
             </li>
             <li aria-current="page">{crumb}</li>
           </ol>
