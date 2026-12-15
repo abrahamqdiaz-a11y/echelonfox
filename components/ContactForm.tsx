@@ -75,21 +75,18 @@ export default function ContactForm({
   if (status === "success") {
     return (
       <div role="status" aria-live="polite" className="form-success">
-        <p
-          className="serif"
-          style={{ fontSize: "1.6rem", lineHeight: 1.2, margin: "0 0 0.75rem" }}
-        >
-          Thanks — your message is in.
+        <p className="big" style={{ margin: "0 0 0.75rem" }}>
+          Thanks, your note has landed.
         </p>
-        <p className="muted" style={{ margin: "0 0 1.5rem" }}>
-          We read every enquiry and reply within one business day. If you&apos;d
-          rather pick a time now, you can book straight into the calendar.
+        <p style={{ margin: "0 0 1.5rem" }}>
+          Abe will reply within one business day. If you&apos;d rather pick a
+          time now, the calendar is open.
         </p>
         <a
           href={SITE.bookingUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="btn btn--ghost"
+          className="btn"
         >
           Book a time
           <span className="sr-only"> (opens in a new tab)</span>
@@ -194,13 +191,13 @@ export default function ContactForm({
 
       <div className="field">
         <label htmlFor={id("message")} className={labelClass}>
-          What challenge are you facing?{" "}
+          What can we help with?{" "}
           <span className="muted">(required)</span>
         </label>
         <textarea
           id={id("message")}
           name="message"
-          placeholder="Tell us what you’re trying to achieve, what’s getting in the way and what you’ve tried so far."
+          placeholder="What are you working on, what’s getting in the way, and what have you tried?"
           rows={5}
           required
           value={formData.message}
@@ -241,7 +238,7 @@ export default function ContactForm({
       <button
         type="submit"
         disabled={status === "submitting"}
-        className={`btn btn--block${final ? " btn--final" : ""}`}
+        className={`btn btn--block${final ? "" : " btn--navy"}`}
       >
         {status === "submitting" ? "Sending…" : submitLabel}
         {status !== "submitting" && <Arrow />}

@@ -11,7 +11,7 @@ import type { NextConfig } from "next";
  */
 const moved = (source: string, destination: string) => ({ source, destination, statusCode: 301 as const });
 
-/** Nov 2026: the nine service pages were replaced by one How It Works page. */
+/** Nov 2026: nine service pages, retired before the December redesign. */
 const retiredServices = [
   "commercial-diagnosis",
   "customer-acquisition",
@@ -38,32 +38,34 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       // Sep 2026: the local SEO and AI search guides were merged into one.
-      // Listed before the /blog rule so old /blog links don't hop twice.
-      moved("/insights/local-seo-for-insurance-agents", "/insights/search-visibility-for-insurance-agencies"),
-      moved("/insights/ai-search-for-insurance-agencies", "/insights/search-visibility-for-insurance-agencies"),
-      moved("/blog/local-seo-for-insurance-agents", "/insights/search-visibility-for-insurance-agencies"),
-      moved("/blog/ai-search-for-insurance-agencies", "/insights/search-visibility-for-insurance-agencies"),
+      moved("/insights/local-seo-for-insurance-agents", "/resources/search-visibility-for-insurance-agencies"),
+      moved("/insights/ai-search-for-insurance-agencies", "/resources/search-visibility-for-insurance-agencies"),
+      moved("/blog/local-seo-for-insurance-agents", "/resources/search-visibility-for-insurance-agencies"),
+      moved("/blog/ai-search-for-insurance-agencies", "/resources/search-visibility-for-insurance-agencies"),
 
-      // Articles were consolidated under /insights — keep old /blog URLs working.
-      { source: "/blog", destination: "/insights", permanent: true },
-      { source: "/blog/:slug*", destination: "/insights/:slug*", permanent: true },
+      // Dec 2026: Insights became Resources. Old /blog URLs go straight there too.
+      moved("/insights", "/resources"),
+      moved("/insights/:slug*", "/resources/:slug*"),
+      moved("/blog", "/resources"),
+      moved("/blog/:slug*", "/resources/:slug*"),
 
-      // Nov 2026: every service URL → What We Do (How It Works).
-      moved("/services", "/what-we-do"),
-      ...retiredServices.map((s) => moved(`/services/${s}`, "/what-we-do")),
-      ...olderServices.map((s) => moved(`/services/${s}`, "/what-we-do")),
-      // Anything else under /services that was ever linked.
-      moved("/services/:path*", "/what-we-do"),
-      moved("/websites", "/what-we-do"),
-      moved("/ai-agents", "/what-we-do"),
-
-      // Prices are public again, on How It Works.
-      moved("/pricing", "/what-we-do"),
-
-      // Old industry landing pages. /industries itself has no index page yet.
-      moved("/ecommerce", "/what-we-do"),
-      moved("/saas", "/what-we-do"),
-      moved("/industries", "/what-we-do"),
+      // Dec 2026 "field notes" redesign: service URLs now live under /whats-included.
+      moved("/services", "/whats-included"),
+      ...retiredServices.map((s) => moved(`/services/${s}`, "/whats-included")),
+      ...olderServices.map((s) => moved(`/services/${s}`, "/whats-included")),
+      moved("/services/:path*", "/whats-included"),
+      moved("/what-we-do", "/whats-included"),
+      moved("/websites", "/whats-included/website-design"),
+      moved("/ai-agents", "/whats-included"),
+      moved("/embedded-growth-team", "/pricing"),
+      moved("/our-approach", "/whats-included"),
+      moved("/about", "/"),
+      moved("/work", "/results"),
+      moved("/work/:slug", "/results"),
+      moved("/ecommerce", "/whats-included"),
+      moved("/saas", "/whats-included"),
+      moved("/industries", "/whats-included"),
+      moved("/industries/:slug", "/whats-included"),
     ];
   },
 };

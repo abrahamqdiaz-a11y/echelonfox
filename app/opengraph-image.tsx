@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 export const alt =
-  "EchelonFox — Find the revenue your business already earned and lost.";
+  "EchelonFox — Marketing that gets done, by people who care how it turns out.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 export default async function OgImage() {
@@ -20,7 +20,7 @@ export default async function OgImage() {
         display: "flex",
         flexDirection: "column",
         justifyContent: "space-between",
-        background: "#101C2B",
+        background: "#14213D",
         color: "#FFFFFF",
         padding: "58px 70px",
         fontFamily: "Manrope",
@@ -43,9 +43,8 @@ export default async function OgImage() {
           letterSpacing: -1.5,
         }}
       >
-        <span>Find the revenue</span>
-        <span>your business already</span>
-        <span>earned and lost.</span>
+        <span>Your whole marketing team,</span>
+        <span style={{ color: "#F28A3C" }}>for one flat fee.</span>
       </div>
       <div
         style={{
@@ -57,7 +56,7 @@ export default async function OgImage() {
           color: "#BEC5CA",
         }}
       >
-        <span>GTM strategy + RevOps for established B2B companies</span>
+        <span>Field notes from a fox · 12 services · $3,450 a month</span>
         <span>echelonfox.com</span>
       </div>
     </div>,

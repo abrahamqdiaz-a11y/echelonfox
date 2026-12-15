@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/metadata";
 import Link from "next/link";
 import PageShell from "@/components/site/PageShell";
+import { PageHero } from "@/components/site/sections";
 
 export const metadata: Metadata = pageMetadata(
   "Privacy Policy",
@@ -16,7 +17,7 @@ const sections = [
   },
   {
     title: "2. What Personal Data We Collect",
-    body: `We collect personal data only when you actively provide it to us. Through our contact form, we collect your name, email address, company or business name, an optional website address, and any message content you choose to include. If you subscribe to one of our email sequences, we collect your email address and first name. Through our unsubscribe process, we use your email address solely to record your removal from our mailing list. We do not run analytics, advertising, or tracking scripts on this website, so we do not build a profile of your browsing. We do not collect any special category data (as defined under Article 9 of the UK/EU GDPR).`,
+    body: `We collect personal data only when you actively provide it to us. Through our contact form, we collect your name, email address, company or business name, an optional website address, and any message content you choose to include. If you subscribe to our Field Notes newsletter or one of our email sequences, we collect your email address and, optionally, your first name. The AI search check tool runs entirely in your browser: the answers and website address you enter are not sent to us. Through our unsubscribe process, we use your email address solely to record your removal from our mailing list. We do not run analytics, advertising, or tracking scripts on this website, so we do not build a profile of your browsing. We do not collect any special category data (as defined under Article 9 of the UK/EU GDPR).`,
   },
   {
     title: "3. Legal Basis for Processing",
@@ -28,7 +29,7 @@ const sections = [
   },
   {
     title: "5. Data Processors and Third Parties",
-    body: `We use three processors, each acting on our instructions under a Data Processing Agreement. Netlify (Netlify, Inc., San Francisco, CA, USA) hosts this website and processes and stores contact form submissions — see netlify.com/privacy. Supabase (Supabase, Inc., USA) provides the database that stores email subscription records — see supabase.com/privacy. Resend (Resend, Inc., USA) delivers our emails — see resend.com/legal/privacy-policy. Our web fonts are served from this website's own domain rather than from a third-party font service, so loading a page does not send your IP address to a font provider. We do not currently use any analytics, advertising, heat-mapping, or tracking third parties, and there is no Google Analytics, Meta Pixel, or equivalent tag on this site. If that changes, we will update this policy and obtain consent where required before any non-essential tracking is set.`,
+    body: `We use three processors, each acting on our instructions under a Data Processing Agreement. Netlify (Netlify, Inc., San Francisco, CA, USA) hosts this website and processes and stores contact form and newsletter sign-up submissions — see netlify.com/privacy. Supabase (Supabase, Inc., USA) provides the database that stores email subscription records — see supabase.com/privacy. Resend (Resend, Inc., USA) delivers our emails — see resend.com/legal/privacy-policy. Our web fonts are served from this website's own domain rather than from a third-party font service, so loading a page does not send your IP address to a font provider. We do not currently use any analytics, advertising, heat-mapping, or tracking third parties, and there is no Google Analytics, Meta Pixel, or equivalent tag on this site. If that changes, we will update this policy and obtain consent where required before any non-essential tracking is set.`,
   },
   {
     title: "6. Cookies and Local Storage",
@@ -36,7 +37,7 @@ const sections = [
   },
   {
     title: "7. Data Retention",
-    body: `Contact form submissions are retained in our Netlify account, and we review and purge submissions at least every two years. Email subscription records are retained in our Supabase database for as long as you remain subscribed. If you request deletion of your data before that time, we will action that request promptly. Records of unsubscribe requests are retained indefinitely, because we need them to keep honouring your opt-out.`,
+    body: `Contact form submissions are retained in our Netlify account, and we review and purge submissions at least every two years. Newsletter sign-ups and email subscription records are retained in our Supabase database for as long as you remain subscribed. If you request deletion of your data before that time, we will action that request promptly. Records of unsubscribe requests are retained indefinitely, because we need them to keep honouring your opt-out.`,
   },
   {
     title: "8. International Data Transfers",
@@ -67,45 +68,22 @@ const sections = [
 export default function PrivacyPage() {
   return (
     <PageShell>
-      <div className="container container--narrow page-hero">
-        <p className="eyebrow">Legal</p>
-        <h1 className="h1">Privacy Policy</h1>
-        <p className="small muted" style={{ marginTop: "1rem" }}>
-          Last updated: 11 November 2026
-        </p>
-
-        <div style={{ marginTop: "3rem", borderTop: "1px solid var(--ink)" }}>
+      <PageHero title="Privacy ((policy))" eyebrow="Legal" trail={[["Privacy"]]} intro="Last updated: 15 December 2026" />
+      <section className="section legal">
+        <div className="container container--narrow">
           {sections.map((section) => (
-            <section
-              key={section.title}
-              style={{
-                padding: "1.75rem 0",
-                borderBottom: "1px solid var(--rule)",
-              }}
-            >
-              <h2
-                className="serif"
-                style={{
-                  fontSize: "1.4rem",
-                  lineHeight: 1.3,
-                  margin: "0 0 0.75rem",
-                }}
-              >
-                {section.title}
-              </h2>
-              <p className="muted" style={{ margin: 0, lineHeight: 1.75 }}>
-                {section.body}
-              </p>
+            <section key={section.title}>
+              <h2>{section.title}</h2>
+              <p>{section.body}</p>
             </section>
           ))}
+          <p style={{ marginTop: "2.5rem" }}>
+            <Link href="/" className="text-link">
+              Back to home
+            </Link>
+          </p>
         </div>
-
-        <p style={{ marginTop: "2.5rem" }}>
-          <Link href="/" className="text-link">
-            Back to home
-          </Link>
-        </p>
-      </div>
+      </section>
     </PageShell>
   );
 }

@@ -1,0 +1,434 @@
+import Link from "next/link";
+import type { Faq, Pastel } from "@/lib/content-types";
+import { services } from "@/lib/services";
+import { BOOK_CALL, PRICE, SITE } from "@/lib/site";
+import Arrow from "./Arrow";
+import {
+  Barcode,
+  BrushTail,
+  Cross,
+  FoxSitting,
+  HandTitle,
+  MapPin,
+  PencilArrow,
+  Plus,
+  ScribbleArrow,
+  ServiceIcon,
+  SignatureSwash,
+  Squiggle,
+  Stamp,
+  Stars,
+  Tick,
+} from "./art";
+
+/* ---------- Handwritten aside between sections ---------- */
+export function Aside({ children, align = "center" }: { children: React.ReactNode; align?: "center" | "left" | "right" }) {
+  return (
+    <div className={`aside${align !== "center" ? ` aside--${align}` : ""}`}>
+      {align !== "right" && <Squiggle />}
+      <p>{children}</p>
+      {align === "right" && <Squiggle />}
+    </div>
+  );
+}
+
+/* ---------- Breadcrumb ---------- */
+export function Breadcrumb({ trail }: { trail: [string, string?][] }) {
+  return (
+    <nav aria-label="Breadcrumb" className="breadcrumb">
+      <ol>
+        <li>
+          <Link href="/">Home</Link>
+        </li>
+        {trail.map(([label, href]) => (
+          <li key={label} aria-current={href ? undefined : "page"}>
+            {href ? <Link href={href}>{label}</Link> : label}
+          </li>
+        ))}
+      </ol>
+    </nav>
+  );
+}
+
+/* ---------- Inner page hero ---------- */
+export function PageHero({
+  title,
+  intro,
+  eyebrow,
+  aside,
+  trail,
+  pastel,
+  art,
+  children,
+}: {
+  /** ((words)) get circled. */
+  title: string;
+  intro?: React.ReactNode;
+  eyebrow?: string;
+  aside?: string;
+  trail?: [string, string?][];
+  pastel?: Pastel;
+  art?: React.ReactNode;
+  children?: React.ReactNode;
+}) {
+  return (
+    <header className={`page-hero${pastel ? " page-hero--pastel" : ""}`} data-pastel={pastel}>
+      {!pastel && <Stars className="hero__stars" count={30} seed={5} />}
+      <BrushTail className="page-hero__brush" id="page" />
+      {art && <div className="page-hero__icon">{art}</div>}
+      <div className="container">
+        <div className="page-hero__inner">
+          {trail && <Breadcrumb trail={trail} />}
+          {eyebrow && <p className={`eyebrow${pastel ? "" : " eyebrow--light"}`}>{eyebrow}</p>}
+          <h1 className="h1 h1--page">
+            <HandTitle text={title} />
+          </h1>
+          {intro && <p className="lead">{intro}</p>}
+          {children}
+          {aside && <p className="aside-inline">{aside}</p>}
+        </div>
+      </div>
+    </header>
+  );
+}
+
+/* ---------- Section heading ---------- */
+export function SectionHead({
+  eyebrow,
+  title,
+  intro,
+  center = false,
+  id,
+}: {
+  eyebrow?: string;
+  title: string;
+  intro?: React.ReactNode;
+  center?: boolean;
+  id?: string;
+}) {
+  return (
+    <div className={`section-head${center ? " section-head--center" : ""}`}>
+      {eyebrow && <p className="eyebrow">{eyebrow}</p>}
+      <h2 className="h2" id={id}>
+        <HandTitle text={title} />
+      </h2>
+      {intro && <p className="lead muted" style={center ? { margin: "0 auto" } : undefined}>{intro}</p>}
+    </div>
+  );
+}
+
+/* ---------- Note from Abe ---------- */
+export function NoteFromAbe() {
+  return (
+    <section className="note-band" aria-labelledby="note-title" id="note">
+      <div className="container">
+        <article className="postcard">
+          <span className="tape" aria-hidden="true" />
+          <div className="postcard__body">
+            <p className="eyebrow">A note from the founder</p>
+            <h2 id="note-title">Hello from the edge of the woods.</h2>
+            <p>
+              I started EchelonFox because I kept meeting good businesses with the same problem. They knew marketing
+              mattered. They had tried a freelancer here, an agency there, a few tools nobody logged into. What they
+              didn’t have was a steady team that understood the whole picture and simply got on with it.
+            </p>
+            <p>
+              So that’s what we are. A small crew that plans the route, does the work and tells you plainly how it’s
+              going. One flat fee, so you never have to wonder if a quick question will turn up on an invoice. Month to
+              month, because we’d rather earn the next month than lock you in.
+            </p>
+            <p>
+              If that sounds like your kind of thing, I’d love to hear what you’re working on. Bring the messy version.
+              That’s usually where the good stuff is.
+            </p>
+            <div className="signature">
+              <SignatureSwash />
+              <small>
+                {SITE.founder}, founder of EchelonFox
+              </small>
+            </div>
+          </div>
+          <div className="postcard__right">
+            <Stamp className="postcard__stamp" />
+            <FoxSitting className="postcard__doodle" />
+            <div className="postcard__lines" aria-hidden="true">
+              <span>To: whoever’s reading this</span>
+              <span>Re: your marketing</span>
+              <span>P.S. the fox is real (ish)</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- Service cards ---------- */
+export function ServiceCards({ headingLevel = 3 }: { headingLevel?: 2 | 3 }) {
+  const H = headingLevel === 2 ? "h2" : "h3";
+  return (
+    <ul className="notebook-grid clean-list">
+      {services.map((s) => (
+        <li key={s.slug} style={{ display: "contents" }}>
+          <Link href={`/whats-included/${s.slug}`} className="notebook" data-pastel={s.color}>
+            <span className="notebook__tab" aria-hidden="true">
+              {s.tab}
+            </span>
+            <ServiceIcon name={s.icon} className="notebook__icon" />
+            <H>{s.name}</H>
+            <p>{s.short}</p>
+            <span className="notebook__more">
+              Read the notes <Arrow />
+            </span>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export function FlatFee() {
+  return (
+    <div className="flat-fee">
+      <span className="flat-fee__badge">
+        <Tick />
+        All twelve. One flat monthly fee.
+      </span>
+      <PencilArrow label="no add-ons, no surprises" flip />
+      <Link className="btn btn--navy" href="/pricing">
+        See the price
+      </Link>
+    </div>
+  );
+}
+
+/* ---------- Before and after ---------- */
+const before = [
+  "Three freelancers, two agencies, nobody talking to each other",
+  "A website you’re slightly embarrassed to send people to",
+  "Leads trickle in, then sit in an inbox for a week",
+  "The newsletter went out twice last year",
+  "Ad spend goes out, and nobody can say what came back",
+  "You are the marketing department, after your real job",
+];
+const after = [
+  "One team that knows your business and plans across every channel",
+  "A site that explains what you do and asks for the enquiry",
+  "Every lead followed up, tracked and owned by someone",
+  "Email that goes out on a rhythm and gets replies",
+  "Ads with a clear job, a clear budget and a monthly report",
+  "You spend 30 minutes a week with us, not your evenings",
+];
+export function BeforeAfter() {
+  return (
+    <div className="before-after">
+      <div className="ba-card ba-card--before">
+        <span className="hand">before</span>
+        <h3>Marketing by sticky note</h3>
+        <ul className="ba-list">
+          {before.map((b) => (
+            <li key={b}>
+              <Cross />
+              {b}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <ScribbleArrow className="ba-arrow" />
+      <div className="ba-card ba-card--after">
+        <span className="hand">after</span>
+        <h3>Marketing with a map</h3>
+        <ul className="ba-list">
+          {after.map((a) => (
+            <li key={a}>
+              <Tick />
+              {a}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
+/* ---------- Pricing ticket ---------- */
+export function PricingTicket({ headingId = "price-title" }: { headingId?: string }) {
+  return (
+    <div className="ticket">
+      <div className="ticket__stub">
+        <span className="ticket__label">Trail pass · Admit one business</span>
+        <p className="ticket__price" style={{ margin: 0 }}>
+          {PRICE.label}
+          <small>{PRICE.period}, flat</small>
+        </p>
+        <Barcode className="ticket__barcode" />
+        <span className="ticket__serial">No. EF-0012-ALL</span>
+      </div>
+      <div className="ticket__main">
+        <h3 id={headingId}>Everything on the menu. One price.</h3>
+        <p className="muted" style={{ margin: 0 }}>
+          A planning call each month, a shared to-do list, and a team working through it. Priorities move as your
+          business does.
+        </p>
+        <ul className="ticket__list">
+          {services.map((s) => (
+            <li key={s.slug}>
+              <Tick />
+              {s.name}
+            </li>
+          ))}
+        </ul>
+        <ul className="ticket__terms">
+          {PRICE.terms.map((t) => (
+            <li key={t}>{t}</li>
+          ))}
+        </ul>
+        <div className="btn-row">
+          <Link className="btn" href={BOOK_CALL.href}>
+            {BOOK_CALL.label}
+          </Link>
+          <Link className="text-link" href="/try-one-task">
+            Or try us for one task first
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ---------- Four steps after yes ---------- */
+const steps = [
+  {
+    when: "Week one",
+    title: "Pack the bags",
+    body: "A kick-off call, logins shared, and a look at what you already have. We ask lots of questions. Some of them are nosy.",
+  },
+  {
+    when: "Weeks two to three",
+    title: "Draw the map",
+    body: "We write a short plan: who you’re trying to reach, what to fix first and what to leave alone for now.",
+  },
+  {
+    when: "Month one",
+    title: "First footprints",
+    body: "Quick wins ship first, like a tidier site page, a follow-up email or a cleaned-up ad account, so you feel the change early.",
+  },
+  {
+    when: "Every month after",
+    title: "Walk the trail together",
+    body: "A monthly planning call, weekly check-ins and a plain-English report. Keep what works, change what doesn’t.",
+  },
+];
+export function TrailSteps() {
+  const pins = ["#e8692c", "#fbeaae", "#cdebdc", "#cfe2f4"];
+  return (
+    <div style={{ position: "relative" }}>
+      <svg className="trail-steps__path" viewBox="0 0 1000 160" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path
+          d="M40 40 C 160 40, 200 130, 290 125 S 440 40, 540 42 S 700 130, 790 125 S 920 60, 980 40"
+          fill="none"
+          stroke="#14213d"
+          strokeWidth="3"
+          strokeDasharray="2 12"
+          strokeLinecap="round"
+          vectorEffect="non-scaling-stroke"
+        />
+      </svg>
+      <ol className="trail-steps">
+        {steps.map((s, i) => (
+          <li key={s.title}>
+            <div className="pin">
+              <MapPin fill={pins[i]} />
+              <span>{i + 1}</span>
+            </div>
+            <span className="hand">{s.when}</span>
+            <h3>{s.title}</h3>
+            <p className="muted">{s.body}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
+/* ---------- FAQs ---------- */
+export function Faqs({ items }: { items: Faq[] }) {
+  return (
+    <div className="faq">
+      {items.map((f) => (
+        <details key={f.q}>
+          <summary>
+            {f.q}
+            <Plus />
+          </summary>
+          <div>
+            <p>{f.a}</p>
+          </div>
+        </details>
+      ))}
+    </div>
+  );
+}
+
+export function FaqSchema({ items }: { items: Faq[] }) {
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  };
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />;
+}
+
+/* ---------- Closing call to action (exactly one per page) ---------- */
+export const CLOSING_TITLE = "Let’s see if we’re a good fit.";
+export function ClosingCta({ note = "Twenty minutes. No slides. Bring your questions." }: { note?: string }) {
+  return (
+    <section className="closing" aria-labelledby="closing-title">
+      <div className="container closing__inner">
+        <div>
+          <p className="eyebrow">Your move</p>
+          <h2 className="h2" id="closing-title">
+            {CLOSING_TITLE}
+          </h2>
+          <p className="lead">{note}</p>
+          <div className="btn-row">
+            <Link className="btn btn--navy" href={BOOK_CALL.href}>
+              {BOOK_CALL.label} <Arrow />
+            </Link>
+            <PencilArrow label="the fox approves" flip />
+          </div>
+        </div>
+        <FoxSitting className="closing__fox" lookingBack />
+      </div>
+    </section>
+  );
+}
+
+/* ---------- Simple card list ---------- */
+export function LinkCards({
+  items,
+}: {
+  items: { href: string; title: string; body: string; pill?: string; pastel?: Pastel; icon?: React.ReactNode }[];
+}) {
+  return (
+    <ul className="grid-3 clean-list">
+      {items.map((i) => (
+        <li key={i.href} style={{ display: "flex" }}>
+          <Link href={i.href} className="card card--pastel" data-pastel={i.pastel ?? "butter"} style={{ width: "100%" }}>
+            {i.icon}
+            {i.pill && <span className="pill">{i.pill}</span>}
+            <h3>{i.title}</h3>
+            <p className="muted">{i.body}</p>
+            <span className="card__more">
+              Take a look <Arrow />
+            </span>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}

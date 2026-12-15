@@ -2,10 +2,11 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { PRIMARY_NAV } from "@/lib/site";
-import { PRIMARY_CTA } from "@/lib/offers";
+import { BOOK_CALL, PRIMARY_NAV } from "@/lib/site";
 import Arrow from "./Arrow";
 import Wordmark from "./Wordmark";
+import { Chevron } from "./art";
+
 export default function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -17,24 +18,21 @@ export default function Header() {
     setOpen(false);
   }
   const dropdowns = () =>
-    Array.from(
-      nav.current?.querySelectorAll<HTMLDetailsElement>(".nav-dropdown") ?? [],
-    );
+    Array.from(nav.current?.querySelectorAll<HTMLDetailsElement>(".nav-dropdown") ?? []);
   useEffect(() => {
     dropdowns().forEach((d) => (d.open = false));
   }, [pathname]);
   useEffect(() => {
     const close = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        const openDropdown = dropdowns().find((d) => d.open);
-        if (openDropdown) {
-          openDropdown.open = false;
-          openDropdown.querySelector("summary")?.focus();
-        }
-        if (open) {
-          setOpen(false);
-          menu.current?.focus();
-        }
+      if (e.key !== "Escape") return;
+      const openDropdown = dropdowns().find((d) => d.open);
+      if (openDropdown) {
+        openDropdown.open = false;
+        openDropdown.querySelector("summary")?.focus();
+      }
+      if (open) {
+        setOpen(false);
+        menu.current?.focus();
       }
     };
     const outside = (e: PointerEvent) => {
@@ -49,23 +47,19 @@ export default function Header() {
       document.removeEventListener("pointerdown", outside);
     };
   }, [open]);
-  /** Opening one dropdown closes the others. */
   const onToggle = (e: React.SyntheticEvent<HTMLDetailsElement>) => {
     const el = e.currentTarget;
     if (el.open) dropdowns().forEach((d) => d !== el && (d.open = false));
   };
   const current = (href: string) =>
-    href === "/"
-      ? pathname === href
-      : pathname === href || pathname.startsWith(`${href}/`);
-  const groupCurrent = (item: (typeof PRIMARY_NAV)[number]) =>
-    current(item.href) || !!item.children?.some((c) => current(c.href));
+    href === "/" ? pathname === href : pathname === href || pathname.startsWith(`${href}/`);
+
   return (
     <header className="site-header">
       <a href="#main" className="skip-link">
         Skip to content
       </a>
-      <div className="container site-header__inner">
+      <div className="site-header__bar">
         <Link href="/" className="brand" aria-label="EchelonFox, home">
           <Wordmark />
         </Link>
@@ -75,38 +69,31 @@ export default function Header() {
               <li key={item.href}>
                 {item.children ? (
                   <details className="nav-dropdown" onToggle={onToggle}>
-                    <summary className={groupCurrent(item) ? "is-current" : ""}>
-                      {item.label} <span aria-hidden="true">⌄</span>
+                    <summary className={current(item.href) ? "is-current" : ""}>
+                      {item.label} <Chevron />
                     </summary>
                     <div className="nav-dropdown__panel">
+                      <Link href={item.href} className="nav-dropdown__all" aria-current={pathname === item.href ? "page" : undefined}>
+                        All 12 services, one flat fee <Arrow />
+                      </Link>
                       {item.children.map((c) => (
-                        <Link
-                          key={c.href}
-                          href={c.href}
-                          aria-current={pathname === c.href ? "page" : undefined}
-                        >
-                          {c.label} <Arrow />
+                        <Link key={c.href} href={c.href} data-pastel={c.color} aria-current={pathname === c.href ? "page" : undefined}>
+                          <span className="dot" aria-hidden="true" />
+                          {c.label}
                         </Link>
                       ))}
                     </div>
                   </details>
                 ) : (
-                  <Link
-                    href={item.href}
-                    aria-current={current(item.href) ? "page" : undefined}
-                  >
+                  <Link href={item.href} aria-current={current(item.href) ? "page" : undefined}>
                     {item.label}
                   </Link>
                 )}
               </li>
             ))}
             <li>
-              <Link
-                href={PRIMARY_CTA.href}
-                className="btn btn--small"
-                aria-current={current("/contact") ? "page" : undefined}
-              >
-                Let’s Talk <Arrow />
+              <Link href={BOOK_CALL.href} className="btn btn--small" aria-current={current("/contact") ? "page" : undefined}>
+                {BOOK_CALL.label}
               </Link>
             </li>
           </ul>
@@ -122,54 +109,44 @@ export default function Header() {
           <span aria-hidden="true">{open ? "×" : "☰"}</span>
         </button>
       </div>
-      <nav
-        id="mobile-nav"
-        className="mobile-nav"
-        aria-label="Mobile main"
-        hidden={!open}
-      >
-        <div className="container">
-          <ul>
-            {PRIMARY_NAV.map((item) => (
-              <li key={item.href}>
-                {item.children ? (
-                  <details className="mobile-group">
-                    <summary>
-                      {item.label} <span aria-hidden="true">⌄</span>
-                    </summary>
-                    <ul>
-                      {item.children.map((c) => (
-                        <li key={c.href}>
-                          <Link
-                            href={c.href}
-                            aria-current={
-                              pathname === c.href ? "page" : undefined
-                            }
-                          >
-                            {c.label}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </details>
-                ) : (
-                  <Link
-                    href={item.href}
-                    aria-current={current(item.href) ? "page" : undefined}
-                  >
-                    {item.label}
-                    <Arrow />
-                  </Link>
-                )}
-              </li>
-            ))}
-            <li>
-              <Link href={PRIMARY_CTA.href} className="btn">
-                Let’s Talk <Arrow />
-              </Link>
+      <nav id="mobile-nav" className="mobile-nav" aria-label="Mobile main" hidden={!open}>
+        <ul>
+          {PRIMARY_NAV.map((item) => (
+            <li key={item.href}>
+              {item.children ? (
+                <details className="mobile-group">
+                  <summary>
+                    {item.label} <Chevron />
+                  </summary>
+                  <ul>
+                    <li>
+                      <Link href={item.href} aria-current={pathname === item.href ? "page" : undefined}>
+                        Overview: all 12 services
+                      </Link>
+                    </li>
+                    {item.children.map((c) => (
+                      <li key={c.href}>
+                        <Link href={c.href} aria-current={pathname === c.href ? "page" : undefined}>
+                          {c.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              ) : (
+                <Link href={item.href} aria-current={current(item.href) ? "page" : undefined}>
+                  {item.label}
+                  <Arrow />
+                </Link>
+              )}
             </li>
-          </ul>
-        </div>
+          ))}
+          <li>
+            <Link href={BOOK_CALL.href} className="btn">
+              {BOOK_CALL.label} <Arrow />
+            </Link>
+          </li>
+        </ul>
       </nav>
     </header>
   );
