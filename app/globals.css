@@ -1500,6 +1500,9 @@ h4,
   font-weight: 700;
   margin-top: 0.6rem;
 }
+.ticket__price small:first-child {
+  margin: 0 0 0.5rem;
+}
 .ticket__serial {
   margin-top: auto;
   font-family: ui-monospace, Menlo, monospace;

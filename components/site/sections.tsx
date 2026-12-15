@@ -258,8 +258,9 @@ export function PricingTicket({ headingId = "price-title" }: { headingId?: strin
       <div className="ticket__stub">
         <span className="ticket__label">Trail pass · Admit one business</span>
         <p className="ticket__price" style={{ margin: 0 }}>
+          <small>{PRICE.from}</small>
           {PRICE.label}
-          <small>{PRICE.period}, flat</small>
+          <small>{PRICE.period}</small>
         </p>
         <Barcode className="ticket__barcode" />
         <span className="ticket__serial">No. EF-0012-ALL</span>

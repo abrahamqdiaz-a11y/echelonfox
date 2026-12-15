@@ -8,7 +8,7 @@ import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata(
   "Pricing: one flat monthly fee",
-  "EchelonFox costs $3,450 a month, month to month. All 12 marketing services included. Software and ad spend are paid separately, straight to the provider.",
+  "EchelonFox starts at $3,200 a month, month to month. All 12 marketing services included. Software and ad spend are paid separately, straight to the provider.",
   "/pricing",
 );
 
@@ -22,7 +22,7 @@ const compare = [
   ["Hiring in-house", "Salary, benefits, recruiting time and tools, for one person who can’t be expert at everything.", "Months to hire and ramp up"],
   ["A string of freelancers", "Each one is good at their bit. You become the project manager holding it together.", "Quick to start, slow to join up"],
   ["A traditional agency", "Often priced per channel, with retainers that grow as the scope does.", "Usually a longer contract"],
-  ["EchelonFox", `${PRICE.label} ${PRICE.period} for all twelve services, one plan and one point of contact.`, "Start this month, stop any month"],
+  ["EchelonFox", `${PRICE.from} ${PRICE.label} ${PRICE.period} for all twelve services, one plan and one point of contact.`, "Start this month, stop any month"],
 ];
 
 const faqs: Faq[] = [
@@ -53,7 +53,7 @@ export default function Pricing() {
     <PageShell>
       <PageHero
         title="One price. ((No small print))."
-        intro={`${PRICE.label} ${PRICE.period}, month to month. Every service included. Software and ad spend are extra, paid by you directly.`}
+        intro={`${PRICE.from} ${PRICE.label} ${PRICE.period}, month to month. Every service included. Software and ad spend are extra, paid by you directly.`}
         eyebrow="Pricing"
         trail={[["Pricing"]]}
         aside="Yes, the actual number is on the actual page."

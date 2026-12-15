@@ -138,10 +138,10 @@ for path in paths:
         check(word.lower() not in text.lower(), f'{path}: banned phrase "{word}"')
 
 # One price, shown consistently, and the testimonials section stays hidden until real quotes exist.
-check('$3,450' in ' '.join(pages['/'].text) and '$3,450' in ' '.join(pages['/pricing'].text), 'price missing from home or pricing')
+check('$3,200' in ' '.join(pages['/'].text) and '$3,200' in ' '.join(pages['/pricing'].text), 'price missing from home or pricing')
 for path, page in pages.items():
     for m in re.finditer(r'\$\s?(\d[\d,]*)', ' '.join(page.text)):
-        check(m.group(1) == '3,450', f'{path}: unexpected price "{m.group(0)}"')
+        check(m.group(1) == '3,200', f'{path}: unexpected price "{m.group(0)}"')
 if 'export const testimonials: Testimonial[] = [];' in (ROOT / 'lib/testimonials.ts').read_text():
     check('quote-card' not in file_for('/').read_text(), '/: quotes section shown with no real quotes')
 

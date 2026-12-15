@@ -1,6 +1,6 @@
 # EchelonFox
 
-> EchelonFox is a small marketing team led by its founder, Abe Quinn. Small and mid-sized businesses get twelve marketing services for one flat monthly fee: $3,450 a month, month to month. Software subscriptions and ad spend are paid separately by the client.
+> EchelonFox is a small marketing team led by its founder, Abe Quinn. Small and mid-sized businesses get twelve marketing services for one monthly fee, starting at $3,200 a month, month to month. Software subscriptions and ad spend are paid separately by the client.
 
 ## Services (all included in the monthly fee)
 
@@ -19,7 +19,7 @@
 
 ## Pages
 
-- [Pricing](https://echelonfox.com/pricing): one plan, $3,450 a month, month to month.
+- [Pricing](https://echelonfox.com/pricing): one plan, starting at $3,200 a month, month to month.
 - [Try us for one task](https://echelonfox.com/try-one-task): one task at a fixed price agreed up front, money back if not happy.
 - [Results](https://echelonfox.com/results): documented client projects, described by type.
 - [Workshops](https://echelonfox.com/workshops): a sales workshop, and AI for teams.
