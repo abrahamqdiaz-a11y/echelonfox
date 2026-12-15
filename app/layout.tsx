@@ -100,7 +100,12 @@ const organizationSchema = {
       {
         "@type": "Offer",
         name: "EchelonFox monthly plan",
-        price: PRICE.amount,
+        priceSpecification: {
+          "@type": "UnitPriceSpecification",
+          minPrice: PRICE.amount,
+          priceCurrency: "USD",
+          unitText: "MONTH",
+        },
         priceCurrency: "USD",
         url: `${SITE.url}/pricing`,
         itemOffered: services.map((s) => ({

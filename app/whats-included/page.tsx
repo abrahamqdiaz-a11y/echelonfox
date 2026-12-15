@@ -22,7 +22,7 @@ export default function WhatsIncluded() {
     <PageShell>
       <PageHero
         title="Everything in ((the backpack))"
-        intro={`Twelve services a growing business needs, done by one small team for ${PRICE.label} ${PRICE.period}. No menu of add-ons. No surprise invoices.`}
+        intro={`Twelve services a growing business needs, done by one small team ${PRICE.phrase}. No menu of add-ons. No surprise invoices.`}
         eyebrow="What’s included"
         trail={[["What’s included"]]}
         aside="Pick a notebook. Any notebook."

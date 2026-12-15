@@ -6,7 +6,7 @@ export const homeFaqs: Faq[] = [
     a: "Yes. They’re all on the table every month. We don’t do all twelve at full speed at once: each month we agree the priorities with you and put the team’s time where it will count most.",
   },
   {
-    q: "What isn’t included in the $3,450?",
+    q: "What isn’t included in the monthly fee?",
     a: "Software subscriptions (your email platform, CRM, website hosting and so on) and ad spend. You pay those directly, so you own the accounts and can see every penny. We’ll tell you up front what we recommend and why.",
   },
   {

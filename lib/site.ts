@@ -18,9 +18,12 @@ export const SITE = {
 
 /** The one plan. Change it here and it changes everywhere. */
 export const PRICE = {
-  amount: 3450,
-  label: "$3,450",
+  amount: 3200,
+  from: "Starting at",
+  label: "$3,200",
   period: "a month",
+  /** For mid-sentence use. */
+  phrase: "starting at $3,200 a month",
   terms: ["Month to month", "No long contract", "Software and ad spend extra"],
 } as const;
 

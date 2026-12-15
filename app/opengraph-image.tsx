@@ -56,7 +56,7 @@ export default async function OgImage() {
           color: "#BEC5CA",
         }}
       >
-        <span>Field notes from a fox · 12 services · $3,450 a month</span>
+        <span>Field notes from a fox · 12 services · from $3,200 a month</span>
         <span>echelonfox.com</span>
       </div>
     </div>,

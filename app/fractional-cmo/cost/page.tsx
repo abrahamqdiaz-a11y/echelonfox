@@ -89,7 +89,7 @@ export default function CmoCost() {
           </ul>
           <h2>How our price compares</h2>
           <p>
-            EchelonFox is {PRICE.label} {PRICE.period}, month to month. That covers the strategic lead and the team doing
+            EchelonFox starts at {PRICE.label} {PRICE.period}, month to month. That covers the strategic lead and the team doing
             the work across all twelve services. Software and ad spend are extra, paid by you directly. It isn’t the
             cheapest way to get a strategy document. It’s designed to be a sensible way to get strategy and execution
             from one place. Full details are on the <Link href="/pricing">pricing page</Link>.
