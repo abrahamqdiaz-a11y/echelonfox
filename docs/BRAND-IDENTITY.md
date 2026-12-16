@@ -8,21 +8,18 @@
 
 ## Wordmark
 
-`components/site/Wordmark.tsx` is a text-based mark using the self-hosted Manrope variable font at weight 500, with restrained kerning. No descriptor, illustrated fox, added symbol, gradient or effect.
+`components/site/Wordmark.tsx` pairs the fox head (`FoxHead` in `components/site/art.tsx`) with "Echelon**Fox**" set in Bricolage Grotesque ExtraBold, with "Fox" in fox orange. Navy #14213d, fox #e8692c, cream #fbf4e6.
 
 ### Downloadable assets
 
-All paths below are relative to `public/brand/`:
+- `public/brand/echelonfox-fox-logo.png`: the fox head on cream, 512 × 512. Used as the logo in structured data.
 
-- `echelonfox-navy.svg`: outlined glyphs in #101C2B, transparent background.
-- `echelonfox-white.svg`: outlined glyphs in #FFFFFF, transparent background.
-- Matching navy and white `.png` fallbacks (996 × 174).
-- `ef-monogram.svg`: geometric EF icon.
-- `identity.html`: noindex asset review page.
-- `echelonfox-consulting-*.svg/png`: the retired wordmark with the CONSULTING descriptor. Kept only so existing external links don't break; nothing on the site uses them.
-
-The SVG wordmarks use outlines, so they don't depend on an installed font. The outlines derive from the locally licensed Manrope font; the OFL licence remains in `app/fonts/`.
+The old text-only wordmarks, the EF monogram and the `identity.html` review page were deleted on 16 December 2026.
 
 ## Favicon
 
-The EF monogram uses a navy square and white rectilinear letters, drawn on a 16-unit grid. Assets: `app/icon.svg`, `app/favicon.ico`, `public/favicon-16.png`, `public/favicon-32.png` and `public/apple-touch-icon.png`.
+The fox head, drawn on a 48-unit grid. `app/icon.svg` is the source; `app/favicon.ico` (16, 32, 48), `public/favicon-16.png`, `public/favicon-32.png` and `public/apple-touch-icon.png` (fox on cream) are rendered from it.
+
+## Share thumbnail
+
+`app/opengraph-image.tsx` renders the 1200 × 630 Open Graph and Twitter image: cream card, fox, wordmark and headline, using the fonts in `app/_og/`. The price comes from `lib/site.ts`.
