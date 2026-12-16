@@ -407,7 +407,7 @@ const articleSchema = {
     url: "https://echelonfox.com",
     logo: {
       "@type": "ImageObject",
-      url: "https://echelonfox.com/brand/echelonfox-navy.png",
+      url: "https://echelonfox.com/brand/echelonfox-fox-logo.png",
     },
   },
   mainEntityOfPage: { "@type": "WebPage", "@id": URL },

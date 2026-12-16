@@ -87,7 +87,7 @@ const organizationSchema = {
   "@type": "ProfessionalService",
   name: SITE.publicName,
   url: SITE.url,
-  logo: `${SITE.url}/brand/echelonfox-navy.png`,
+  logo: `${SITE.url}/brand/echelonfox-fox-logo.png`,
   description: SITE.description,
   email: SITE.email,
   sameAs: [SITE.linkedin],
