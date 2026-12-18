@@ -7,11 +7,13 @@ import {
   Aside,
   BeforeAfter,
   ClosingCta,
+  DiagnoseSteps,
   FaqSchema,
   Faqs,
   FlatFee,
   NoteFromAbe,
   PricingTicket,
+  ProofStory,
   SectionHead,
   ServiceCards,
   TrailSteps,
@@ -22,7 +24,7 @@ import { BOOK_CALL, SITE } from "@/lib/site";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata(
-  "A small marketing team for one flat monthly fee",
+  "Find what’s holding your growth back, then fix it",
   SITE.description,
   "",
 );
@@ -50,11 +52,12 @@ export default function Home() {
           <div className="hero__inner">
             <p className="eyebrow eyebrow--light">Field notes from a fox</p>
             <h1 className="h1" id="hero-title">
-              Your whole <Circled>marketing</Circled> team, for one <Circled>flat</Circled> fee.
+              Find what’s holding your <Circled>growth</Circled> back. Then <Circled>fix</Circled> it.
             </h1>
             <p className="lead">
-              Strategy, leads, email, words, ads, search and your website, handled by a small crew who care how it
-              turns out. Month to month. No mystery invoices.
+              We start by working out what is really in the way: the offer, the follow-up, the website, the leads.
+              Then we build the fix with you, month to month, for one flat fee. AI does the heavy lifting, so you get
+              more done for the money, and a real person is answerable for the result.
             </p>
             <div className="btn-row">
               <a className="btn" href="#fit">
@@ -70,18 +73,34 @@ export default function Home() {
         <FoxSitting className="hero__fox" />
       </section>
 
-      {/* 2. Note from Abe */}
+      {/* 2. How we work: diagnosis first */}
+      <section className="section" aria-labelledby="how-title">
+        <div className="container">
+          <SectionHead
+            eyebrow="How we work"
+            title="Diagnose first. ((Then)) build."
+            intro="Most businesses ask for one thing, like ads or a new site, when the real problem is somewhere else. We find it before we spend your money."
+            id="how-title"
+          />
+          <DiagnoseSteps />
+        </div>
+      </section>
+
+      {/* 3. Proof */}
+      <ProofStory />
+
+      {/* 4. Note from Abe */}
       <NoteFromAbe />
 
-      <Aside>Twelve things a growing business needs. Turn the pages.</Aside>
+      <Aside>Twelve tools in the box. We pick the right one for the job.</Aside>
 
-      {/* 3. Services */}
+      {/* 5. Services: the toolbox */}
       <section className="section" aria-labelledby="services-title" style={{ paddingTop: "3rem" }}>
         <div className="container">
           <SectionHead
-            eyebrow="What’s included"
-            title="Twelve notebooks, ((one)) team"
-            intro="Every service below comes with the plan. Each month we pick what matters most and get on with it."
+            eyebrow="The toolbox"
+            title="What we ((build with))"
+            intro="Once we know what’s holding you back, we pull from these. They are all on the table every month, for the same flat fee."
             id="services-title"
           />
           <ServiceCards />

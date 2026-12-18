@@ -117,6 +117,65 @@ export function SectionHead({
   );
 }
 
+/* ---------- Diagnose first: three steps ---------- */
+const diagnose = [
+  {
+    pastel: "butter",
+    title: "Find the real problem",
+    body: "We look at your offer, your website, your leads and your follow-up, and work out what is actually slowing growth. Sometimes it is not the thing you asked about.",
+  },
+  {
+    pastel: "mint",
+    title: "Pick the fix",
+    body: "One plain-English plan: what to fix first, what to leave alone, and what it should change. You see it before anything is built.",
+  },
+  {
+    pastel: "sky",
+    title: "Build it with you",
+    body: "We make the fix and keep it running. AI speeds up the work and keeps the cost down, and a named person checks every piece before it goes out.",
+  },
+];
+export function DiagnoseSteps() {
+  return (
+    <ol className="grid-3 clean-list">
+      {diagnose.map((d, i) => (
+        <li key={d.title} style={{ display: "flex" }}>
+          <div className="card card--pastel" data-pastel={d.pastel} style={{ width: "100%" }}>
+            <span className="pill">Step {i + 1}</span>
+            <h3>{d.title}</h3>
+            <p className="muted">{d.body}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+/* ---------- Proof: one real story ---------- */
+export function ProofStory() {
+  return (
+    <section className="section section--paper" aria-labelledby="proof-title">
+      <div className="container container--narrow">
+        <SectionHead
+          eyebrow="A real example"
+          title="They asked for ads. ((We found)) something else."
+          id="proof-title"
+        />
+        <p className="lead">
+          A beauty supply retailer came to us wanting Google Ads. When we looked, a small group of buyers drove a large
+          share of their revenue, buying clustered on predictable days, and they were hard to find on Google. The fix
+          was not more ads.
+        </p>
+        <p>
+          <Link className="text-link" href="/results">
+            Read how it played out <Arrow />
+          </Link>
+        </p>
+      </div>
+    </section>
+  );
+}
+
 /* ---------- Note from Abe ---------- */
 export function NoteFromAbe() {
   return (
