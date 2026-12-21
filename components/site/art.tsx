@@ -622,11 +622,11 @@ function FoxSittingParts() {
   );
 }
 
-/* ---------- Small step icons for the website-leads service ---------- */
+/* ---------- Small step icons for the Trail Pass ---------- */
 
 const stepStroke = { stroke: NAVY, strokeWidth: 2.6, strokeLinejoin: "round" as const, strokeLinecap: "round" as const };
 
-export function StepIcon({ name, className }: { name: "chat" | "envelope" | "calendar" | "report"; className?: string }) {
+export function StepIcon({ name, className }: { name: "search" | "chat" | "envelope" | "calendar" | "report"; className?: string }) {
   return (
     <svg viewBox="0 0 48 48" className={className} aria-hidden="true" focusable="false">
       {name === "chat" && (
@@ -649,6 +649,14 @@ export function StepIcon({ name, className }: { name: "chat" | "envelope" | "cal
           <path d="M5 18 H43" {...stepStroke} />
           <path d="M15 5 V12 M33 5 V12" {...stepStroke} />
           <path d="M16 30 L21 35 L32 24" fill="none" stroke={FOX_DEEP} strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" />
+        </>
+      )}
+      {name === "search" && (
+        <>
+          <circle cx="20" cy="20" r="13" fill={CREAM} {...stepStroke} />
+          <path d="M30 30 L43 43" stroke={NAVY} strokeWidth="6" strokeLinecap="round" />
+          <path d="M30 30 L43 43" stroke={FOX} strokeWidth="2.6" strokeLinecap="round" />
+          <path d="M13 17 Q16 12 21 12" fill="none" {...stepStroke} />
         </>
       )}
       {name === "report" && (

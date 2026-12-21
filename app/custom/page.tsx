@@ -16,7 +16,7 @@ import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata(
   "Custom growth work: a small marketing team, one monthly fee",
-  "For businesses that need more than the website-leads service: twelve marketing services from strategy to SEO, starting at $3,200 a month, month to month.",
+  "For businesses that need something bigger than a Trail Pass: twelve marketing services from strategy to SEO, starting at $3,200 a month, month to month.",
   "/custom",
 );
 
@@ -37,7 +37,7 @@ export default function Custom() {
     <PageShell>
       <PageHero
         title="Custom ((growth)) work"
-        intro="Need more than the website-leads service? We also take on a few custom growth clients."
+        intro="Need something bigger than a Trail Pass? We take on a few custom growth clients."
         eyebrow="Custom growth work"
         trail={[["Custom growth work"]]}
         aside="Twelve tools in the box. We pick the right one for the job."

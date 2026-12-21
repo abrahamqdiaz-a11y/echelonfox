@@ -96,7 +96,7 @@ export default function Results() {
       <section className="section section--paper" aria-labelledby="more-title">
         <div className="container container--narrow">
           <h2 className="h3" id="more-title" style={{ marginTop: 0 }}>
-            What about the website-leads service?
+            What about the Trail Pass?
           </h2>
           <p className="lead">More results coming as our first clients pass 60 days.</p>
           <p className="muted">We only post what a client’s own numbers back up. No made-up figures, ever.</p>

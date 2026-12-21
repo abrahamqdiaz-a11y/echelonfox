@@ -193,9 +193,9 @@ export function NoteFromAbe() {
               quote went out and nobody followed up.
             </p>
             <p>
-              So here’s the deal. My AI and I run it for you. Foxy does the round-the-clock work. I set it up, write
-              your follow-ups, check the conversations and answer for the results. You get a report every Monday, and
-              you can always reach a real person. That’s me.
+              So here’s the deal. My AI and I run it for you. Foxy works the night shift. I set it up, write your
+              messages, check the conversations and answer for the results. And if it isn’t working for you, you can
+              leave any month.
             </p>
             <p>
               Curious where your customers go? Ask for the free audit. Foxy loves a mystery, and I’ll send you what we
@@ -458,7 +458,7 @@ export function ClosingCta({
 }) {
   const custom = variant === "custom";
   const title = custom ? CUSTOM_CLOSING_TITLE : CLOSING_TITLE;
-  const text = note ?? (custom ? "Twenty minutes. No slides. Bring your questions." : "Free, no logins needed, and no call required. Abe sends it within 2 business days.");
+  const text = note ?? (custom ? "Twenty minutes. No slides. Bring your questions." : "Free, no logins and no call needed. Abe sends it within 2 business days.");
   const cta = custom ? BOOK_CALL : { label: "Get your free audit", href: "/audit" };
   return (
     <section className="closing" aria-labelledby="closing-title">

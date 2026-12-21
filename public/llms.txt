@@ -1,12 +1,20 @@
 # EchelonFox
 
-> EchelonFox turns a small business's website visitors into customers. An AI assistant answers the client's website and missed calls in English and Spanish, captures every lead, follows up until people book, and sends the owner a report every Monday. Abe Quinn and his AI run it. Plans: Capture $300/month, Convert $500/month, Grow $1,000/month (adds SEO and AI search). One-time setup $500; 3-month minimum, then month to month.
+> EchelonFox turns a small business's website into its best salesperson. Sold as a monthly Trail Pass, it helps people find the business on Google and AI tools, catches every lead from the website, answers customers day and night in English and Spanish, and follows up automatically until they book. The owner gets a Field Report every Monday. Abe Quinn and his AI assistant, Foxy, run it. Passes: Starter $300/month, Plus $500/month, Pro $1,000/month. Add-ons: Sell more online $200/month, Hire faster $150/month. One-time setup $500 (half to start, half at go-live); the monthly fee starts when it's live; no long contract.
 
-## The website-leads service
+## The Trail Pass
 
+- [Get found](https://echelonfox.com/services/get-found)
+- [Catch every lead](https://echelonfox.com/services/catch-every-lead)
+- [Answer day and night](https://echelonfox.com/services/answer-day-and-night)
+- [Follow up automatically](https://echelonfox.com/services/follow-up)
+- [Signs that talk back](https://echelonfox.com/services/signs-that-talk-back)
+- [Sell more online](https://echelonfox.com/services/sell-more-online)
+- [Hire faster](https://echelonfox.com/services/hire-faster)
 - [How it works and interactive demo](https://echelonfox.com/how-it-works)
 - [Pricing](https://echelonfox.com/pricing)
 - [Free audit](https://echelonfox.com/audit)
+- [Free 2-minute website check](https://echelonfox.com/website-check)
 
 ## Custom growth work (starting at $3,200 a month): [overview](https://echelonfox.com/custom)
 

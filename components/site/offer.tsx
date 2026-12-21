@@ -1,19 +1,23 @@
 import Link from "next/link";
 import {
   AUDIT,
+  CHECK,
   FACEBOOK_URL,
-  addOn,
+  addOns,
+  everyPass,
   howSteps,
-  leaks,
-  plans,
+  offerServices,
+  passGives,
+  passes,
   sampleReport,
   terms,
   timeline,
 } from "@/lib/offer";
 import { SITE } from "@/lib/site";
 import Arrow from "./Arrow";
+import ExampleScreen from "./ExampleScreen";
 import { SectionHead } from "./sections";
-import { FoxDetective, FoxHead, StepIcon, Tick } from "./art";
+import { Barcode, FoxDetective, FoxHead, StepIcon, Tick } from "./art";
 
 /**
  * Placeholder for content that still needs a fact from Abe. It shows on local
@@ -25,20 +29,109 @@ export function Tk({ children }: { children: React.ReactNode }) {
   return <mark className="tk">{children}</mark>;
 }
 
-/** "Or message us AUDIT on Facebook". Shows a TK marker until FACEBOOK_URL is set. */
-export function FacebookAudit() {
-  if (!FACEBOOK_URL) return <Tk>[TK: Facebook page URL] Or message us AUDIT on Facebook</Tk>;
+/** A handwritten Foxy margin note, set at a slight angle. */
+export function FoxyNote({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return (
-    <a className="text-link" href={FACEBOOK_URL} target="_blank" rel="noopener noreferrer">
-      Or message us AUDIT on Facebook<span className="sr-only"> (opens in a new tab)</span>
-    </a>
+    <p className={`foxy-note ${className}`}>
+      <span className="sr-only">Foxy’s note: </span>
+      {children}
+    </p>
   );
 }
 
-/* ---------- 2. My AI and I ---------- */
+/** "Or message us AUDIT on Facebook" plus the 2-minute check. */
+export function AltCtas() {
+  return (
+    <span className="alt-ctas">
+      {FACEBOOK_URL ? (
+        <a className="text-link" href={FACEBOOK_URL} target="_blank" rel="noopener noreferrer">
+          Or message us AUDIT on Facebook<span className="sr-only"> (opens in a new tab)</span>
+        </a>
+      ) : (
+        <Tk>[TK: Facebook page URL] Or message us AUDIT on Facebook</Tk>
+      )}
+      <Link className="text-link" href={CHECK.href}>
+        Or take the {CHECK.label.toLowerCase()} <Arrow />
+      </Link>
+    </span>
+  );
+}
+
+/* ---------- 2. One Trail Pass gives you ---------- */
+export function PassGives() {
+  return (
+    <section className="section" aria-labelledby="gives-title">
+      <div className="container">
+        <div className="ticket pass-gives">
+          <div className="ticket__stub pass-gives__stub">
+            <span className="ticket__label">Trail pass · Admit one business</span>
+            <FoxDetective className="pass-gives__fox" />
+            <Barcode className="ticket__barcode" />
+            <span className="ticket__serial">No. EF-TRAIL-PASS</span>
+          </div>
+          <div className="ticket__main">
+            <h2 className="h2" id="gives-title" style={{ margin: 0 }}>
+              One Trail Pass gives you
+            </h2>
+            <ul className="ticket__list pass-gives__list">
+              {passGives.map((g) => (
+                <li key={g}>
+                  <Tick />
+                  {g}
+                </li>
+              ))}
+            </ul>
+            <p className="muted" style={{ margin: 0 }}>
+              Plus a Field Report every Monday, real-person support and regular improvements.
+            </p>
+            <div className="btn-row">
+              <Link className="btn btn--navy" href="#pricing">
+                See the passes
+              </Link>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- 3. The seven services, as stacking cards ---------- */
+export function ServiceStack() {
+  return (
+    <ol className="service-stack clean-list">
+      {offerServices.map((s, i) => (
+        <li
+          key={s.slug}
+          className="service-card"
+          data-pastel={s.pastel}
+          style={{ ["--i" as string]: i }}
+        >
+          <div className="service-card__text">
+            <span className="service-card__num" aria-hidden="true">
+              {String(i + 1).padStart(2, "0")}
+            </span>
+            <h3>{s.title}</h3>
+            <p>{s.description}</p>
+            <p className="service-card__passes">
+              <strong>Included in:</strong> {s.includedIn}
+            </p>
+            <FoxyNote>{s.note}</FoxyNote>
+            <Link className="btn btn--navy" href={`/services/${s.slug}`}>
+              How it works<span className="sr-only">: {s.title}</span> <Arrow />
+            </Link>
+          </div>
+          <ExampleScreen kind={s.screen} />
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+/* ---------- 4. My AI and I ---------- */
 export function MeetTeam() {
   return (
-    <section className="section" aria-labelledby="team-title">
+    <section className="section section--paper" aria-labelledby="team-title">
       <div className="container">
         <SectionHead eyebrow="Meet the team" title="My AI ((and I))" id="team-title" center />
         <ul className="team clean-list">
@@ -46,10 +139,7 @@ export function MeetTeam() {
             <FoxDetective className="team__avatar team__avatar--fox" />
             <div>
               <h3>Foxy, the AI</h3>
-              <p>
-                Answers your site and missed calls around the clock, captures every lead and never forgets a
-                follow-up.
-              </p>
+              <p>Works the night shift. Answers your site, catches every lead and never forgets a follow-up.</p>
             </div>
           </li>
           <li className="team__card card card--pastel" data-pastel="sky">
@@ -58,9 +148,7 @@ export function MeetTeam() {
             </span>
             <div>
               <h3>Abe, the human</h3>
-              <p>
-                Sets it up, writes your follow-ups, checks the conversations and is accountable for results.
-              </p>
+              <p>Sets it up, writes your messages, checks the conversations and is accountable for results.</p>
             </div>
           </li>
         </ul>
@@ -69,31 +157,7 @@ export function MeetTeam() {
   );
 }
 
-/* ---------- 3. The problem ---------- */
-export function Leaks() {
-  return (
-    <section className="section section--paper" aria-labelledby="leaks-title">
-      <div className="container">
-        <SectionHead eyebrow="The problem" title="Most visitors leave ((without a word))" id="leaks-title" />
-        <ul className="grid-3 clean-list">
-          {leaks.map((l) => (
-            <li key={l.title} style={{ display: "flex" }}>
-              <div className="card card--pastel" data-pastel={l.pastel} style={{ width: "100%" }}>
-                <h3>{l.title}.</h3>
-                <p>{l.body}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-        <p className="stat-line">
-          <Tk>[STAT TK: source needed]</Tk>
-        </p>
-      </div>
-    </section>
-  );
-}
-
-/* ---------- 4. How it works ---------- */
+/* ---------- 5. How it works ---------- */
 export function HowSteps({ link = true }: { link?: boolean }) {
   return (
     <>
@@ -118,47 +182,18 @@ export function HowSteps({ link = true }: { link?: boolean }) {
   );
 }
 
-/* ---------- 5. What's included, grouped by plan ---------- */
-export function IncludedByPlan({ headingLevel = 3 }: { headingLevel?: 2 | 3 }) {
-  const H = headingLevel === 2 ? "h2" : "h3";
+/* ---------- 6. The Monday Field Report (postcard style) ---------- */
+export function FieldReport() {
   return (
-    <div className="included-plans">
-      {plans.map((p) => (
-        <div key={p.id} className="card card--pastel included-plan" data-pastel={p.pastel}>
-          <H className="included-plan__name">{p.name}</H>
-          {p.builds && <p className="included-plan__builds">Everything in {p.builds}, plus</p>}
-          <ul className="included-plan__list clean-list">
-            {p.adds.map((a) => (
-              <li key={a.title}>
-                <Tick />
-                <span>
-                  <strong>{a.title}.</strong> {a.body}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
-      <div className="card included-plan included-plan--addon">
-        <span className="pill">Add-on</span>
-        <H className="included-plan__name">{addOn.name}</H>
-        <p>{addOn.body}</p>
-      </div>
-    </div>
-  );
-}
-
-/* ---------- 6. Sample Monday report ---------- */
-export function MondayReport() {
-  return (
-    <figure className="report" aria-labelledby="report-caption">
+    <figure className="report postcard-report" aria-labelledby="report-caption">
+      <span className="tape" aria-hidden="true" />
       <div className="report__head">
         <FoxHead className="report__fox" />
         <div>
-          <p className="report__title">Monday report</p>
-          <p className="report__sub">Last week, from Foxy</p>
+          <p className="report__title">The Monday Field Report</p>
+          <p className="report__sub">Trail mail from Foxy · last week</p>
         </div>
-        <span className="report__label">Example report</span>
+        <span className="report__label">Example</span>
       </div>
       <dl className="report__grid">
         {sampleReport.map((m) => (
@@ -169,8 +204,8 @@ export function MondayReport() {
         ))}
       </dl>
       <figcaption id="report-caption" className="report__note">
-        <span className="hand">Foxy says:</span> 6 missed calls caught this week. Nobody got away.
-        <span className="sr-only"> These are example numbers.</span>
+        <span className="hand report__hand">6 missed calls caught. Nobody got away.</span>
+        <span className="sr-only"> Example numbers.</span>
       </figcaption>
     </figure>
   );
@@ -188,14 +223,14 @@ export function Investigation() {
           </h2>
           <p className="lead">
             We check your traffic, test your website like a customer would, and show you where people leave. Free, no
-            logins needed, and no call required.
+            logins and no call needed.
           </p>
           <div className="btn-row">
             <Link className="btn" href={AUDIT.href}>
               {AUDIT.label}
             </Link>
-            <FacebookAudit />
           </div>
+          <AltCtas />
         </div>
         <CaseFile />
       </div>
@@ -228,38 +263,84 @@ export function CaseFile() {
   );
 }
 
-/* ---------- 8. Pricing ---------- */
-export function PlanCards({ headingLevel = 3 }: { headingLevel?: 2 | 3 }) {
+/* ---------- 8. Trail Pass tickets ---------- */
+export function PassCards({ headingLevel = 3, withTerms = true }: { headingLevel?: 2 | 3; withTerms?: boolean }) {
   const H = headingLevel === 2 ? "h2" : "h3";
   return (
     <>
-      <ul className="plans clean-list">
-        {plans.map((p) => (
-          <li key={p.id} className={`plan${p.popular ? " plan--popular" : ""}`} data-pastel={p.pastel}>
+      <ul className="passes clean-list">
+        {passes.map((p) => (
+          <li key={p.id} className={`pass${p.popular ? " pass--popular" : ""}`} data-pastel={p.pastel}>
             {p.popular && <span className="plan__badge">Most popular</span>}
-            <H className="plan__name">{p.name}</H>
-            <p className="plan__price">
-              {p.priceLabel}
-              <small>/month</small>
-            </p>
-            <p className="plan__line">{p.line}</p>
-            <Link className={`btn btn--block${p.popular ? "" : " btn--navy"}`} href={AUDIT.href}>
-              {AUDIT.label}
-              <span className="sr-only"> (for the {p.name} plan)</span>
-            </Link>
+            <div className="pass__stub">
+              <span className="ticket__label">Trail pass</span>
+              <H className="pass__name">{p.name}</H>
+              <p className="pass__price">
+                {p.priceLabel}
+                <small>/month</small>
+              </p>
+            </div>
+            <div className="pass__main">
+              <p className="pass__line">{p.line}</p>
+              {p.builds && <p className="pass__builds">Everything in {p.builds}, plus:</p>}
+              <ul className="pass__list clean-list">
+                {p.includes.map((x) => (
+                  <li key={x}>
+                    <Tick />
+                    {x}
+                  </li>
+                ))}
+              </ul>
+              <Link className={`btn btn--block${p.popular ? "" : " btn--navy"}`} href={AUDIT.href}>
+                {AUDIT.label}
+                <span className="sr-only"> (for the {p.name} pass)</span>
+              </Link>
+              <span className="ticket__serial pass__serial">No. {p.serial}</span>
+            </div>
           </li>
         ))}
       </ul>
-      <PlanTerms />
+      <AddOnRow />
+      {withTerms && <PassTerms />}
     </>
   );
 }
 
-export function PlanTerms() {
+export function AddOnRow() {
+  return (
+    <p className="addon-row">
+      <span className="pill">Add-ons</span>{" "}
+      {addOns.map((a, i) => (
+        <span key={a.slug}>
+          {i > 0 && " · "}
+          <Link className="text-link" href={`/services/${a.slug}`}>
+            {a.name}
+          </Link>{" "}
+          {a.priceLabel}/month
+        </span>
+      ))}
+    </p>
+  );
+}
+
+export function PassTerms() {
   return (
     <ul className="plan-terms clean-list">
       {terms.map((t) => (
         <li key={t}>{t}</li>
+      ))}
+    </ul>
+  );
+}
+
+export function EveryPass() {
+  return (
+    <ul className="every-pass clean-list">
+      {everyPass.map((e) => (
+        <li key={e}>
+          <Tick />
+          {e}
+        </li>
       ))}
     </ul>
   );
@@ -279,30 +360,25 @@ export function StartTimeline() {
   );
 }
 
-/* ---------- Structured data: the service and its three plans ---------- */
+/* ---------- Structured data: the Trail Pass and its three passes ---------- */
 export function ServiceSchema() {
   const schema = {
     "@context": "https://schema.org",
     "@type": "Service",
-    name: "Website leads service",
-    serviceType: "AI website chat, missed-call text-back and lead follow-up",
+    name: "EchelonFox Trail Pass",
+    serviceType: "Website lead capture, AI chat and follow-up for small businesses",
     description: SITE.description,
     url: `${SITE.url}/pricing`,
     provider: { "@type": "Organization", name: SITE.publicName, url: SITE.url },
     areaServed: { "@type": "Country", name: "United States" },
     availableLanguage: ["English", "Spanish"],
-    offers: plans.map((p) => ({
+    offers: passes.map((p) => ({
       "@type": "Offer",
-      name: `${p.name} plan`,
+      name: `${p.name} Trail Pass`,
       description: p.line,
       price: p.price,
       priceCurrency: "USD",
-      priceSpecification: {
-        "@type": "UnitPriceSpecification",
-        price: p.price,
-        priceCurrency: "USD",
-        unitText: "MONTH",
-      },
+      priceSpecification: { "@type": "UnitPriceSpecification", price: p.price, priceCurrency: "USD", unitText: "MONTH" },
       url: `${SITE.url}/pricing#${p.id}`,
     })),
   };

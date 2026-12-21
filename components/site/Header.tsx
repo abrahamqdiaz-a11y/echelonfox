@@ -53,7 +53,7 @@ export default function Header() {
     if (el.open) dropdowns().forEach((d) => d !== el && (d.open = false));
   };
   const current = (href: string) =>
-    href.includes("#") ? false : href === "/" ? pathname === href : pathname === href || pathname.startsWith(`${href}/`);
+    href === "/#services" ? pathname.startsWith("/services/") : href.includes("#") ? false : href === "/" ? pathname === href : pathname === href || pathname.startsWith(`${href}/`);
 
   return (
     <header className="site-header">
@@ -74,8 +74,8 @@ export default function Header() {
                       {item.label} <Chevron />
                     </summary>
                     <div className="nav-dropdown__panel">
-                      <Link href={item.href} className="nav-dropdown__all" aria-current={pathname === item.href ? "page" : undefined}>
-                        Overview <Arrow />
+                      <Link href={item.href} className="nav-dropdown__all">
+                        All seven services <Arrow />
                       </Link>
                       {item.children.map((c) => (
                         <Link key={c.href} href={c.href} data-pastel={c.color} aria-current={pathname === c.href ? "page" : undefined}>
@@ -121,9 +121,7 @@ export default function Header() {
                   </summary>
                   <ul>
                     <li>
-                      <Link href={item.href} aria-current={pathname === item.href ? "page" : undefined}>
-                        Overview
-                      </Link>
+                      <Link href={item.href}>All seven services</Link>
                     </li>
                     {item.children.map((c) => (
                       <li key={c.href}>

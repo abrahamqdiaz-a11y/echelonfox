@@ -1,12 +1,12 @@
 import PageShell from "@/components/site/PageShell";
 import JourneyDemo from "@/components/site/JourneyDemo";
 import { Aside, ClosingCta, PageHero, SectionHead } from "@/components/site/sections";
-import { HowSteps, MondayReport, ServiceSchema, StartTimeline } from "@/components/site/offer";
+import { HowSteps, FieldReport, ServiceSchema, StartTimeline } from "@/components/site/offer";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata(
   "How it works: from website visitor to booked customer",
-  "Step through what your customers would see: the AI chat at 9:47 pm, the quote by text, the follow-ups, the missed-call text-back and your Monday report.",
+  "Step through what your customers would see: the AI chat at 9:47 pm, the quote by text, the follow-ups, the missed-call text-back and your Monday Field Report.",
   "/how-it-works",
 );
 
@@ -15,7 +15,7 @@ export default function HowItWorks() {
     <PageShell>
       <PageHero
         title="From visitor to ((booked))"
-        intro="Foxy answers your website and missed calls, follows up until people book, and Abe sends you a report every Monday. Here is the whole journey, step by step."
+        intro="Foxy works the night shift: answering your site, catching leads and following up until people book. Abe sends you a Field Report every Monday. Here is the whole journey, step by step."
         eyebrow="How it works"
         trail={[["How it works"]]}
         aside="Grab a coffee. It takes about a minute."
@@ -47,7 +47,7 @@ export default function HowItWorks() {
       <section className="section" aria-labelledby="report-title">
         <div className="container split split--even report-split">
           <div>
-            <p className="eyebrow">The Monday report</p>
+            <p className="eyebrow">The Monday Field Report</p>
             <h2 className="h2" id="report-title">
               See what happened last week
             </h2>
@@ -56,7 +56,7 @@ export default function HowItWorks() {
               How many new reviews came in.
             </p>
           </div>
-          <MondayReport />
+          <FieldReport />
         </div>
       </section>
 

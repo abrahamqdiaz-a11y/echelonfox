@@ -115,8 +115,15 @@ for path in paths:
         check(any(s.get('@type') == 'Service' for s in pages[path].schemas), f'{path}: missing Service schema')
         check('/contact' in pages[path].links, f'{path}: missing Book a call button')
         check('/custom' in pages[path].links, f'{path}: breadcrumb should lead back to /custom')
-    check(not (path.startswith(('/services', '/insights', '/what-we-do')) or path == '/work' or path.startswith('/work/')), f'{path}: retired URL in sitemap')
-expected_paths = ['/', '/how-it-works', '/audit', '/custom', '/pricing', '/results', '/workshops', '/workshops/sales', '/workshops/ai-for-teams',
+    if path.startswith('/services/'):
+        check(any(s.get('@type') == 'Service' for s in pages[path].schemas), f'{path}: missing Service schema')
+        check(any(s.get('@type') == 'FAQPage' for s in pages[path].schemas), f'{path}: missing FAQ schema')
+        check('/audit' in pages[path].links, f'{path}: missing audit button')
+        check('Example' in ' '.join(pages[path].text), f'{path}: example screen must be labelled Example')
+    check(not (path.startswith(('/insights', '/what-we-do')) or path == '/services' or path == '/work' or path.startswith('/work/')), f'{path}: retired URL in sitemap')
+expected_paths = ['/', '/how-it-works', '/audit', '/custom', '/pricing', '/website-check',
+    '/services/get-found', '/services/catch-every-lead', '/services/answer-day-and-night', '/services/follow-up',
+    '/services/signs-that-talk-back', '/services/sell-more-online', '/services/hire-faster', '/results', '/workshops', '/workshops/sales', '/workshops/ai-for-teams',
     '/resources', '/fractional-cmo', '/fractional-cmo/cost', '/fractional-cmo/first-90-days', '/tools', '/tools/ai-search-check',
     '/try-one-task', '/nonprofits', '/newsletter', '/contact', '/terms', '/privacy',
     '/whats-included/paid-ads/google-ads', '/whats-included/paid-ads/reddit-ads', '/whats-included/paid-ads/chatgpt-ads']
@@ -146,10 +153,10 @@ for path in paths:
 
 # Prices: the three plans, the add-on, setup and the custom price, nothing invented.
 home, pricing = ' '.join(pages['/'].text), ' '.join(pages['/pricing'].text)
-for price in ['$300', '$500', '$1,000', '$150']:
+for price in ['$300', '$500', '$1,000', '$150', '$200']:
     check(price in home and price in pricing, f'{price} missing from home or pricing')
 check('$3,200' in ' '.join(pages['/custom'].text), 'custom price missing from /custom')
-allowed = {'300', '500', '1,000', '150', '3,200'}
+allowed = {'300', '500', '1,000', '150', '200', '3,200'}
 # The demo's example cleaning business quotes its own (example) prices.
 demo_allowed = {'140', '170', '155'}
 for path, page in pages.items():
@@ -168,6 +175,14 @@ check(any(s.get('@type') == 'Organization' for s in pages['/'].schemas), 'Organi
 audit_fields = {'name', 'business', 'website', 'email', 'phone', 'headache', 'bot-field'}
 check(audit_fields <= pages['/audit'].fields, f'/audit: missing form fields {audit_fields - pages["/audit"].fields}')
 check(audit_fields <= static_form.fields, 'Netlify definition does not match audit fields')
+check({'email', 'score', 'answers', 'bot-field'} <= static_form.fields, 'Netlify definition missing website-check fields')
+check('/website-check' in pages['/audit'].links, '/audit: missing link to the 2-minute check')
+# The seven services: one card each on the homepage, in order, each with a Foxy note.
+home_html = file_for('/').read_text()
+for slug in ['get-found', 'catch-every-lead', 'answer-day-and-night', 'follow-up', 'signs-that-talk-back', 'sell-more-online', 'hire-faster']:
+    check(f'href="/services/{slug}"' in home_html, f'/: missing service card for {slug}')
+check(home_html.count('class="foxy-note') >= 8, '/: Foxy notes missing')
+check('id="pricing"' in home_html and 'id="services"' in home_html and 'id="faq"' in home_html, '/: anchors missing')
 # The demo is labelled as a demo, and works without JavaScript (all steps in the HTML).
 demo = ' '.join(pages['/how-it-works'].text)
 check('Example business and names' in demo, '/how-it-works: demo label missing')
@@ -183,7 +198,7 @@ if 'export const testimonials: Testimonial[] = [];' in (ROOT / 'lib/testimonials
 
 # Retired URLs redirect.
 config = (ROOT / 'next.config.ts').read_text()
-for src in ['/what-we-do', '/work', '/insights', '/our-approach', '/embedded-growth-team', '/services', '/whats-included']:
+for src in ['/what-we-do', '/work', '/insights', '/our-approach', '/embedded-growth-team', '/services', '/whats-included', '/check']:
     check(f'moved("{src}"' in config, f'missing redirect for {src}')
 check('moved("/pricing"' not in config, '/pricing is a live page and must not redirect')
 

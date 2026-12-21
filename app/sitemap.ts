@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { services, adChannels } from "@/lib/services";
 import { articles } from "@/lib/articles";
 import { workshops } from "@/lib/workshops";
+import { offerServices } from "@/lib/offer";
 
 const BASE = "https://echelonfox.com";
 const REDESIGN = "2026-12-21";
@@ -10,7 +11,9 @@ type Entry = [path: string, priority: number, changeFrequency?: MetadataRoute.Si
 
 const entries: Entry[] = [
   ["", 1],
+  ...offerServices.map((s): Entry => [`/services/${s.slug}`, 0.9]),
   ["/how-it-works", 0.9],
+  ["/website-check", 0.8],
   ["/audit", 0.9],
   ["/custom", 0.7],
   ...services.map((s): Entry => [`/whats-included/${s.slug}`, 0.8]),

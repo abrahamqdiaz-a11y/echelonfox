@@ -77,20 +77,33 @@ const rootNode = createRoot(document.getElementById("app"));
     "/pricing",
   );
   assert(document.querySelector('.skip-link[href="#main"]'));
-  assert.equal(document.querySelectorAll(".nav-dropdown").length, 0, "no dropdowns in the new menu");
-  const labels = [...document.querySelectorAll(".site-nav > ul > li")].map((li) => li.textContent.trim());
-  assert.deepEqual(labels, ["How it works", "What’s included", "Pricing", "Results", "FAQ", "Free audit"], "menu order");
+  const dropdowns = document.querySelectorAll(".nav-dropdown");
+  assert.equal(dropdowns.length, 1, "Services dropdown");
+  const panelLinks = [...dropdowns[0].querySelectorAll(".nav-dropdown__panel a")].map((a) => a.getAttribute("href"));
+  assert.equal(panelLinks.length, 8, "all seven plus the overview");
+  assert.deepEqual(panelLinks.slice(1), ["/services/get-found", "/services/catch-every-lead", "/services/answer-day-and-night", "/services/follow-up", "/services/signs-that-talk-back", "/services/sell-more-online", "/services/hire-faster"]);
+  const details = dropdowns[0];
+  details.open = true;
+  await act(async () => document.dispatchEvent(new window.KeyboardEvent("keydown", { key: "Escape", bubbles: true })));
+  assert(!details.open);
+  assert.equal(document.activeElement, details.querySelector("summary"));
+  const labels = [...document.querySelectorAll(".site-nav > ul > li")].map((li) => li.querySelector("summary, a").textContent.trim());
+  assert.deepEqual(labels, ["Services", "How it works", "Pricing", "Results", "FAQ", "Free audit"], "menu order");
   assert(document.querySelector('.site-nav a.btn[href="/audit"]'), "Free audit button");
   assert(document.querySelector('.mobile-nav a.btn[href="/audit"]'), "Free audit button on mobile");
+  assert.equal(document.querySelectorAll('.mobile-nav a[href^="/services/"]').length, 7, "services listed in the mobile menu");
   for (const gone of ["/workshops", "/resources", "/tools", "/newsletter", "/contact"]) {
     assert(!document.querySelector(`.site-nav a[href="${gone}"]`), `${gone} left the main menu`);
   }
+  pathname = "/services/follow-up";
+  await act(async () => rootNode.render(React.createElement(Header)));
+  assert(details.querySelector("summary").classList.contains("is-current"), "service page marks Services as current");
   pathname = "/audit";
   await act(async () => rootNode.render(React.createElement(Header)));
   assert.equal(document.querySelector('.site-nav a[aria-current="page"]').getAttribute("href"), "/audit");
   await act(async () => rootNode.unmount());
   console.log(
-    "PASS: mobile toggle, Escape and focus return, route-change reset, current page, menu order and the Free audit button.",
+    "PASS: mobile toggle, Escape and focus return, route-change reset, current page, the Services dropdown (desktop and mobile), menu order and the Free audit button.",
   );
 })().catch((e) => {
   console.error(e);

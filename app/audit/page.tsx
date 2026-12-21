@@ -1,7 +1,7 @@
 import PageShell from "@/components/site/PageShell";
 import AuditForm from "@/components/site/AuditForm";
 import { PageHero } from "@/components/site/sections";
-import { CaseFile, FacebookAudit } from "@/components/site/offer";
+import { AltCtas, CaseFile } from "@/components/site/offer";
 import { Tick } from "@/components/site/art";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -35,9 +35,9 @@ export default function Audit() {
               Tell us where to look
             </h2>
             <AuditForm />
-            <p style={{ marginTop: "1.4rem" }}>
-              <FacebookAudit />
-            </p>
+            <div style={{ marginTop: "1.4rem" }}>
+              <AltCtas />
+            </div>
           </div>
           <div>
             <h2 className="h3" style={{ marginTop: 0 }}>

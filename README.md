@@ -1,6 +1,6 @@
 # EchelonFox
 
-Marketing website for EchelonFox, run by Abe Quinn. It sells one productized service: an AI assistant (Foxy) answers a small business's website and missed calls in English and Spanish, captures leads, follows up until they book and sends a Monday report. Plans: Capture $300, Convert $500, Grow $1,000 a month. The older custom growth offer (twelve services) lives at /custom. Built with Next.js 16, React and TypeScript.
+Marketing website for EchelonFox, run by Abe Quinn. It sells one packaged service, the monthly Trail Pass: seven services that turn a small business's website into its best salesperson, run by Abe and his AI assistant, Foxy. Passes: Starter $300, Plus $500, Pro $1,000 a month, plus two add-ons. The older custom growth offer (twelve services) lives at /custom. Built with Next.js 16, React and TypeScript.
 
 The look is "field notes from a fox": deep navy, fox orange, warm cream and moss green, with soft pastels for the notebook pages. Headlines use Bricolage Grotesque, body text uses Figtree and side comments use Caveat. All three are bundled at build time by `next/font/google`, so no font requests reach Google from a visitor's browser. Every illustration is hand-built SVG in `components/site/art.tsx`.
 
@@ -15,10 +15,14 @@ Production remains hosted on Netlify. Contact and newsletter submissions depend 
 
 ## Where things live
 
-- `lib/offer.ts`: **the website-leads plans and prices**, features, FAQs, the demo script and `FACEBOOK_URL` (still TK). Change a price here and it changes everywhere, structured data included.
+- `lib/offer.ts`: **the seven services, the Trail Passes, add-ons and prices**, FAQs, the 2-minute check questions and scoring, the demo script, and the TKs `FACEBOOK_URL` and `FOUNDER_VIDEO_URL`. Change a price here and it changes everywhere, structured data included.
 - `lib/site.ts`: contact details, the custom growth price (`PRICE`, shown on /custom), the Book a call link and the main navigation.
 - `components/site/offer.tsx`: homepage and pricing sections for the service, plus `<Tk>` placeholders (shown on previews, hidden when Netlify's `CONTEXT` is `production`).
 - `components/site/JourneyDemo.tsx`: the scripted demo on /how-it-works. No AI, no backend.
+- `app/services/[slug]/page.tsx`: one page per service, generated from `lib/offer.ts`.
+- `components/site/ExampleScreen.tsx`: the HTML/CSS example screens on service cards and pages.
+- `components/site/WebsiteCheck.tsx`: the 2-minute website check (front-end scoring; optional email goes to Netlify form `website-check`).
+- `components/site/Floating.tsx`: the founder bubble (bottom left) and the check pill (bottom right). Both step aside while they would cover text or a control.
 - `components/site/AuditForm.tsx`: the free audit form (Netlify form `audit`).
 - `components/site/ChatWidget.tsx`: empty slot for the future live chat; loads `NEXT_PUBLIC_CHAT_WIDGET_SRC` only when set.
 - `lib/services.ts`: the 12 services and 3 ad-channel pages (problem, what’s included, exclusions, FAQs, pastel colour, icon). Pages are generated from this file.

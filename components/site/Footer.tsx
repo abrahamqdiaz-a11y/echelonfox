@@ -1,20 +1,24 @@
 import Link from "next/link";
 import { SITE } from "@/lib/site";
-import { AUDIT } from "@/lib/offer";
+import { AUDIT, offerServices } from "@/lib/offer";
 import Wordmark from "./Wordmark";
 import { Campfire, Stars } from "./art";
 
 const columns: { title: string; links: [string, string][] }[] = [
   {
-    title: "Website leads",
+    title: "Services",
+    links: offerServices.map((x) => [x.title, `/services/${x.slug}`] as [string, string]),
+  },
+  {
+    title: "The Trail Pass",
     links: [
       ["How it works", "/how-it-works"],
       ["See the demo", "/how-it-works#demo"],
-      ["What’s included", "/#included"],
       ["Pricing", "/pricing"],
       ["Results", "/results"],
       ["FAQ", "/#faq"],
       ["Free audit", "/audit"],
+      ["2-minute website check", "/website-check"],
     ],
   },
   {

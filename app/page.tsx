@@ -1,30 +1,33 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import PageShell from "@/components/site/PageShell";
 import FitChecklist from "@/components/site/FitChecklist";
 import NewsletterSignup from "@/components/site/NewsletterSignup";
 import { Aside, ClosingCta, FaqSchema, Faqs, NoteFromAbe, SectionHead } from "@/components/site/sections";
 import {
+  FieldReport,
+  FoxyNote,
   HowSteps,
-  IncludedByPlan,
   Investigation,
-  Leaks,
   MeetTeam,
-  MondayReport,
-  PlanCards,
+  PassCards,
+  PassGives,
   ServiceSchema,
+  ServiceStack,
   StartTimeline,
 } from "@/components/site/offer";
 import { BrushTail, Circled, FoxDetective, HandTitle, Stars } from "@/components/site/art";
 import { AUDIT, offerFaqs } from "@/lib/offer";
 import { SITE } from "@/lib/site";
-import type { Metadata } from "next";
+
+const TITLE = "EchelonFox: Turn your website into your best salesperson";
 
 export const metadata: Metadata = {
-  title: { absolute: "EchelonFox: Turn website visitors into customers" },
+  title: { absolute: TITLE },
   description: SITE.description,
   alternates: { canonical: SITE.url },
   openGraph: {
-    title: "EchelonFox: Turn website visitors into customers",
+    title: TITLE,
     description: SITE.description,
     url: SITE.url,
     type: "website",
@@ -32,12 +35,7 @@ export const metadata: Metadata = {
     siteName: SITE.publicName,
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: `Foxy, the EchelonFox AI. ${SITE.headline}` }],
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "EchelonFox: Turn website visitors into customers",
-    description: SITE.description,
-    images: ["/opengraph-image"],
-  },
+  twitter: { card: "summary_large_image", title: TITLE, description: SITE.description, images: ["/opengraph-image"] },
 };
 
 export default function Home() {
@@ -66,8 +64,8 @@ export default function Home() {
               Stop losing the <Circled>customers</Circled> already on your website.
             </h1>
             <p className="lead">
-              Our AI answers your website and missed calls, day and night, in English and Spanish. It catches every
-              lead, follows up until they book, and we send you a report every Monday.
+              Get found, catch every lead, answer customers day and night and follow up until they book. Foxy works the
+              night shift. Abe makes sure it pays off.
             </p>
             <div className="btn-row">
               <Link className="btn" href={AUDIT.href}>
@@ -80,57 +78,53 @@ export default function Home() {
             <p className="hero__small">Works on the website you already have.</p>
           </div>
         </div>
-        <FoxDetective className="hero__fox hero__fox--detective" title="Foxy, the EchelonFox AI assistant, with a magnifying glass" />
+        <div className="hero__art">
+          <FoxyNote className="hero__note">Foxes work nights.</FoxyNote>
+          <FoxDetective className="hero__fox hero__fox--detective" title="Foxy, the EchelonFox AI assistant, with a magnifying glass" />
+        </div>
       </section>
 
-      {/* 2. Meet the team */}
-      <MeetTeam />
+      {/* 2. One Trail Pass gives you */}
+      <PassGives />
 
-      {/* 3. The problem */}
-      <Leaks />
-
-      {/* 4. How it works */}
-      <section className="section" aria-labelledby="how-title">
+      {/* 3. The seven services */}
+      <section className="section section--sand" id="services" aria-labelledby="services-title">
         <div className="container">
           <SectionHead
-            eyebrow="How it works"
-            title="Four steps. ((Every)) visitor."
-            intro="Foxy works the night shift. Abe checks the work."
-            id="how-title"
+            eyebrow="Seven services"
+            title="Everything your website ((should be doing))"
+            intro="Pick a pass and add what you need. Every service works on the website you already have."
+            id="services-title"
           />
+          <ServiceStack />
+        </div>
+      </section>
+
+      {/* 4. Meet the team */}
+      <MeetTeam />
+
+      {/* 5. How it works */}
+      <section className="section" aria-labelledby="how-title">
+        <div className="container">
+          <SectionHead eyebrow="How it works" title="Four steps. ((Every)) visitor." id="how-title" />
           <HowSteps />
         </div>
       </section>
 
-      <Aside align="left">Pick the plan that fits. Move up any month.</Aside>
-
-      {/* 5. What's included */}
-      <section className="section section--sand" id="included" aria-labelledby="included-title" style={{ paddingTop: "3rem" }}>
-        <div className="container">
-          <SectionHead
-            eyebrow="What’s included"
-            title="Three plans. ((Each one)) adds more."
-            intro="Every plan works on the website you already have."
-            id="included-title"
-          />
-          <IncludedByPlan />
-        </div>
-      </section>
-
-      {/* 6. Sample Monday report */}
-      <section className="section" aria-labelledby="report-title">
+      {/* 6. The Monday Field Report */}
+      <section className="section section--sand" aria-labelledby="report-title">
         <div className="container split split--even report-split">
           <div>
             <p className="eyebrow">Every Monday</p>
             <h2 className="h2" id="report-title">
-              <HandTitle text="A report you can read ((in a minute))" />
+              <HandTitle text="The Monday ((Field Report))" />
             </h2>
             <p className="lead muted">
-              Visitors, chats, leads, bookings, saved calls and new reviews. Plain numbers, on your phone, every Monday
-              morning.
+              Visitors, conversations, leads, bookings and reviews. Plain numbers you can read on your phone in a
+              minute, every Monday morning.
             </p>
           </div>
-          <MondayReport />
+          <FieldReport />
         </div>
       </section>
 
@@ -143,17 +137,17 @@ export default function Home() {
       <section className="section section--paper" id="pricing" aria-labelledby="price-title">
         <div className="container">
           <SectionHead
-            eyebrow="Pricing"
-            title="Simple plans. ((Real)) prices."
+            eyebrow="Trail Passes"
+            title="Pick ((your)) pass"
             intro={
               <>
-                Pick the plan that fits today. <Link className="text-link" href="/pricing">See every detail</Link>.
+                Pick the pass that fits today and change it any month. <Link className="text-link" href="/pricing">See every detail</Link>.
               </>
             }
             id="price-title"
             center
           />
-          <PlanCards />
+          <PassCards />
         </div>
       </section>
 
@@ -201,7 +195,7 @@ export default function Home() {
       </section>
 
       {/* 13. Closing call to action */}
-      <ClosingCta note="Foxy checks your website like a customer would and shows you where people leave. Free, and no call required." />
+      <ClosingCta />
 
       {/* 14. Field Notes */}
       <NewsletterSignup />

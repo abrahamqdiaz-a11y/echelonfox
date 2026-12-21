@@ -49,17 +49,18 @@ const nextConfig: NextConfig = {
       moved("/blog", "/resources"),
       moved("/blog/:slug*", "/resources/:slug*"),
 
-      // Dec 2026 website-leads relaunch: the 12-service overview moved to /custom.
+      // Dec 2026 relaunch (website-leads, then Trail Pass): the 12-service overview moved to /custom.
       // The individual service pages stay at /whats-included/<service>.
       moved("/whats-included", "/custom"),
       moved("/custom-growth", "/custom"),
       moved("/free-audit", "/audit"),
+      moved("/check", "/website-check"),
 
       // Dec 2026 "field notes" redesign: service URLs now live under /whats-included.
-      moved("/services", "/custom"),
+      // Dec 2026 Trail Pass: /services/<slug> are live again for the seven services.
+      moved("/services", "/#services"),
       ...retiredServices.map((s) => moved(`/services/${s}`, "/custom")),
       ...olderServices.map((s) => moved(`/services/${s}`, "/custom")),
-      moved("/services/:path*", "/custom"),
       moved("/what-we-do", "/custom"),
       moved("/websites", "/whats-included/website-design"),
       moved("/ai-agents", "/how-it-works"),
