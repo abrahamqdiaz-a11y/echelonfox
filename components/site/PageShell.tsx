@@ -2,14 +2,15 @@ import Header from "./Header";
 import Footer from "./Footer";
 import { CheckPill } from "./Floating";
 
-export default function PageShell({ children }: { children: React.ReactNode }) {
+/** `newsletter={false}` leaves the footer signup off a page that already has one. */
+export default function PageShell({ children, newsletter = true }: { children: React.ReactNode; newsletter?: boolean }) {
   return (
     <>
       <Header />
       <main id="main" tabIndex={-1} style={{ outline: "none" }}>
         {children}
       </main>
-      <Footer />
+      <Footer newsletter={newsletter} />
       <CheckPill />
     </>
   );

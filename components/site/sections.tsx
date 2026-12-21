@@ -443,11 +443,12 @@ export function FaqSchema({ items }: { items: Faq[] }) {
 }
 
 /* ---------- Closing call to action (exactly one per page) ---------- */
-export const CLOSING_TITLE = "Find out how many customers you’re missing.";
+export const CLOSING_TITLE = "How much business is your website missing?";
 export const CUSTOM_CLOSING_TITLE = "Let’s see if we’re a good fit.";
 /**
- * The site's one closing call to action. By default it asks for the free audit.
- * Custom growth pages pass variant="custom" to keep the "Book a call" ask.
+ * The site's one closing call to action. By default it asks for the free audit,
+ * on navy with Foxy. Custom growth pages pass variant="custom" to keep the
+ * "Book a call" ask.
  */
 export function ClosingCta({
   note,
@@ -456,27 +457,47 @@ export function ClosingCta({
   note?: string;
   variant?: "audit" | "custom";
 }) {
-  const custom = variant === "custom";
-  const title = custom ? CUSTOM_CLOSING_TITLE : CLOSING_TITLE;
-  const text = note ?? (custom ? "Twenty minutes. No slides. Bring your questions." : "Free, no logins and no call needed. Abe sends it within 2 business days.");
-  const cta = custom ? BOOK_CALL : { label: "Get your free audit", href: "/audit" };
+  if (variant === "custom") {
+    return (
+      <section className="closing" aria-labelledby="closing-title">
+        <div className="container closing__inner">
+          <div>
+            <p className="eyebrow">Your move</p>
+            <h2 className="h2" id="closing-title">
+              {CUSTOM_CLOSING_TITLE}
+            </h2>
+            <p className="lead">{note ?? "Twenty minutes. No slides. Bring your questions."}</p>
+            <div className="btn-row">
+              <Link className="btn btn--navy" href={BOOK_CALL.href}>
+                {BOOK_CALL.label} <Arrow />
+              </Link>
+              <PencilArrow label="the fox approves" flip />
+            </div>
+          </div>
+          <FoxSitting className="closing__fox" lookingBack />
+        </div>
+      </section>
+    );
+  }
   return (
-    <section className="closing" aria-labelledby="closing-title">
+    <section className="closing closing--audit on-dark" aria-labelledby="closing-title">
+      <Stars className="hero__stars" count={26} seed={9} />
       <div className="container closing__inner">
         <div>
-          <p className="eyebrow">Your move</p>
           <h2 className="h2" id="closing-title">
-            {title}
+            {CLOSING_TITLE}
           </h2>
-          <p className="lead">{text}</p>
+          <p className="lead">
+            {note ?? "We’ll review your website and show you where potential customers might be slipping away."}
+          </p>
           <div className="btn-row">
-            <Link className="btn btn--navy" href={cta.href}>
-              {cta.label} <Arrow />
+            <Link className="btn" href="/audit">
+              Get your free website audit <Arrow />
             </Link>
-            <PencilArrow label={custom ? "the fox approves" : "Foxy’s on the case"} flip />
           </div>
+          <p className="closing__small">Free. No obligation. No login required.</p>
         </div>
-        {custom ? <FoxSitting className="closing__fox" lookingBack /> : <FoxDetective className="closing__fox" />}
+        <FoxDetective className="closing__fox" />
       </div>
     </section>
   );

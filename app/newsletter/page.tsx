@@ -22,7 +22,7 @@ const inside = [
 
 export default function Newsletter() {
   return (
-    <PageShell>
+    <PageShell newsletter={false}>
       <PageHero
         title="Field Notes, ((by email))"
         intro="A short, friendly newsletter about getting more of the right customers. Written by people, read in about three minutes."

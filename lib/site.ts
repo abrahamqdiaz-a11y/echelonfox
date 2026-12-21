@@ -1,4 +1,4 @@
-import { offerServices } from "./offer";
+import { offerServices, productAreas, solutions } from "./offer";
 
 /** Approved public contact details, the price and navigation. */
 export const SITE = {
@@ -6,10 +6,10 @@ export const SITE = {
   publicName: "EchelonFox",
   displayName: "EchelonFox",
   tagline: "Turn your website into your best salesperson.",
-  headline: "Stop losing the customers already on your website.",
+  headline: "Turn your website into your best salesperson.",
   url: "https://echelonfox.com",
   description:
-    "Get found, catch every lead, answer customers day and night in English and Spanish, and follow up until they book. Free website audit.",
+    "Capture leads, answer customer questions and automate follow-ups with EchelonFox. We set up and manage everything on your existing website.",
   email: "abe.quinn@echelonfox.com",
   bookingUrl: "https://cal.com/abe-quinn/growth-meeting",
   linkedin: "https://www.linkedin.com/company/echelonfox/",
@@ -29,21 +29,39 @@ export const PRICE = {
 
 export const BOOK_CALL = { label: "Book a call", href: "/contact" } as const;
 
+export type NavLink = { label: string; href: string; blurb?: string; color?: string };
 export type NavItem = {
   label: string;
   href: string;
-  children?: { label: string; href: string; color?: string }[];
+  children?: NavLink[];
+  /** Extra links shown under a dropdown's main list. */
+  more?: NavLink[];
+  /** Paths (without #fragments) that mark this item as the current section. */
+  match?: string[];
 };
 
-/** Main menu. "Free audit" is added by the header as the main button. */
+const productLinks = productAreas.map((a) => ({ label: a.label, href: a.href, blurb: a.blurb, color: a.pastel }));
+const solutionLinks = solutions.map((s) => ({ label: s.label, href: s.href, blurb: s.blurb, color: s.pastel }));
+
+/** Main menu. "Get a free audit" is added by the header as the main button. */
 export const PRIMARY_NAV: NavItem[] = [
   {
-    label: "Services",
-    href: "/#services",
-    children: offerServices.map((s) => ({ label: s.title, href: `/services/${s.slug}`, color: s.pastel })),
+    label: "Product",
+    href: "/#product",
+    children: productLinks,
+    more: [
+      { label: "Explore the platform", href: "/#product" },
+      { label: "QR codes for vans and signs", href: "/services/signs-that-talk-back" },
+      { label: "How it works", href: "/how-it-works" },
+    ],
+    match: [...offerServices.filter((s) => !s.addOn).map((s) => `/services/${s.slug}`)],
   },
-  { label: "How it works", href: "/how-it-works" },
+  {
+    label: "Solutions",
+    href: "/how-it-works",
+    children: solutionLinks,
+    match: ["/services/sell-more-online", "/services/hire-faster"],
+  },
   { label: "Pricing", href: "/pricing" },
-  { label: "Results", href: "/results" },
-  { label: "FAQ", href: "/#faq" },
+  { label: "About", href: "/about" },
 ];

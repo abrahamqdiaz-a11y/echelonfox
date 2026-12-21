@@ -17,8 +17,8 @@ export default function Pricing() {
   return (
     <PageShell>
       <PageHero
-        title="Pick your ((Trail Pass))"
-        intro="Three passes, two add-ons and no long contract. Your monthly fee starts when it’s live, not before."
+        title="Simple monthly ((plans))"
+        intro="Three plans, two add-ons and no long contract. Each plan is a Trail Pass, and your monthly fee starts when it’s live, not before."
         eyebrow="Pricing"
         trail={[["Pricing"]]}
         aside="Yes, the actual numbers are on the actual page."
@@ -26,19 +26,19 @@ export default function Pricing() {
 
       <section className="section section--paper" id="passes" aria-labelledby="plans-title">
         <div className="container">
-          <SectionHead eyebrow="The passes" title="Three ((passes))" id="plans-title" center />
+          <SectionHead eyebrow="The plans" title="Three ((plans))" id="plans-title" center />
           <PassCards withTerms={false} />
         </div>
       </section>
 
-      <Aside align="left">Here’s every service, pass by pass.</Aside>
+      <Aside align="left">Here’s every service, plan by plan.</Aside>
 
       <section className="section" aria-labelledby="compare-title">
         <div className="container">
-          <SectionHead eyebrow="In detail" title="What each pass ((includes))" id="compare-title" />
+          <SectionHead eyebrow="In detail" title="What each plan ((includes))" id="compare-title" />
           <div className="table-scroll">
             <table className="compare pass-compare">
-              <caption className="sr-only">Which services each Trail Pass includes</caption>
+              <caption className="sr-only">Which services each plan includes</caption>
               <thead>
                 <tr>
                   <th scope="col">Service</th>
@@ -105,14 +105,14 @@ export default function Pricing() {
             </table>
           </div>
           <p className="muted" style={{ marginTop: "1rem" }}>
-            Answer day and night includes website chat in every pass. Phone answering starts with Plus.
+            Answer day and night includes website chat in every plan. Phone answering starts with Plus.
           </p>
         </div>
       </section>
 
       <section className="section section--sand" aria-labelledby="addons-title">
         <div className="container">
-          <SectionHead eyebrow="Add-ons" title="Add to ((any)) pass" id="addons-title" />
+          <SectionHead eyebrow="Add-ons" title="Add to ((any)) plan" id="addons-title" />
           <div className="grid-2">
             {addOns.map((a) => {
               const s = offerServices.find((x) => x.slug === a.slug)!;
@@ -137,7 +137,7 @@ export default function Pricing() {
         <div className="container container--narrow">
           <SectionHead eyebrow="The terms" title="The ((small print)), in big print" id="terms-title" />
           <PassTerms />
-          <h3 style={{ marginTop: "2.4rem" }}>In every pass</h3>
+          <h3 style={{ marginTop: "2.4rem" }}>In every plan</h3>
           <EveryPass />
           <div className="btn-row" style={{ marginTop: "2rem" }}>
             <Link className="btn" href={AUDIT.href}>

@@ -1,4 +1,5 @@
 """Check the production HTML after `npm run build`, without making external requests."""
+import html as _html
 import json
 import re
 import xml.etree.ElementTree as ET
@@ -125,7 +126,7 @@ expected_paths = ['/', '/how-it-works', '/audit', '/custom', '/pricing', '/websi
     '/services/get-found', '/services/catch-every-lead', '/services/answer-day-and-night', '/services/follow-up',
     '/services/signs-that-talk-back', '/services/sell-more-online', '/services/hire-faster', '/results', '/workshops', '/workshops/sales', '/workshops/ai-for-teams',
     '/resources', '/fractional-cmo', '/fractional-cmo/cost', '/fractional-cmo/first-90-days', '/tools', '/tools/ai-search-check',
-    '/try-one-task', '/nonprofits', '/newsletter', '/contact', '/terms', '/privacy',
+    '/try-one-task', '/nonprofits', '/newsletter', '/contact', '/terms', '/privacy', '/about',
     '/whats-included/paid-ads/google-ads', '/whats-included/paid-ads/reddit-ads', '/whats-included/paid-ads/chatgpt-ads']
 for p in expected_paths:
     check(p in pages, f'{p}: missing from sitemap')
@@ -141,7 +142,7 @@ for path, page in pages.items():
     if path.startswith(custom_pages):
         check('>Let’s see if we’re a good fit.</h2>' in text, f'{path}: custom page should keep the Book a call closing')
     else:
-        check('>Find out how many customers you’re missing.</h2>' in text, f'{path}: closing should ask for the free audit')
+        check('>How much business is your website missing?</h2>' in text, f'{path}: closing should ask for the free audit')
 
 # Copy rules.
 banned = ['owner-led', 'leverage', 'unlock', 'synergy', 'omnichannel', 'funnel', 'conversion rate optimization', 'game-changer', 'supercharge', 'world-class', 'cutting-edge', 'Revenue Leak Diagnostic']
@@ -177,12 +178,40 @@ check(audit_fields <= pages['/audit'].fields, f'/audit: missing form fields {aud
 check(audit_fields <= static_form.fields, 'Netlify definition does not match audit fields')
 check({'email', 'score', 'answers', 'bot-field'} <= static_form.fields, 'Netlify definition missing website-check fields')
 check('/website-check' in pages['/audit'].links, '/audit: missing link to the 2-minute check')
-# The seven services: one card each on the homepage, in order, each with a Foxy note.
+# The homepage: seven sections, every service page still linked, one product showcase.
 home_html = file_for('/').read_text()
+main_html = re.search(r'<main.*?</main>', home_html, re.S).group(0)
+top_sections = re.findall(r'<section class="([^"]*)"[^>]*aria-labelledby="([^"]+)"', main_html)
+check([sid for _, sid in top_sections] == ['hero-title', 'benefits-title', 'product-title', 'managed-title', 'price-title', 'faq-title', 'closing-title'], f'/: expected the seven homepage sections in order, got {[sid for _, sid in top_sections]}')
+check('<h1' in main_html and main_html.count('<h1') == 1, '/: one H1')
+check('Turn your website into your' in home, '/: hero headline missing')
 for slug in ['get-found', 'catch-every-lead', 'answer-day-and-night', 'follow-up', 'signs-that-talk-back', 'sell-more-online', 'hire-faster']:
-    check(f'href="/services/{slug}"' in home_html, f'/: missing service card for {slug}')
-check(home_html.count('class="foxy-note') >= 8, '/: Foxy notes missing')
-check('id="pricing"' in home_html and 'id="services"' in home_html and 'id="faq"' in home_html, '/: anchors missing')
+    check(f'href="/services/{slug}"' in home_html, f'/: missing link to /services/{slug}')
+check(home_html.count('role="tab"') == 5 and home_html.count('role="tabpanel"') == 5, '/: product showcase should have five tabs and five panels')
+for title in ['Answer customers around the clock.', 'Turn visitors into opportunities.', 'Keep the conversation going.', 'Help more customers find you.', 'Know what’s working.']:
+    check(title in home_html, f'/: product panel "{title}" should be in the server-rendered HTML')
+check('Example conversation' in home and 'Illustrative example data' in home, '/: product examples must be labelled as examples')
+for gone in ['See the demo', 'live demo', 'One Trail Pass gives you', 'Field notes from a fox', 'Foxes work nights', 'Tick what']:
+    check(gone not in home, f'/: "{gone}" should no longer be on the homepage')
+check('newsletter' not in [sid for _, sid in top_sections] and 'name="newsletter"' in home_html, '/: newsletter belongs in the footer')
+for anchor in ['product', 'services', 'pricing', 'faq']:
+    check(anchor in pages['/'].ids, f'/: #{anchor} anchor missing')
+check('/pricing' in pages['/'].links and '/audit' in pages['/'].links, '/: pricing and audit links missing')
+# FAQ: at most five questions, and the FAQPage schema matches the visible questions and answers exactly.
+faq_ld = [s for s in pages['/'].schemas if s.get('@type') == 'FAQPage']
+visible_q = [re.sub(r'<[^>]+>', '', q).strip() for q in re.findall(r'<summary>(.*?)<svg', main_html, re.S)]
+visible_a = [re.sub(r'<[^>]+>', '', a) for a in re.findall(r'<details><summary>.*?</summary><div><p>(.*?)</p>', main_html, re.S)]
+visible_q = [_html.unescape(q) for q in visible_q]
+visible_a = [_html.unescape(a) for a in visible_a]
+check(1 <= len(visible_q) <= 5, f'/: expected up to five homepage questions, got {len(visible_q)}')
+if faq_ld:
+    ld_q = [q['name'] for q in faq_ld[0]['mainEntity']]
+    ld_a = [q['acceptedAnswer']['text'] for q in faq_ld[0]['mainEntity']]
+    check(ld_q == visible_q and ld_a == visible_a, '/: FAQ schema must match the visible questions and answers')
+# /about is live again (it used to redirect to /).
+check('moved("/about"' not in (ROOT / 'next.config.ts').read_text(), '/about is a live page and must not redirect')
+for anchor, page in [('report', '/how-it-works'), ('faq', '/how-it-works')]:
+    check(anchor in pages[page].ids, f'{page}: #{anchor} anchor missing')
 # The demo is labelled as a demo, and works without JavaScript (all steps in the HTML).
 demo = ' '.join(pages['/how-it-works'].text)
 check('Example business and names' in demo, '/how-it-works: demo label missing')

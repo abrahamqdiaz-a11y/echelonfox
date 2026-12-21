@@ -1,8 +1,9 @@
 import PageShell from "@/components/site/PageShell";
 import JourneyDemo from "@/components/site/JourneyDemo";
-import { Aside, ClosingCta, PageHero, SectionHead } from "@/components/site/sections";
+import { Aside, ClosingCta, FaqSchema, Faqs, PageHero, SectionHead } from "@/components/site/sections";
 import { HowSteps, FieldReport, ServiceSchema, StartTimeline } from "@/components/site/offer";
 import { pageMetadata } from "@/lib/metadata";
+import { offerFaqs } from "@/lib/offer";
 
 export const metadata = pageMetadata(
   "How it works: from website visitor to booked customer",
@@ -31,12 +32,13 @@ export default function HowItWorks() {
       <section className="section section--sand" id="demo" aria-labelledby="demo-title">
         <div className="container">
           <SectionHead
-            eyebrow="Interactive demo"
+            eyebrow="An illustrative example"
             title="Watch a lead ((get caught))"
             id="demo-title"
           />
           <p className="demo-label" role="note">
-            <strong>Demo:</strong> what your customers would see. Example business and names.
+            <strong>Illustrative example:</strong> a scripted walkthrough of what your customers would see, not a live
+            product demo. Example business and names.
           </p>
           <JourneyDemo />
         </div>
@@ -44,7 +46,7 @@ export default function HowItWorks() {
 
       <Aside align="left">Every Monday, this lands in your inbox.</Aside>
 
-      <section className="section" aria-labelledby="report-title">
+      <section className="section" id="report" aria-labelledby="report-title">
         <div className="container split split--even report-split">
           <div>
             <p className="eyebrow">The Monday Field Report</p>
@@ -65,6 +67,14 @@ export default function HowItWorks() {
           <SectionHead eyebrow="Getting started" title="From audit to ((live))" id="start-title" />
           <StartTimeline />
         </div>
+      </section>
+
+      <section className="section" id="faq" aria-labelledby="faq-title">
+        <div className="container container--narrow">
+          <SectionHead eyebrow="FAQ" title="Good ((questions))" id="faq-title" />
+          <Faqs items={offerFaqs} />
+        </div>
+        <FaqSchema items={offerFaqs} />
       </section>
 
       <ClosingCta />

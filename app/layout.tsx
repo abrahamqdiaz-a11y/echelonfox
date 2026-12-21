@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     url: SITE.url,
     siteName: SITE.publicName,
     type: "website",
-    locale: "en_GB",
+    locale: "en_US",
     images: [
       {
         url: "/opengraph-image",
@@ -110,7 +110,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en-GB" className={`${display.variable} ${body.variable} ${hand.variable}`}>
+    <html lang="en-US" className={`${display.variable} ${body.variable} ${hand.variable}`}>
       <head>
         <script
           type="application/ld+json"

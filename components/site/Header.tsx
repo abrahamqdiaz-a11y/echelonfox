@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { PRIMARY_NAV } from "@/lib/site";
+import { PRIMARY_NAV, type NavItem } from "@/lib/site";
 import { AUDIT } from "@/lib/offer";
 import Arrow from "./Arrow";
 import Wordmark from "./Wordmark";
@@ -53,14 +53,19 @@ export default function Header() {
     if (el.open) dropdowns().forEach((d) => d !== el && (d.open = false));
   };
   // Close menus when a link is followed, including same-page anchors
-  // such as /#services, which don't change the pathname.
+  // such as /#product, which don't change the pathname.
   const closeOnLink = (e: React.MouseEvent) => {
     if (!(e.target as Element).closest("a")) return;
     setOpen(false);
     dropdowns().forEach((d) => (d.open = false));
   };
-  const current = (href: string) =>
-    href === "/#services" ? pathname.startsWith("/services/") : href.includes("#") ? false : href === "/" ? pathname === href : pathname === href || pathname.startsWith(`${href}/`);
+  const path = (href: string) => href.split("#")[0] || "/";
+  const current = (item: Pick<NavItem, "href" | "match">) => {
+    if (item.match?.includes(pathname)) return true;
+    if (item.href.includes("#")) return false;
+    return item.href === "/" ? pathname === "/" : pathname === item.href || pathname.startsWith(`${item.href}/`);
+  };
+  const isPage = (href: string) => (!href.includes("#") && pathname === path(href) ? "page" : undefined);
 
   return (
     <header className="site-header">
@@ -77,30 +82,45 @@ export default function Header() {
               <li key={item.href}>
                 {item.children ? (
                   <details className="nav-dropdown" onToggle={onToggle}>
-                    <summary className={current(item.href) ? "is-current" : ""}>
+                    <summary className={current(item) ? "is-current" : ""}>
                       {item.label} <Chevron />
                     </summary>
-                    <div className="nav-dropdown__panel">
-                      <Link href={item.href} className="nav-dropdown__all">
-                        All seven services <Arrow />
-                      </Link>
-                      {item.children.map((c) => (
-                        <Link key={c.href} href={c.href} data-pastel={c.color} aria-current={pathname === c.href ? "page" : undefined}>
-                          <span className="dot" aria-hidden="true" />
-                          {c.label}
-                        </Link>
-                      ))}
+                    <div className={`nav-dropdown__panel${item.children.length > 3 ? " nav-dropdown__panel--wide" : ""}`}>
+                      <ul className="nav-dropdown__list">
+                        {item.children.map((c) => (
+                          <li key={c.href}>
+                            <Link href={c.href} data-pastel={c.color} aria-current={isPage(c.href)}>
+                              <span className="dot" aria-hidden="true" />
+                              <span>
+                                <strong>{c.label}</strong>
+                                {c.blurb && <small>{c.blurb}</small>}
+                              </span>
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                      {item.more && (
+                        <ul className="nav-dropdown__more">
+                          {item.more.map((m) => (
+                            <li key={m.href}>
+                              <Link href={m.href}>
+                                {m.label} <Arrow />
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
                     </div>
                   </details>
                 ) : (
-                  <Link href={item.href} aria-current={current(item.href) ? "page" : undefined}>
+                  <Link href={item.href} aria-current={current(item) ? "page" : undefined}>
                     {item.label}
                   </Link>
                 )}
               </li>
             ))}
             <li>
-              <Link href={AUDIT.href} className="btn btn--small" aria-current={current(AUDIT.href) ? "page" : undefined}>
+              <Link href={AUDIT.href} className="btn btn--small" aria-current={isPage(AUDIT.href)}>
                 {AUDIT.short}
               </Link>
             </li>
@@ -127,12 +147,9 @@ export default function Header() {
                     {item.label} <Chevron />
                   </summary>
                   <ul>
-                    <li>
-                      <Link href={item.href}>All seven services</Link>
-                    </li>
-                    {item.children.map((c) => (
+                    {[...item.children, ...(item.more ?? [])].map((c) => (
                       <li key={c.href}>
-                        <Link href={c.href} aria-current={pathname === c.href ? "page" : undefined}>
+                        <Link href={c.href} aria-current={isPage(c.href)}>
                           {c.label}
                         </Link>
                       </li>
@@ -140,7 +157,7 @@ export default function Header() {
                   </ul>
                 </details>
               ) : (
-                <Link href={item.href} aria-current={current(item.href) ? "page" : undefined}>
+                <Link href={item.href} aria-current={current(item) ? "page" : undefined}>
                   {item.label}
                   <Arrow />
                 </Link>
@@ -148,7 +165,7 @@ export default function Header() {
             </li>
           ))}
           <li>
-            <Link href={AUDIT.href} className="btn" aria-current={current(AUDIT.href) ? "page" : undefined}>
+            <Link href={AUDIT.href} className="btn" aria-current={isPage(AUDIT.href)}>
               {AUDIT.short} <Arrow />
             </Link>
           </li>

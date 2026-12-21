@@ -51,7 +51,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           title={s.title}
           intro={s.description}
           eyebrow={`Service ${i + 1} of 7`}
-          trail={[["Services", "/#services"], [s.title]]}
+          trail={[["Product", "/#product"], [s.title]]}
           pastel={s.pastel}
         >
           <FoxyNote className="service-hero__note">{s.note}</FoxyNote>
