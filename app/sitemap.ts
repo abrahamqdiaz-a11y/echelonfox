@@ -4,13 +4,15 @@ import { articles } from "@/lib/articles";
 import { workshops } from "@/lib/workshops";
 
 const BASE = "https://echelonfox.com";
-const REDESIGN = "2026-12-15";
+const REDESIGN = "2026-12-21";
 
 type Entry = [path: string, priority: number, changeFrequency?: MetadataRoute.Sitemap[number]["changeFrequency"], lastModified?: string];
 
 const entries: Entry[] = [
   ["", 1],
-  ["/whats-included", 0.9],
+  ["/how-it-works", 0.9],
+  ["/audit", 0.9],
+  ["/custom", 0.7],
   ...services.map((s): Entry => [`/whats-included/${s.slug}`, 0.8]),
   ...adChannels.map((s): Entry => [`/whats-included/paid-ads/${s.slug}`, 0.7]),
   ["/pricing", 0.9],

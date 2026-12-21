@@ -3,8 +3,8 @@ import { Bricolage_Grotesque, Caveat, Figtree } from "next/font/google";
 import "./globals.css";
 import Motion from "@/components/site/Motion";
 import CookieConsent from "@/components/CookieConsent";
-import { PRICE, SITE } from "@/lib/site";
-import { services } from "@/lib/services";
+import ChatWidget from "@/components/site/ChatWidget";
+import { SITE } from "@/lib/site";
 const display = Bricolage_Grotesque({
   subsets: ["latin"],
   variable: "--font-display-face",
@@ -24,7 +24,7 @@ const hand = Caveat({
 
 export const metadata: Metadata = {
   title: {
-    default: `${SITE.publicName}: a small marketing team for one flat monthly fee`,
+    default: `${SITE.publicName}: Turn website visitors into customers`,
     template: `%s | ${SITE.publicName}`,
   },
   description: SITE.description,
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     canonical: SITE.url,
   },
   openGraph: {
-    title: `${SITE.displayName} — ${SITE.headline}`,
+    title: `${SITE.displayName}: Turn website visitors into customers`,
     description: SITE.description,
     url: SITE.url,
     siteName: SITE.publicName,
@@ -52,13 +52,13 @@ export const metadata: Metadata = {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: `${SITE.displayName} — ${SITE.headline}`,
+        alt: `Foxy, the EchelonFox AI. ${SITE.headline}`,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${SITE.displayName} — ${SITE.headline}`,
+    title: `${SITE.displayName}: Turn website visitors into customers`,
     description: SITE.description,
     site: "@echelonfox",
     images: ["/opengraph-image"],
@@ -84,7 +84,7 @@ export const viewport: Viewport = {
 
 const organizationSchema = {
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
+  "@type": "Organization",
   name: SITE.publicName,
   url: SITE.url,
   logo: `${SITE.url}/brand/echelonfox-navy.png`,
@@ -93,29 +93,7 @@ const organizationSchema = {
   sameAs: [SITE.linkedin],
   founder: { "@type": "Person", name: SITE.founder },
   areaServed: { "@type": "Country", name: "United States" },
-  hasOfferCatalog: {
-    "@type": "OfferCatalog",
-    name: "Marketing services, one flat monthly fee",
-    itemListElement: [
-      {
-        "@type": "Offer",
-        name: "EchelonFox monthly plan",
-        priceSpecification: {
-          "@type": "UnitPriceSpecification",
-          minPrice: PRICE.amount,
-          priceCurrency: "USD",
-          unitText: "MONTH",
-        },
-        priceCurrency: "USD",
-        url: `${SITE.url}/pricing`,
-        itemOffered: services.map((s) => ({
-          "@type": "Service",
-          name: s.name,
-          url: `${SITE.url}/whats-included/${s.slug}`,
-        })),
-      },
-    ],
-  },
+  knowsLanguage: ["en", "es"],
 };
 
 const websiteSchema = {
@@ -148,6 +126,7 @@ export default function RootLayout({
       <body>
         {children}
         <CookieConsent />
+        <ChatWidget />
         <Motion />
       </body>
     </html>

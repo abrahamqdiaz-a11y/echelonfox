@@ -114,8 +114,9 @@ for path in paths:
     if path.startswith('/whats-included/'):
         check(any(s.get('@type') == 'Service' for s in pages[path].schemas), f'{path}: missing Service schema')
         check('/contact' in pages[path].links, f'{path}: missing Book a call button')
+        check('/custom' in pages[path].links, f'{path}: breadcrumb should lead back to /custom')
     check(not (path.startswith(('/services', '/insights', '/what-we-do')) or path == '/work' or path.startswith('/work/')), f'{path}: retired URL in sitemap')
-expected_paths = ['/', '/whats-included', '/pricing', '/results', '/workshops', '/workshops/sales', '/workshops/ai-for-teams',
+expected_paths = ['/', '/how-it-works', '/audit', '/custom', '/pricing', '/results', '/workshops', '/workshops/sales', '/workshops/ai-for-teams',
     '/resources', '/fractional-cmo', '/fractional-cmo/cost', '/fractional-cmo/first-90-days', '/tools', '/tools/ai-search-check',
     '/try-one-task', '/nonprofits', '/newsletter', '/contact', '/terms', '/privacy',
     '/whats-included/paid-ads/google-ads', '/whats-included/paid-ads/reddit-ads', '/whats-included/paid-ads/chatgpt-ads']
@@ -123,31 +124,66 @@ for p in expected_paths:
     check(p in pages, f'{p}: missing from sitemap')
 check(sum(1 for p in paths if p.startswith('/whats-included/') and p.count('/') == 2) == 12, 'expected 12 service pages')
 
-# Every public page ends with the same single closing call to action.
+# Every public page ends with exactly one closing call to action: the free audit,
+# or "Book a call" on custom growth pages.
+custom_pages = ('/custom', '/try-one-task', '/nonprofits', '/workshops', '/fractional-cmo', '/whats-included/')
 for path, page in pages.items():
-    if path in ('/contact', '/privacy', '/terms'): continue
+    if path in ('/contact', '/privacy', '/terms', '/audit'): continue
     text = file_for(path).read_text()
-    check(text.count('>Let’s see if we’re a good fit.</h2>') == 1, f'{path}: missing or repeated closing call to action')
+    check(text.count('id="closing-title"') == 1, f'{path}: missing or repeated closing call to action')
+    if path.startswith(custom_pages):
+        check('>Let’s see if we’re a good fit.</h2>' in text, f'{path}: custom page should keep the Book a call closing')
+    else:
+        check('>Find out how many customers you’re missing.</h2>' in text, f'{path}: closing should ask for the free audit')
 
 # Copy rules.
-banned = ['owner-led', 'leverage', 'unlock', 'synergy', 'game-changer', 'supercharge', 'world-class', 'cutting-edge', 'Revenue Leak Diagnostic']
+banned = ['owner-led', 'leverage', 'unlock', 'synergy', 'omnichannel', 'funnel', 'conversion rate optimization', 'game-changer', 'supercharge', 'world-class', 'cutting-edge', 'Revenue Leak Diagnostic']
 for path in paths:
     if path in ('/privacy', '/terms'): continue
     text = ' '.join(pages[path].text)
     for word in banned:
         check(word.lower() not in text.lower(), f'{path}: banned phrase "{word}"')
 
-# One price, shown consistently, and the testimonials section stays hidden until real quotes exist.
-check('$3,200' in ' '.join(pages['/'].text) and '$3,200' in ' '.join(pages['/pricing'].text), 'price missing from home or pricing')
+# Prices: the three plans, the add-on, setup and the custom price, nothing invented.
+home, pricing = ' '.join(pages['/'].text), ' '.join(pages['/pricing'].text)
+for price in ['$300', '$500', '$1,000', '$150']:
+    check(price in home and price in pricing, f'{price} missing from home or pricing')
+check('$3,200' in ' '.join(pages['/custom'].text), 'custom price missing from /custom')
+allowed = {'300', '500', '1,000', '150', '3,200'}
+# The demo's example cleaning business quotes its own (example) prices.
+demo_allowed = {'140', '170', '155'}
 for path, page in pages.items():
-    for m in re.finditer(r'\$\s?(\d[\d,]*)', ' '.join(page.text)):
-        check(m.group(1) == '3,200', f'{path}: unexpected price "{m.group(0)}"')
+    for m in re.finditer(r'\$\s?(\d{1,3}(?:,\d{3})*)', ' '.join(page.text)):
+        ok = m.group(1) in allowed or (path == '/how-it-works' and m.group(1) in demo_allowed)
+        check(ok, f'{path}: unexpected price "{m.group(0)}"')
+check('$3,200' not in home and '$3,200' not in pricing, 'the custom price should only appear with custom work')
+# Structured data: FAQPage on home, Service with three USD offers on home and pricing.
+for path in ['/', '/pricing']:
+    services_ld = [s for s in pages[path].schemas if s.get('@type') == 'Service']
+    check(len(services_ld) == 1 and len(services_ld[0].get('offers', [])) == 3, f'{path}: Service schema with 3 offers missing')
+    check(all(o.get('priceCurrency') == 'USD' for o in services_ld[0].get('offers', [])) if services_ld else False, f'{path}: offers must be USD')
+check(any(s.get('@type') == 'FAQPage' for s in pages['/'].schemas), '/: FAQPage schema missing')
+check(any(s.get('@type') == 'Organization' for s in pages['/'].schemas), 'Organization schema missing')
+# The audit form and its Netlify definition match.
+audit_fields = {'name', 'business', 'website', 'email', 'phone', 'headache', 'bot-field'}
+check(audit_fields <= pages['/audit'].fields, f'/audit: missing form fields {audit_fields - pages["/audit"].fields}')
+check(audit_fields <= static_form.fields, 'Netlify definition does not match audit fields')
+# The demo is labelled as a demo, and works without JavaScript (all steps in the HTML).
+demo = ' '.join(pages['/how-it-works'].text)
+check('Example business and names' in demo, '/how-it-works: demo label missing')
+check('demo' in pages['/how-it-works'].ids, '/how-it-works: #demo anchor missing')
+check(demo.count('Step ') >= 7, '/how-it-works: demo steps should all be in the HTML for no-JS visitors')
+# No chat widget, and no "Ask Foxy" / "Chat now" buttons, until the live chat is set up.
+for path in paths:
+    t = file_for(path).read_text()
+    check('chat-widget' not in t, f'{path}: chat widget rendered without NEXT_PUBLIC_CHAT_WIDGET_SRC')
+    check('Ask Foxy' not in t and 'Chat now' not in t, f'{path}: live chat button before the chat exists')
 if 'export const testimonials: Testimonial[] = [];' in (ROOT / 'lib/testimonials.ts').read_text():
     check('quote-card' not in file_for('/').read_text(), '/: quotes section shown with no real quotes')
 
 # Retired URLs redirect.
 config = (ROOT / 'next.config.ts').read_text()
-for src in ['/what-we-do', '/work', '/insights', '/our-approach', '/embedded-growth-team', '/services']:
+for src in ['/what-we-do', '/work', '/insights', '/our-approach', '/embedded-growth-team', '/services', '/whats-included']:
     check(f'moved("{src}"' in config, f'missing redirect for {src}')
 check('moved("/pricing"' not in config, '/pricing is a live page and must not redirect')
 
@@ -155,4 +191,4 @@ css = (ROOT / 'app/globals.css').read_text()
 check('prefers-reduced-motion' in css, 'Missing reduced-motion handling')
 if errors:
     raise SystemExit('\n'.join(errors))
-print(f'PASS: {len(paths)} sitemap pages; titles, descriptions, canonicals, social metadata, structured data, internal links and anchors, closing CTA, price consistency, redirects, form definitions and reduced motion.')
+print(f'PASS: {len(paths)} sitemap pages; titles, descriptions, canonicals, social metadata, structured data, internal links and anchors, closing CTA, prices, audit form, demo, chat slot, redirects, form definitions and reduced motion.')

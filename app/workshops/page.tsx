@@ -35,7 +35,7 @@ export default function Workshops() {
         </div>
       </section>
       <Aside>Every workshop is shaped around your questionnaire. No two are quite the same.</Aside>
-      <ClosingCta note="Tell us about your team and we’ll suggest a format and some dates." />
+      <ClosingCta variant="custom" note="Tell us about your team and we’ll suggest a format and some dates." />
     </PageShell>
   );
 }
