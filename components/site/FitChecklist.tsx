@@ -1,26 +1,18 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { BOOK_CALL } from "@/lib/site";
+import { AUDIT, fitItems } from "@/lib/offer";
 import { FoxTrotting } from "./art";
 
-const items = [
-  { title: "You run a business that already sells", body: "Customers exist and like you. You want more of them, more often." },
-  { title: "Marketing keeps landing on your desk", body: "And it loses to everything else that’s urgent." },
-  { title: "You’d rather have a team than a tool", body: "People who do the work, not another login." },
-  { title: "You want it done properly, not loudly", body: "Steady, honest work over flashy promises." },
-  { title: "You can spare half an hour a week", body: "To answer questions and nod at plans." },
-  { title: "A flat monthly fee suits your budget", body: "With software and ad spend paid on top." },
-  { title: "You like plain English", body: "Reports you can read on your phone, in a queue." },
-];
+const items: { title: string; body?: string }[] = fitItems.map((title) => ({ title }));
 
 const TRAIL = "M20 150 C 90 150, 100 62, 180 80 S 300 164, 382 48";
 const verdicts = [
   { min: 0, title: "Not yet. That’s fine!", body: "Tick whatever sounds like you and watch the fox." },
   { min: 1, title: "Sniffing around…", body: "A start. Keep going, there’s no wrong answer." },
-  { min: 3, title: "Picking up the scent.", body: "There’s something here. A short call would tell us both a lot." },
-  { min: 5, title: "Looking like a good fit.", body: "Most of this sounds like the folks we work best with." },
-  { min: 7, title: "Great fit. Hello, friend!", body: "Every box ticked. Let’s have that chat." },
+  { min: 2, title: "Picking up the scent.", body: "A few customers are probably slipping away. The free audit will show where." },
+  { min: 4, title: "Looking like a good fit.", body: "This is exactly what we fix. Let Foxy investigate." },
+  { min: 6, title: "Great fit. Hello, friend!", body: "Every box ticked. Let’s find those missing customers." },
 ];
 
 export default function FitChecklist() {
@@ -60,7 +52,7 @@ export default function FitChecklist() {
                 </span>
                 <span className="check__text">
                   <strong>{item.title}</strong>
-                  <span>{item.body}</span>
+                  {item.body && <span>{item.body}</span>}
                 </span>
               </label>
             </li>
@@ -99,8 +91,8 @@ export default function FitChecklist() {
             </span>
           </div>
           <div className="btn-row" style={{ marginTop: "1.2rem" }}>
-            <Link className="btn" href={BOOK_CALL.href}>
-              {count >= 5 ? "Great, book a call" : BOOK_CALL.label}
+            <Link className="btn" href={AUDIT.href}>
+              {AUDIT.label}
             </Link>
           </div>
         </div>

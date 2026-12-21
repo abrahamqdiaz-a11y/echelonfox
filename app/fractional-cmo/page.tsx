@@ -130,7 +130,7 @@ export default function FractionalCmoGuide() {
         </div>
         <FaqSchema items={faqs} />
       </section>
-      <ClosingCta />
+      <ClosingCta variant="custom" />
     </PageShell>
   );
 }

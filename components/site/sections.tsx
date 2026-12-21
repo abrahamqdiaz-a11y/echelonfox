@@ -7,6 +7,7 @@ import {
   Barcode,
   BrushTail,
   Cross,
+  FoxDetective,
   FoxSitting,
   HandTitle,
   MapPin,
@@ -187,32 +188,30 @@ export function NoteFromAbe() {
             <p className="eyebrow">A note from the founder</p>
             <h2 id="note-title">Hello from the edge of the woods.</h2>
             <p>
-              I started EchelonFox because I kept meeting good businesses with the same problem. They knew marketing
-              mattered. They had tried a freelancer here, an agency there, a few tools nobody logged into. What they
-              didn’t have was a steady team that understood the whole picture and simply got on with it.
+              I started EchelonFox because I kept meeting good businesses losing customers they had already won. People
+              found the website, liked what they saw, then left. A call came in during a job and went to voicemail. A
+              quote went out and nobody followed up.
             </p>
             <p>
-              So that’s what we are. A small crew that plans the route, does the work and tells you plainly how it’s
-              going. One flat fee, so you never have to wonder if a quick question will turn up on an invoice. Month to
-              month, because we’d rather earn the next month than lock you in.
+              So here’s the deal. My AI and I run it for you. Foxy does the round-the-clock work. I set it up, write
+              your follow-ups, check the conversations and answer for the results. You get a report every Monday, and
+              you can always reach a real person. That’s me.
             </p>
             <p>
-              If that sounds like your kind of thing, I’d love to hear what you’re working on. Bring the messy version.
-              That’s usually where the good stuff is.
+              Curious where your customers go? Ask for the free audit. Foxy loves a mystery, and I’ll send you what we
+              find.
             </p>
             <div className="signature">
               <SignatureSwash />
-              <small>
-                {SITE.founder}, founder of EchelonFox
-              </small>
+              <small>{SITE.founder}, founder</small>
             </div>
           </div>
           <div className="postcard__right">
             <Stamp className="postcard__stamp" />
-            <FoxSitting className="postcard__doodle" />
+            <FoxDetective className="postcard__doodle" />
             <div className="postcard__lines" aria-hidden="true">
               <span>To: whoever’s reading this</span>
-              <span>Re: your marketing</span>
+              <span>Re: the customers who got away</span>
               <span>P.S. the fox is real (ish)</span>
             </div>
           </div>
@@ -254,7 +253,7 @@ export function FlatFee() {
         All twelve. One flat monthly fee.
       </span>
       <PencilArrow label="no add-ons, no surprises" flip />
-      <Link className="btn btn--navy" href="/pricing">
+      <Link className="btn btn--navy" href="/custom#custom-pricing">
         See the price
       </Link>
     </div>
@@ -444,25 +443,40 @@ export function FaqSchema({ items }: { items: Faq[] }) {
 }
 
 /* ---------- Closing call to action (exactly one per page) ---------- */
-export const CLOSING_TITLE = "Let’s see if we’re a good fit.";
-export function ClosingCta({ note = "Twenty minutes. No slides. Bring your questions." }: { note?: string }) {
+export const CLOSING_TITLE = "Find out how many customers you’re missing.";
+export const CUSTOM_CLOSING_TITLE = "Let’s see if we’re a good fit.";
+/**
+ * The site's one closing call to action. By default it asks for the free audit.
+ * Custom growth pages pass variant="custom" to keep the "Book a call" ask.
+ */
+export function ClosingCta({
+  note,
+  variant = "audit",
+}: {
+  note?: string;
+  variant?: "audit" | "custom";
+}) {
+  const custom = variant === "custom";
+  const title = custom ? CUSTOM_CLOSING_TITLE : CLOSING_TITLE;
+  const text = note ?? (custom ? "Twenty minutes. No slides. Bring your questions." : "Free, no logins needed, and no call required. Abe sends it within 2 business days.");
+  const cta = custom ? BOOK_CALL : { label: "Get your free audit", href: "/audit" };
   return (
     <section className="closing" aria-labelledby="closing-title">
       <div className="container closing__inner">
         <div>
           <p className="eyebrow">Your move</p>
           <h2 className="h2" id="closing-title">
-            {CLOSING_TITLE}
+            {title}
           </h2>
-          <p className="lead">{note}</p>
+          <p className="lead">{text}</p>
           <div className="btn-row">
-            <Link className="btn btn--navy" href={BOOK_CALL.href}>
-              {BOOK_CALL.label} <Arrow />
+            <Link className="btn btn--navy" href={cta.href}>
+              {cta.label} <Arrow />
             </Link>
-            <PencilArrow label="the fox approves" flip />
+            <PencilArrow label={custom ? "the fox approves" : "Foxy’s on the case"} flip />
           </div>
         </div>
-        <FoxSitting className="closing__fox" lookingBack />
+        {custom ? <FoxSitting className="closing__fox" lookingBack /> : <FoxDetective className="closing__fox" />}
       </div>
     </section>
   );

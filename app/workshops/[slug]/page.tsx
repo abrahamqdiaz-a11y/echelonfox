@@ -111,7 +111,7 @@ export default async function WorkshopPage({ params }: { params: Promise<{ slug:
           <FaqSchema items={w.faqs} />
         </section>
       </div>
-      <ClosingCta note="Tell us your team size and what you’d like to get better at." />
+      <ClosingCta variant="custom" note="Tell us your team size and what you’d like to get better at." />
     </PageShell>
   );
 }

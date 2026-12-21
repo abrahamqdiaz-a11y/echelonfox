@@ -1,8 +1,14 @@
 # EchelonFox
 
-> EchelonFox is a small marketing team led by its founder, Abe Quinn. Small and mid-sized businesses get twelve marketing services for one monthly fee, starting at $3,200 a month, month to month. Software subscriptions and ad spend are paid separately by the client.
+> EchelonFox turns a small business's website visitors into customers. An AI assistant answers the client's website and missed calls in English and Spanish, captures every lead, follows up until people book, and sends the owner a report every Monday. Abe Quinn and his AI run it. Plans: Capture $300/month, Convert $500/month, Grow $1,000/month (adds SEO and AI search). One-time setup $500; 3-month minimum, then month to month.
 
-## Services (all included in the monthly fee)
+## The website-leads service
+
+- [How it works and interactive demo](https://echelonfox.com/how-it-works)
+- [Pricing](https://echelonfox.com/pricing)
+- [Free audit](https://echelonfox.com/audit)
+
+## Custom growth work (starting at $3,200 a month): [overview](https://echelonfox.com/custom)
 
 - [Growth strategy](https://echelonfox.com/whats-included/growth-strategy)
 - [Lead generation and SDR work](https://echelonfox.com/whats-included/lead-generation)
@@ -19,7 +25,6 @@
 
 ## Pages
 
-- [Pricing](https://echelonfox.com/pricing): one plan, starting at $3,200 a month, month to month.
 - [Try us for one task](https://echelonfox.com/try-one-task): one task at a fixed price agreed up front, money back if not happy.
 - [Results](https://echelonfox.com/results): documented client projects, described by type.
 - [Workshops](https://echelonfox.com/workshops): a sales workshop, and AI for teams.

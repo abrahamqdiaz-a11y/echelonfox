@@ -10,11 +10,11 @@ import { PencilArrow, ServiceIcon, Tick, plainTitle } from "./art";
 /** One template for every service and ad-channel page. Each gets its own pastel. */
 export default function ServicePage({ service: s }: { service: Service }) {
   const parent = s.parent ? services.find((p) => p.slug === s.parent) : undefined;
-  const base = parent ? `/whats-included/${parent.slug}` : "/whats-included";
+  const base = parent ? `/whats-included/${parent.slug}` : "/custom";
   const path = parent ? `${base}/${s.slug}` : `/whats-included/${s.slug}`;
   const trail: [string, string?][] = parent
-    ? [["What’s included", "/whats-included"], [parent.name, base], [s.name]]
-    : [["What’s included", "/whats-included"], [s.name]];
+    ? [["Custom growth work", "/custom"], [parent.name, base], [s.name]]
+    : [["Custom growth work", "/custom"], [s.name]];
   const i = services.findIndex((x) => x.slug === s.slug);
   const next = i >= 0 ? services[(i + 1) % services.length] : parent;
 
@@ -140,7 +140,7 @@ export default function ServicePage({ service: s }: { service: Service }) {
         </section>
       </div>
 
-      <ClosingCta />
+      <ClosingCta variant="custom" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <FaqSchema items={s.faqs} />
     </PageShell>

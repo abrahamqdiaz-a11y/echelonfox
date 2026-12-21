@@ -577,3 +577,87 @@ export function FlagIcon({ className }: SvgProps) {
     </svg>
   );
 }
+
+/* ---------- Foxy, the detective ---------- */
+
+/** Foxy: the sitting fox in a detective hat, holding a magnifying glass. */
+export function FoxDetective({ className, title }: SvgProps) {
+  return (
+    <svg viewBox="0 0 140 150" className={className} {...decorative(title)}>
+      <FoxSittingParts />
+      <g stroke={NAVY} strokeWidth="3" strokeLinejoin="round" strokeLinecap="round">
+        {/* detective hat */}
+        <path d="M45 31 Q45 9 59 7 Q73 9 73 31 Z" fill={NAVY} stroke={CREAM} strokeWidth="2.2" />
+        <path d="M46 25 Q59 21 72 25 L73 31 Q59 27 45 31 Z" fill={FOX} strokeWidth="2" />
+        <path d="M34 34 Q59 24 84 34 Q59 40 34 34 Z" fill={NAVY} stroke={CREAM} strokeWidth="2.2" />
+        <circle cx="59" cy="6" r="3" fill={FOX} strokeWidth="2" />
+        {/* magnifying glass */}
+        <path d="M37 108 L52 126" strokeWidth="6" stroke={NAVY} />
+        <path d="M37 108 L52 126" strokeWidth="2.4" stroke={FOX_DEEP} />
+        <circle cx="27" cy="96" r="15" fill={BUTTER} fillOpacity="0.8" strokeWidth="3.4" />
+        <path d="M19 89 Q23 84 29 84" fill="none" stroke={CREAM} strokeWidth="2.6" />
+      </g>
+    </svg>
+  );
+}
+
+/** The sitting fox's shapes, shared by FoxDetective. */
+function FoxSittingParts() {
+  return (
+    <g stroke={NAVY} strokeWidth="3" strokeLinejoin="round" strokeLinecap="round">
+      <path d="M78 136 C118 140 136 108 124 74 C120 60 108 54 100 60 C110 76 112 100 92 114 C86 118 80 120 74 120 Z" fill={FOX} />
+      <path d="M100 60 C108 54 120 60 124 74 C126 82 124 88 120 92 C118 80 112 68 100 60 Z" fill={CREAM} />
+      <path d="M40 140 C30 112 36 84 58 74 C80 82 88 110 80 140 Z" fill={FOX} />
+      <path d="M50 86 C56 100 56 120 60 138 C66 118 68 100 66 86 Q58 80 50 86 Z" fill={CREAM} strokeWidth="2.4" />
+      <path d="M46 140 V132 Q50 128 55 132 V140 Z" fill={NAVY} />
+      <path d="M63 140 V132 Q67 128 72 132 V140 Z" fill={NAVY} />
+      <path d="M36 50 L38 20 L52 34 Q58 32 66 34 L80 20 L82 50 Q76 70 59 76 Q42 70 36 50 Z" fill={FOX} />
+      <path d="M41 27 L49 35 L42 38 Z" fill={NAVY} strokeWidth="1.5" />
+      <path d="M77 27 L69 35 L76 38 Z" fill={NAVY} strokeWidth="1.5" />
+      <path d="M40 54 Q50 56 59 64 Q68 56 78 54 Q72 72 59 76 Q46 72 40 54 Z" fill={CREAM} strokeWidth="2.4" />
+      <path d="M48 47 q3 -3 6 0" fill="none" strokeWidth="2.6" />
+      <path d="M64 47 q3 -3 6 0" fill="none" strokeWidth="2.6" />
+      <ellipse cx="59" cy="66" rx="3.4" ry="2.6" fill={NAVY} strokeWidth="1" />
+    </g>
+  );
+}
+
+/* ---------- Small step icons for the website-leads service ---------- */
+
+const stepStroke = { stroke: NAVY, strokeWidth: 2.6, strokeLinejoin: "round" as const, strokeLinecap: "round" as const };
+
+export function StepIcon({ name, className }: { name: "chat" | "envelope" | "calendar" | "report"; className?: string }) {
+  return (
+    <svg viewBox="0 0 48 48" className={className} aria-hidden="true" focusable="false">
+      {name === "chat" && (
+        <>
+          <path d="M6 10 H32 A4 4 0 0 1 36 14 V27 A4 4 0 0 1 32 31 H17 L10 37 V31 H6 A4 4 0 0 1 2 27 V14 A4 4 0 0 1 6 10 Z" fill={CREAM} {...stepStroke} />
+          <path d="M22 20 H42 A4 4 0 0 1 46 24 V35 A4 4 0 0 1 42 39 H40 V44 L34 39 H22 A4 4 0 0 1 18 35 V24 A4 4 0 0 1 22 20 Z" fill={FOX} {...stepStroke} />
+          <path d="M26 30 H38" {...stepStroke} />
+        </>
+      )}
+      {name === "envelope" && (
+        <>
+          <rect x="4" y="11" width="40" height="27" rx="4" fill={CREAM} {...stepStroke} />
+          <path d="M5 13 L24 27 L43 13" fill="none" {...stepStroke} />
+          <circle cx="40" cy="11" r="6" fill={FOX} {...stepStroke} />
+        </>
+      )}
+      {name === "calendar" && (
+        <>
+          <rect x="5" y="9" width="38" height="34" rx="4" fill={CREAM} {...stepStroke} />
+          <path d="M5 18 H43" {...stepStroke} />
+          <path d="M15 5 V12 M33 5 V12" {...stepStroke} />
+          <path d="M16 30 L21 35 L32 24" fill="none" stroke={FOX_DEEP} strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" />
+        </>
+      )}
+      {name === "report" && (
+        <>
+          <rect x="6" y="5" width="36" height="40" rx="4" fill={CREAM} {...stepStroke} />
+          <path d="M14 36 V28 M22 36 V20 M30 36 V24 M38 36 V14" stroke={FOX} strokeWidth="4" strokeLinecap="round" />
+          <path d="M12 38 H40" {...stepStroke} />
+        </>
+      )}
+    </svg>
+  );
+}
