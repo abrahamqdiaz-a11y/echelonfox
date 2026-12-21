@@ -481,7 +481,12 @@ export function ClosingCta({
   }
   return (
     <section className="closing closing--audit on-dark" aria-labelledby="closing-title">
-      <Stars className="hero__stars" count={26} seed={9} />
+      {/* A hand-drawn hill line rises out of the section above; the night sky then runs on into the footer. */}
+      <svg className="closing__hills" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path d="M0 60 V38 C 160 14, 300 8, 470 26 S 760 58, 960 34 S 1260 4, 1440 22 V60 Z" fill="currentColor" />
+      </svg>
+      {/* No moon here: the footer's sky has the one moon. */}
+      <Stars className="hero__stars" count={26} seed={9} moon={false} />
       <div className="container closing__inner">
         <div>
           <h2 className="h2" id="closing-title">
