@@ -8,8 +8,6 @@ import type { Faq, Pastel } from "./content-types";
 /** TODO [TK]: the EchelonFox Facebook page URL. Until it is set, a TK marker shows on previews. */
 export const FACEBOOK_URL = "";
 
-/** TODO [TK]: a 30-second video of Abe saying who he is and what EchelonFox does. Until set, the bubble opens the founder note. */
-export const FOUNDER_VIDEO_URL = "";
 
 export const AUDIT = { label: "Get your free audit", short: "Free audit", href: "/audit" } as const;
 export const CHECK = { label: "Free 2-minute website check", href: "/website-check" } as const;

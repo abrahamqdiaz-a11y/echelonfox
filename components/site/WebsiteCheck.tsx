@@ -60,20 +60,20 @@ export default function WebsiteCheck({ onClose }: { onClose?: () => void }) {
       }
     };
     return (
-      <div className="check">
-        <div className="check__result">
-          <FoxDetective className="check__fox" />
+      <div className="wcheck">
+        <div className="wcheck__result">
+          <FoxDetective className="wcheck__fox" />
           <div>
-            <h2 className="h3 check__title" ref={heading} tabIndex={-1}>
-              Your score: <span className="check__score">{score}</span> out of 100
+            <h2 className="h3 wcheck__title" ref={heading} tabIndex={-1}>
+              Your score: <span className="wcheck__score">{score}</span> out of 100
             </h2>
-            <p className="hand check__verdict">{verdict}</p>
+            <p className="hand wcheck__verdict">{verdict}</p>
           </div>
         </div>
         {gaps.length > 0 ? (
           <>
-            <h3 className="check__sub">Your {gaps.length === 1 ? "biggest gap" : `${gaps.length} biggest gaps`}</h3>
-            <ol className="check__gaps clean-list">
+            <h3 className="wcheck__sub">Your {gaps.length === 1 ? "biggest gap" : `${gaps.length} biggest gaps`}</h3>
+            <ol className="wcheck__gaps clean-list">
               {gaps.map((g) => (
                 <li key={g.id}>
                   <strong>{g.gap}.</strong> <span>{g.tip}</span>
@@ -96,7 +96,7 @@ export default function WebsiteCheck({ onClose }: { onClose?: () => void }) {
             action="/netlify-forms.html"
             data-netlify="true"
             netlify-honeypot="bot-field"
-            className="check__mail"
+            className="wcheck__mail"
             onSubmit={send}
           >
             <input type="hidden" name="form-name" value="website-check" />
@@ -148,7 +148,7 @@ export default function WebsiteCheck({ onClose }: { onClose?: () => void }) {
   const q = checkQuestions[step];
   const picked = answers[step];
   return (
-    <div className="check">
+    <div className="wcheck">
       <div
         className="demo-progress"
         role="progressbar"
@@ -166,16 +166,16 @@ export default function WebsiteCheck({ onClose }: { onClose?: () => void }) {
           if (picked >= 0) go(step + 1);
         }}
       >
-        <fieldset className="check__q">
+        <fieldset className="wcheck__q">
           <legend>
-            <span className="hand check__count">
+            <span className="hand wcheck__count">
               Question {step + 1} of {total}
             </span>
-            <span className="h3 check__question" ref={heading} tabIndex={-1} role="heading" aria-level={2}>
+            <span className="h3 wcheck__question" ref={heading} tabIndex={-1} role="heading" aria-level={2}>
               {q.q}
             </span>
           </legend>
-          <div className="tool__options check__options">
+          <div className="tool__options wcheck__options">
             {q.options.map(([label], i) => (
               <label key={label}>
                 <input

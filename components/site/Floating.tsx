@@ -1,16 +1,15 @@
 "use client";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { CHECK, FOUNDER_VIDEO_URL } from "@/lib/offer";
+import { CHECK } from "@/lib/offer";
 import WebsiteCheck from "./WebsiteCheck";
 import { FoxHead } from "./art";
 
 /**
- * Two small floating helpers: the founder bubble (bottom left) and the
- * 2-minute website check pill (bottom right). Both are fixed-position, so they
- * never shift the layout. They wait until the cookie notice is gone, never show
- * on page load, and a dismissal is remembered for the visit (sessionStorage).
+ * The floating 2-minute website check pill (bottom right). It is
+ * fixed-position, so it never shifts the layout. It waits until the cookie
+ * notice is gone, never shows on page load, and a dismissal is remembered for
+ * the visit (sessionStorage).
  */
 
 const COOKIE_KEY = "echelonfox-cookie-consent";
@@ -80,7 +79,7 @@ function useStayClear<T extends HTMLElement>() {
           // Look through every layer: decorative overlays can sit above the copy.
           for (const under of document.elementsFromPoint(x, y)) {
             if (covered) break;
-            if (seen.has(under) || el.contains(under) || under.closest(".bubble, .check-pill")) continue;
+            if (seen.has(under) || el.contains(under) || under.closest(".check-pill")) continue;
             seen.add(under);
             if (under.matches("a, button, input, select, textarea, label, summary")) {
               covered = Array.from(under.getClientRects()).some(hit);
@@ -120,57 +119,6 @@ function useStayClear<T extends HTMLElement>() {
     };
   });
   return [ref, tucked] as const;
-}
-
-/* ---------- Founder bubble ---------- */
-export function FounderBubble() {
-  const cookieDone = useCookieDone();
-  const stored = useSessionFlag("ef-bubble-dismissed");
-  const [dismissed, setDismissed] = useState(false);
-  const video = useRef<HTMLDialogElement>(null);
-  const [spot, tucked] = useStayClear<HTMLDivElement>();
-  if (!cookieDone || stored || dismissed) return null;
-
-  const dismiss = () => {
-    remember("ef-bubble-dismissed");
-    setDismissed(true);
-  };
-
-  const face = (
-    <>
-      <span className="bubble__face" aria-hidden="true">
-        AQ
-      </span>
-      <span className="bubble__text">What is EchelonFox?</span>
-    </>
-  );
-
-  return (
-    <div ref={spot} className={`bubble${tucked ? " is-tucked" : ""}`} role="complementary" aria-label="Meet the founder">
-      {FOUNDER_VIDEO_URL ? (
-        <>
-          <button type="button" className="bubble__open" onClick={() => video.current?.showModal()}>
-            {face}
-            <span className="sr-only"> Play a 30-second video from Abe</span>
-          </button>
-          <dialog ref={video} className="ef-dialog" aria-label="A short video from Abe">
-            <button type="button" className="ef-dialog__close" onClick={() => video.current?.close()}>
-              Close <span aria-hidden="true">×</span>
-            </button>
-            <video src={FOUNDER_VIDEO_URL} controls playsInline style={{ width: "100%", borderRadius: 12 }} />
-          </dialog>
-        </>
-      ) : (
-        <Link className="bubble__open" href="/#note">
-          {face}
-          <span className="sr-only"> Read Abe’s note</span>
-        </Link>
-      )}
-      <button type="button" className="bubble__close" onClick={dismiss} aria-label="Hide the founder bubble">
-        ×
-      </button>
-    </div>
-  );
 }
 
 /* ---------- 2-minute check pill ---------- */

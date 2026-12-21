@@ -95,6 +95,18 @@ const rootNode = createRoot(document.getElementById("app"));
   for (const gone of ["/workshops", "/resources", "/tools", "/newsletter", "/contact"]) {
     assert(!document.querySelector(`.site-nav a[href="${gone}"]`), `${gone} left the main menu`);
   }
+  // Same-page anchors (/#services, /#faq) don't change the pathname, so a
+  // link click itself must close the mobile menu and the dropdown.
+  const stopNav = (e) => e.preventDefault();
+  document.addEventListener("click", stopNav, true);
+  await act(async () => toggle.click());
+  assert(!mobile.hidden);
+  await act(async () => mobile.querySelector('a[href="/#faq"]').click());
+  assert(mobile.hidden, "mobile menu closes when a same-page link is followed");
+  details.open = true;
+  await act(async () => details.querySelector('a[href="/#services"]').click());
+  assert(!details.open, "dropdown closes when a link is followed");
+  document.removeEventListener("click", stopNav, true);
   pathname = "/services/follow-up";
   await act(async () => rootNode.render(React.createElement(Header)));
   assert(details.querySelector("summary").classList.contains("is-current"), "service page marks Services as current");
@@ -103,7 +115,7 @@ const rootNode = createRoot(document.getElementById("app"));
   assert.equal(document.querySelector('.site-nav a[aria-current="page"]').getAttribute("href"), "/audit");
   await act(async () => rootNode.unmount());
   console.log(
-    "PASS: mobile toggle, Escape and focus return, route-change reset, current page, the Services dropdown (desktop and mobile), menu order and the Free audit button.",
+    "PASS: mobile toggle, Escape and focus return, route-change reset, closing on same-page links, current page, the Services dropdown (desktop and mobile), menu order and the Free audit button.",
   );
 })().catch((e) => {
   console.error(e);

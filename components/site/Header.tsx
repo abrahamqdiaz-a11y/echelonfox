@@ -52,6 +52,13 @@ export default function Header() {
     const el = e.currentTarget;
     if (el.open) dropdowns().forEach((d) => d !== el && (d.open = false));
   };
+  // Close menus when a link is followed, including same-page anchors
+  // such as /#services, which don't change the pathname.
+  const closeOnLink = (e: React.MouseEvent) => {
+    if (!(e.target as Element).closest("a")) return;
+    setOpen(false);
+    dropdowns().forEach((d) => (d.open = false));
+  };
   const current = (href: string) =>
     href === "/#services" ? pathname.startsWith("/services/") : href.includes("#") ? false : href === "/" ? pathname === href : pathname === href || pathname.startsWith(`${href}/`);
 
@@ -64,7 +71,7 @@ export default function Header() {
         <Link href="/" className="brand" aria-label="EchelonFox, home">
           <Wordmark />
         </Link>
-        <nav className="site-nav" aria-label="Main" ref={nav}>
+        <nav className="site-nav" aria-label="Main" ref={nav} onClick={closeOnLink}>
           <ul>
             {PRIMARY_NAV.map((item) => (
               <li key={item.href}>
@@ -110,7 +117,7 @@ export default function Header() {
           <span aria-hidden="true">{open ? "×" : "☰"}</span>
         </button>
       </div>
-      <nav id="mobile-nav" className="mobile-nav" aria-label="Mobile main" hidden={!open}>
+      <nav id="mobile-nav" className="mobile-nav" aria-label="Mobile main" hidden={!open} onClick={closeOnLink}>
         <ul>
           {PRIMARY_NAV.map((item) => (
             <li key={item.href}>
