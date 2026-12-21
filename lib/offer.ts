@@ -9,7 +9,7 @@ import type { Faq, Pastel } from "./content-types";
 export const FACEBOOK_URL = "";
 
 
-export const AUDIT = { label: "Get your free audit", short: "Free audit", href: "/audit" } as const;
+export const AUDIT = { label: "Get your free website audit", short: "Get a free audit", href: "/audit" } as const;
 export const CHECK = { label: "Free 2-minute website check", href: "/website-check" } as const;
 
 /* ---------- The seven services ---------- */
@@ -268,6 +268,91 @@ export const offerServices: OfferService[] = [
 
 export const serviceBySlug = (slug: string) => offerServices.find((s) => s.slug === slug);
 
+/* ---------- The five product areas (menu and homepage showcase) ---------- */
+
+export type ProductAreaId = "customer-service" | "lead-generation" | "sales-automation" | "search-visibility" | "analytics";
+
+export type ProductArea = {
+  id: ProductAreaId;
+  /** Menu and tab label. */
+  label: string;
+  /** One line for the menu. */
+  blurb: string;
+  pastel: Pastel;
+  /** Where the menu and the tab's text link go: an existing page. */
+  href: string;
+  linkLabel: string;
+  title: string;
+  description: string;
+  benefits: [string, string, string];
+};
+
+export const productAreas: ProductArea[] = [
+  {
+    id: "customer-service",
+    label: "AI Customer Service",
+    blurb: "Answers questions day and night, in English and Spanish.",
+    pastel: "sky",
+    href: "/services/answer-day-and-night",
+    linkLabel: "How AI customer service works",
+    title: "Answer customers around the clock.",
+    description: "Give visitors immediate answers to common questions, even when your team is busy or closed.",
+    benefits: ["English and Spanish conversations.", "Answers based on your business information.", "Capture inquiries outside business hours."],
+  },
+  {
+    id: "lead-generation",
+    label: "Lead Generation",
+    blurb: "Quote tools, quizzes and QR codes that collect contacts.",
+    pastel: "peach",
+    href: "/services/catch-every-lead",
+    linkLabel: "See the quote tools and quizzes",
+    title: "Turn visitors into opportunities.",
+    description: "Make it easier for potential customers to request quotes, ask questions and share their contact information.",
+    benefits: ["Interactive quote requests.", "Customer qualification.", "Organized contact information."],
+  },
+  {
+    id: "sales-automation",
+    label: "Sales Automation",
+    blurb: "Text and email follow-ups until people book.",
+    pastel: "butter",
+    href: "/services/follow-up",
+    linkLabel: "How automatic follow-up works",
+    title: "Keep the conversation going.",
+    description: "Follow up with potential customers automatically after their first inquiry.",
+    benefits: ["Email and SMS follow-ups.", "Appointment reminders where supported.", "Consistent communication."],
+  },
+  {
+    id: "search-visibility",
+    label: "Search & AI Visibility",
+    blurb: "Show up on Google and in AI answers.",
+    pastel: "mint",
+    href: "/services/get-found",
+    linkLabel: "How we help you get found",
+    title: "Help more customers find you.",
+    description: "Improve how your business appears when people search for your services online.",
+    benefits: ["Search engine optimization.", "Google Business Profile support.", "Content for search engines and AI discovery."],
+  },
+  {
+    id: "analytics",
+    label: "Analytics & Reporting",
+    blurb: "A plain-English report every Monday.",
+    pastel: "lilac",
+    href: "/how-it-works#report",
+    linkLabel: "See what’s in the Monday report",
+    title: "Know what’s working.",
+    description: "See how visitors interact with your website and how many become sales opportunities.",
+    benefits: ["Website activity.", "Conversations and leads.", "Weekly performance summaries."],
+  },
+];
+
+/* ---------- Solutions (menu) ---------- */
+
+export const solutions: { label: string; blurb: string; href: string; pastel: Pastel }[] = [
+  { label: "Service Businesses", blurb: "Follow one example lead from search to booked job.", href: "/how-it-works", pastel: "peach" },
+  { label: "Ecommerce", blurb: "Help shoppers find the right product and buy.", href: "/services/sell-more-online", pastel: "rose" },
+  { label: "Recruitment", blurb: "Answer candidates and collect applications.", href: "/services/hire-faster", pastel: "sage" },
+];
+
 /* ---------- Trail Passes ---------- */
 
 export type Pass = {
@@ -275,6 +360,8 @@ export type Pass = {
   name: string;
   price: number;
   priceLabel: string;
+  /** The short outcome shown on the homepage plan cards. */
+  outcome: string;
   line: string;
   includes: string[];
   builds?: string;
@@ -289,6 +376,7 @@ export const passes: Pass[] = [
     name: "Starter",
     price: 300,
     priceLabel: "$300",
+    outcome: "Capture more leads.",
     line: "Catch every lead and answer it, day and night.",
     includes: ["Catch every lead", "Answer day and night (website chat)", "Monday Field Report"],
     pastel: "sky",
@@ -299,6 +387,7 @@ export const passes: Pass[] = [
     name: "Plus",
     price: 500,
     priceLabel: "$500",
+    outcome: "Automate your follow-up.",
     line: "Follow up until they book, and answer the phone too.",
     builds: "Starter",
     includes: ["Follow up automatically", "Phone answering", "Signs that talk back"],
@@ -311,6 +400,7 @@ export const passes: Pass[] = [
     name: "Pro",
     price: 1000,
     priceLabel: "$1,000",
+    outcome: "Grow your visibility.",
     line: "Everything in Plus, and more people find you.",
     builds: "Plus",
     includes: ["Get found on Google and AI tools"],
@@ -324,10 +414,16 @@ export const addOns = [
   { slug: "hire-faster", name: "Hire faster", price: 150, priceLabel: "$150" },
 ];
 
+/** One-time setup. The same figure appears in `terms` and the pricing FAQs. */
+export const SETUP = { price: 500, priceLabel: "$500" } as const;
+
+/** The short terms under the homepage plan cards. Everything else lives on /pricing. */
+export const keyTerms = [`${SETUP.priceLabel} one-time setup`, "Cancel monthly", "Texting and calling billed at cost"];
+
 export const everyPass = ["The Monday Field Report", "Real-person support from Abe", "Regular improvements"];
 
 export const terms = [
-  "One-time setup: $500. Half to start, half when you go live.",
+  `One-time setup: ${SETUP.priceLabel}. Half to start, half when you go live.`,
   "Your monthly fee starts when it’s live, not before.",
   "You get your go-live date in writing.",
   "No long contract. Cancel any month with one email.",
@@ -376,6 +472,27 @@ export const timeline = [
   { when: "Week 1", what: "Chat and quote tools go live, and your monthly fee starts" },
   { when: "Weeks 1–2", what: "Texting goes live once US carriers approve your registration" },
   { when: "Every Monday", what: "Your Field Report" },
+];
+
+/**
+ * The five homepage questions. FAQPage structured data on the homepage is built
+ * from this same list, so the visible answers and the schema always match.
+ */
+export const homepageFaqs: Faq[] = [
+  { q: "Do I need a new website?", a: "No. We add everything to the website you already have." },
+  {
+    q: "How long does setup take?",
+    a: "About a week. You get your go-live date in writing on day one, and chat and quote tools usually go live in the first week. Texting follows once US phone carriers approve your registration, which takes from a few days to two weeks.",
+  },
+  {
+    q: "Do I need to manage anything myself?",
+    a: "No. We set up the tools, write your messages and review conversations every week. You approve messages before they go out and read a short report every Monday.",
+  },
+  {
+    q: "What does it cost to get started?",
+    a: `A ${SETUP.priceLabel} one-time setup, half to start and half when you go live. Plans start at ${passes[0].priceLabel} a month, and your monthly fee only starts once everything is live. Texting and calling are billed at cost.`,
+  },
+  { q: "Can I cancel at any time?", a: "Yes. There’s no long contract. Cancel any month with one email, and we export your contacts for you." },
 ];
 
 export const offerFaqs: Faq[] = [

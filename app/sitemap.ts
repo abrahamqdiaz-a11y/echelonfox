@@ -13,6 +13,7 @@ const entries: Entry[] = [
   ["", 1],
   ...offerServices.map((s): Entry => [`/services/${s.slug}`, 0.9]),
   ["/how-it-works", 0.9],
+  ["/about", 0.7],
   ["/website-check", 0.8],
   ["/audit", 0.9],
   ["/custom", 0.7],

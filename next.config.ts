@@ -56,9 +56,10 @@ const nextConfig: NextConfig = {
       moved("/free-audit", "/audit"),
       moved("/check", "/website-check"),
 
+      // Dec 2026 homepage redesign: /about is a live page again (founder, team and fit checklist).
       // Dec 2026 "field notes" redesign: service URLs now live under /whats-included.
       // Dec 2026 Trail Pass: /services/<slug> are live again for the seven services.
-      moved("/services", "/#services"),
+      moved("/services", "/#product"),
       ...retiredServices.map((s) => moved(`/services/${s}`, "/custom")),
       ...olderServices.map((s) => moved(`/services/${s}`, "/custom")),
       moved("/what-we-do", "/custom"),
@@ -66,7 +67,6 @@ const nextConfig: NextConfig = {
       moved("/ai-agents", "/how-it-works"),
       moved("/embedded-growth-team", "/custom"),
       moved("/our-approach", "/custom"),
-      moved("/about", "/"),
       moved("/work", "/results"),
       moved("/work/:slug", "/results"),
       moved("/ecommerce", "/custom"),

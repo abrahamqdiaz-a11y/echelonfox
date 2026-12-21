@@ -1,3 +1,16 @@
+# Homepage and navigation redesign (21 December 2026)
+
+- Homepage cut from 14 sections to 7: hero, three core benefits, a tabbed product showcase, managed implementation, plans, five FAQs and a closing audit call to action. Roughly half the words.
+- New hero: "Turn your website into your best salesperson." with the fox detective on the right. "See the demo" removed; the secondary button scrolls to the product showcase.
+- Product showcase (`components/site/home.tsx`, `ProductTabs.tsx`, `ProductScreens.tsx`): five product areas, accessible tabs (arrow keys, Home and End), panels rendered on the server, no layout shift. Every interface is labelled as an example with a made-up business.
+- Navigation is now Product, Solutions, Pricing, About and "Get a free audit". Product areas and solutions live in `lib/offer.ts` (`productAreas`, `solutions`).
+- /about is live again (it redirected to /): team, founder note and the fit checklist. The homepage's longer FAQ list moved to /how-it-works#faq; the Monday report section there is /how-it-works#report. The scripted walkthrough is described as an illustrative example, not a live demo.
+- The closing call to action is navy with Foxy and asks "How much business is your website missing?" on every audit page. The newsletter signup moved into the footer.
+- Plans use "plan" language first (Trail Pass stays as a small label). Each plan has an outcome line; `SETUP` and `keyTerms` sit beside the prices in `lib/offer.ts`. No price or term changed.
+- Locale is now en-US. Homepage title and description updated. Site checks updated for the new homepage, menu, FAQ schema and /about. No production deployment performed.
+
+---
+
 # "Field notes from a fox" redesign (15 December 2026)
 
 - Rebuilt the site as a multi-page marketing-team site with a quirky, handmade look: deep navy, fox orange, warm cream, moss green and pastels; Bricolage Grotesque, Figtree and Caveat; paper grain, soft shadows, small hover wiggles and full reduced-motion support.

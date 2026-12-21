@@ -15,7 +15,7 @@ export function pageMetadata(
       description,
       url,
       type: "website",
-      locale: "en_GB",
+      locale: "en_US",
       siteName: SITE.publicName,
       images: [
         {

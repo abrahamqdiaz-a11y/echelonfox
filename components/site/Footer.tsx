@@ -1,24 +1,34 @@
 import Link from "next/link";
 import { SITE } from "@/lib/site";
-import { AUDIT, offerServices } from "@/lib/offer";
+import { productAreas, solutions } from "@/lib/offer";
+import { NewsletterForm } from "./NewsletterSignup";
 import Wordmark from "./Wordmark";
 import { Campfire, Stars } from "./art";
 
 const columns: { title: string; links: [string, string][] }[] = [
   {
-    title: "Services",
-    links: offerServices.map((x) => [x.title, `/services/${x.slug}`] as [string, string]),
+    title: "Product",
+    links: [
+      ...productAreas.map((a) => [a.label, a.href] as [string, string]),
+      ["Signs that talk back (QR codes)", "/services/signs-that-talk-back"],
+    ],
   },
   {
-    title: "The Trail Pass",
+    title: "Solutions",
+    links: solutions.map((x) => [x.label, x.href] as [string, string]),
+  },
+  {
+    title: "Company",
     links: [
+      ["About", "/about"],
       ["How it works", "/how-it-works"],
-      ["See the demo", "/how-it-works#demo"],
+      ["Example walkthrough", "/how-it-works#demo"],
       ["Pricing", "/pricing"],
       ["Results", "/results"],
       ["FAQ", "/#faq"],
       ["Free audit", "/audit"],
       ["2-minute website check", "/website-check"],
+      ["Contact", "/contact"],
     ],
   },
   {
@@ -29,12 +39,6 @@ const columns: { title: string; links: [string, string][] }[] = [
       ["Resources", "/resources"],
       ["Tools", "/tools"],
       ["Field Notes", "/newsletter"],
-      ["Contact", "/contact"],
-    ],
-  },
-  {
-    title: "Reading by the fire",
-    links: [
       ["Free AI search check", "/tools/ai-search-check"],
       ["Fractional CMO guide", "/fractional-cmo"],
       ["What a fractional CMO costs", "/fractional-cmo/cost"],
@@ -44,7 +48,7 @@ const columns: { title: string; links: [string, string][] }[] = [
   },
 ];
 
-export default function Footer() {
+export default function Footer({ newsletter = true }: { newsletter?: boolean }) {
   return (
     <footer className="site-footer on-dark">
       <Stars className="footer-sky" count={40} seed={11} />
@@ -54,17 +58,21 @@ export default function Footer() {
             <Link className="brand" href="/" aria-label="EchelonFox, home">
               <Wordmark inverse />
             </Link>
-            <h2 style={{ marginTop: "1.5rem" }}>Pull up a log. Let’s find where your customers go.</h2>
-            <div className="btn-row">
-              <Link className="btn" href={AUDIT.href}>
-                {AUDIT.label}
-              </Link>
+            <p className="footer-top__line">
+              We set it up. We manage it. You run your business.{" "}
               <a className="text-link" href={`mailto:${SITE.email}`}>
                 {SITE.email}
               </a>
-            </div>
+            </p>
+            <Campfire />
           </div>
-          <Campfire />
+          {newsletter && (
+            <section className="footer-news" aria-labelledby="footer-news-title">
+              <h2 id="footer-news-title">Field Notes, now and then.</h2>
+              <p>Short, practical notes on getting more customers from your website. Written by people.</p>
+              <NewsletterForm />
+            </section>
+          )}
         </div>
         <div className="footer-grid">
           {columns.map((col) => (
