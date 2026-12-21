@@ -136,14 +136,14 @@ function starField(count: number, seed: number) {
   return out;
 }
 
-export function Stars({ className, count = 46, seed = 3 }: SvgProps & { count?: number; seed?: number }) {
+export function Stars({ className, count = 46, seed = 3, moon = true }: SvgProps & { count?: number; seed?: number; moon?: boolean }) {
   const stars = starField(count, seed);
   return (
     <svg viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" className={className} aria-hidden="true" focusable="false">
       {stars.map((st, i) => (
         <circle key={i} cx={st.x.toFixed(1)} cy={st.y.toFixed(1)} r={st.r.toFixed(2)} className={st.t ? "twinkle" : undefined} fill="#fff6dc" opacity={st.t ? 0.9 : 0.55} />
       ))}
-      <path d="M860 70 a34 34 0 1 0 30 50 a28 28 0 1 1 -30 -50 Z" fill={BUTTER} opacity="0.9" />
+      {moon && <path d="M860 70 a34 34 0 1 0 30 50 a28 28 0 1 1 -30 -50 Z" fill={BUTTER} opacity="0.9" />}
     </svg>
   );
 }
