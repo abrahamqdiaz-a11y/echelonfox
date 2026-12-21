@@ -15,8 +15,8 @@ export default function NotFound() {
           <Link href="/" className="btn">
             Back to the homepage
           </Link>
-          <Link href="/whats-included" className="btn btn--ghost">
-            What’s included
+          <Link href="/how-it-works" className="btn btn--ghost">
+            How it works
           </Link>
           <Link href="/resources" className="text-link">
             Resources

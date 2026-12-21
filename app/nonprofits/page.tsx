@@ -89,7 +89,7 @@ export default function Nonprofits() {
         </div>
         <FaqSchema items={faqs} />
       </section>
-      <ClosingCta note="Tell us about your cause and the next big date on your calendar." />
+      <ClosingCta variant="custom" note="Tell us about your cause and the next big date on your calendar." />
     </PageShell>
   );
 }

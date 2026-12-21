@@ -2,7 +2,8 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BOOK_CALL, PRIMARY_NAV } from "@/lib/site";
+import { PRIMARY_NAV } from "@/lib/site";
+import { AUDIT } from "@/lib/offer";
 import Arrow from "./Arrow";
 import Wordmark from "./Wordmark";
 import { Chevron } from "./art";
@@ -51,8 +52,15 @@ export default function Header() {
     const el = e.currentTarget;
     if (el.open) dropdowns().forEach((d) => d !== el && (d.open = false));
   };
+  // Close menus when a link is followed, including same-page anchors
+  // such as /#services, which don't change the pathname.
+  const closeOnLink = (e: React.MouseEvent) => {
+    if (!(e.target as Element).closest("a")) return;
+    setOpen(false);
+    dropdowns().forEach((d) => (d.open = false));
+  };
   const current = (href: string) =>
-    href === "/" ? pathname === href : pathname === href || pathname.startsWith(`${href}/`);
+    href === "/#services" ? pathname.startsWith("/services/") : href.includes("#") ? false : href === "/" ? pathname === href : pathname === href || pathname.startsWith(`${href}/`);
 
   return (
     <header className="site-header">
@@ -63,7 +71,7 @@ export default function Header() {
         <Link href="/" className="brand" aria-label="EchelonFox, home">
           <Wordmark />
         </Link>
-        <nav className="site-nav" aria-label="Main" ref={nav}>
+        <nav className="site-nav" aria-label="Main" ref={nav} onClick={closeOnLink}>
           <ul>
             {PRIMARY_NAV.map((item) => (
               <li key={item.href}>
@@ -73,8 +81,8 @@ export default function Header() {
                       {item.label} <Chevron />
                     </summary>
                     <div className="nav-dropdown__panel">
-                      <Link href={item.href} className="nav-dropdown__all" aria-current={pathname === item.href ? "page" : undefined}>
-                        All 12 services, one flat fee <Arrow />
+                      <Link href={item.href} className="nav-dropdown__all">
+                        All seven services <Arrow />
                       </Link>
                       {item.children.map((c) => (
                         <Link key={c.href} href={c.href} data-pastel={c.color} aria-current={pathname === c.href ? "page" : undefined}>
@@ -92,8 +100,8 @@ export default function Header() {
               </li>
             ))}
             <li>
-              <Link href={BOOK_CALL.href} className="btn btn--small" aria-current={current("/contact") ? "page" : undefined}>
-                {BOOK_CALL.label}
+              <Link href={AUDIT.href} className="btn btn--small" aria-current={current(AUDIT.href) ? "page" : undefined}>
+                {AUDIT.short}
               </Link>
             </li>
           </ul>
@@ -109,7 +117,7 @@ export default function Header() {
           <span aria-hidden="true">{open ? "×" : "☰"}</span>
         </button>
       </div>
-      <nav id="mobile-nav" className="mobile-nav" aria-label="Mobile main" hidden={!open}>
+      <nav id="mobile-nav" className="mobile-nav" aria-label="Mobile main" hidden={!open} onClick={closeOnLink}>
         <ul>
           {PRIMARY_NAV.map((item) => (
             <li key={item.href}>
@@ -120,9 +128,7 @@ export default function Header() {
                   </summary>
                   <ul>
                     <li>
-                      <Link href={item.href} aria-current={pathname === item.href ? "page" : undefined}>
-                        Overview: all 12 services
-                      </Link>
+                      <Link href={item.href}>All seven services</Link>
                     </li>
                     {item.children.map((c) => (
                       <li key={c.href}>
@@ -142,8 +148,8 @@ export default function Header() {
             </li>
           ))}
           <li>
-            <Link href={BOOK_CALL.href} className="btn">
-              {BOOK_CALL.label} <Arrow />
+            <Link href={AUDIT.href} className="btn" aria-current={current(AUDIT.href) ? "page" : undefined}>
+              {AUDIT.short} <Arrow />
             </Link>
           </li>
         </ul>

@@ -1,38 +1,45 @@
 import Link from "next/link";
-import { services } from "@/lib/services";
-import { BOOK_CALL, SITE } from "@/lib/site";
+import { SITE } from "@/lib/site";
+import { AUDIT, offerServices } from "@/lib/offer";
 import Wordmark from "./Wordmark";
 import { Campfire, Stars } from "./art";
 
 const columns: { title: string; links: [string, string][] }[] = [
   {
-    title: "What we do",
-    links: [["All 12 services", "/whats-included"], ...services.slice(0, 6).map((s) => [s.name, `/whats-included/${s.slug}`] as [string, string])],
+    title: "Services",
+    links: offerServices.map((x) => [x.title, `/services/${x.slug}`] as [string, string]),
   },
   {
-    title: "…and more",
-    links: services.slice(6).map((s) => [s.name, `/whats-included/${s.slug}`] as [string, string]),
-  },
-  {
-    title: "Around camp",
+    title: "The Trail Pass",
     links: [
+      ["How it works", "/how-it-works"],
+      ["See the demo", "/how-it-works#demo"],
       ["Pricing", "/pricing"],
-      ["Try us for one task", "/try-one-task"],
       ["Results", "/results"],
+      ["FAQ", "/#faq"],
+      ["Free audit", "/audit"],
+      ["2-minute website check", "/website-check"],
+    ],
+  },
+  {
+    title: "More from EchelonFox",
+    links: [
+      ["Custom growth work", "/custom"],
       ["Workshops", "/workshops"],
-      ["Nonprofit marketing", "/nonprofits"],
+      ["Resources", "/resources"],
+      ["Tools", "/tools"],
+      ["Field Notes", "/newsletter"],
       ["Contact", "/contact"],
     ],
   },
   {
     title: "Reading by the fire",
     links: [
-      ["Resources", "/resources"],
+      ["Free AI search check", "/tools/ai-search-check"],
       ["Fractional CMO guide", "/fractional-cmo"],
       ["What a fractional CMO costs", "/fractional-cmo/cost"],
-      ["The first 90 days", "/fractional-cmo/first-90-days"],
-      ["Free AI search check", "/tools/ai-search-check"],
-      ["Field Notes newsletter", "/newsletter"],
+      ["Nonprofit marketing", "/nonprofits"],
+      ["Try us for one task", "/try-one-task"],
     ],
   },
 ];
@@ -47,10 +54,10 @@ export default function Footer() {
             <Link className="brand" href="/" aria-label="EchelonFox, home">
               <Wordmark inverse />
             </Link>
-            <h2 style={{ marginTop: "1.5rem" }}>Pull up a log. Tell us what you’re working on.</h2>
+            <h2 style={{ marginTop: "1.5rem" }}>Pull up a log. Let’s find where your customers go.</h2>
             <div className="btn-row">
-              <Link className="btn" href={BOOK_CALL.href}>
-                {BOOK_CALL.label}
+              <Link className="btn" href={AUDIT.href}>
+                {AUDIT.label}
               </Link>
               <a className="text-link" href={`mailto:${SITE.email}`}>
                 {SITE.email}

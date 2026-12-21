@@ -1,33 +1,42 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import PageShell from "@/components/site/PageShell";
 import FitChecklist from "@/components/site/FitChecklist";
 import NewsletterSignup from "@/components/site/NewsletterSignup";
-import Quotes from "@/components/site/Quotes";
+import { Aside, ClosingCta, FaqSchema, Faqs, NoteFromAbe, SectionHead } from "@/components/site/sections";
 import {
-  Aside,
-  BeforeAfter,
-  ClosingCta,
-  DiagnoseSteps,
-  FaqSchema,
-  Faqs,
-  FlatFee,
-  NoteFromAbe,
-  PricingTicket,
-  ProofStory,
-  SectionHead,
-  ServiceCards,
-  TrailSteps,
-} from "@/components/site/sections";
-import { BrushTail, Circled, FoxSitting, PencilArrow, Stars, Underlined } from "@/components/site/art";
-import { homeFaqs } from "@/lib/faqs";
-import { BOOK_CALL, SITE } from "@/lib/site";
-import { pageMetadata } from "@/lib/metadata";
+  FieldReport,
+  FoxyNote,
+  HowSteps,
+  Investigation,
+  MeetTeam,
+  PassCards,
+  PassGives,
+  ServiceSchema,
+  ServiceStack,
+  StartTimeline,
+} from "@/components/site/offer";
+import { BrushTail, Circled, FoxDetective, HandTitle, Stars } from "@/components/site/art";
+import { AUDIT, offerFaqs } from "@/lib/offer";
+import { SITE } from "@/lib/site";
 
-export const metadata = pageMetadata(
-  "Find what’s holding your growth back, then fix it",
-  SITE.description,
-  "",
-);
+const TITLE = "EchelonFox: Turn your website into your best salesperson";
+
+export const metadata: Metadata = {
+  title: { absolute: TITLE },
+  description: SITE.description,
+  alternates: { canonical: SITE.url },
+  openGraph: {
+    title: TITLE,
+    description: SITE.description,
+    url: SITE.url,
+    type: "website",
+    locale: "en_GB",
+    siteName: SITE.publicName,
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: `Foxy, the EchelonFox AI. ${SITE.headline}` }],
+  },
+  twitter: { card: "summary_large_image", title: TITLE, description: SITE.description, images: ["/opengraph-image"] },
+};
 
 export default function Home() {
   return (
@@ -52,66 +61,100 @@ export default function Home() {
           <div className="hero__inner">
             <p className="eyebrow eyebrow--light">Field notes from a fox</p>
             <h1 className="h1" id="hero-title">
-              Find what’s holding your <Circled>growth</Circled> back. Then <Circled>fix</Circled> it.
+              Stop losing the <Circled>customers</Circled> already on your website.
             </h1>
             <p className="lead">
-              We start by working out what is really in the way: the offer, the follow-up, the website, the leads.
-              Then we build the fix with you, month to month, for one flat fee. AI does the heavy lifting, so you get
-              more done for the money, and a real person is answerable for the result.
+              Get found, catch every lead, answer customers day and night and follow up until they book. Foxy works the
+              night shift. Abe makes sure it pays off.
             </p>
             <div className="btn-row">
-              <a className="btn" href="#fit">
-                Are we a fit?
-              </a>
-              <PencilArrow label="start here!" flip />
-              <Link className="btn btn--ghost" href={BOOK_CALL.href}>
-                {BOOK_CALL.label}
+              <Link className="btn" href={AUDIT.href}>
+                {AUDIT.label}
+              </Link>
+              <Link className="btn btn--ghost" href="/how-it-works#demo">
+                See the demo
               </Link>
             </div>
+            <p className="hero__small">Works on the website you already have.</p>
           </div>
         </div>
-        <FoxSitting className="hero__fox" />
-      </section>
-
-      {/* 2. How we work: diagnosis first */}
-      <section className="section" aria-labelledby="how-title">
-        <div className="container">
-          <SectionHead
-            eyebrow="How we work"
-            title="Diagnose first. ((Then)) build."
-            intro="Most businesses ask for one thing, like ads or a new site, when the real problem is somewhere else. We find it before we spend your money."
-            id="how-title"
-          />
-          <DiagnoseSteps />
+        <div className="hero__art">
+          <FoxyNote className="hero__note">Foxes work nights.</FoxyNote>
+          <FoxDetective className="hero__fox hero__fox--detective" title="Foxy, the EchelonFox AI assistant, with a magnifying glass" />
         </div>
       </section>
 
-      {/* 3. Proof */}
-      <ProofStory />
+      {/* 2. One Trail Pass gives you */}
+      <PassGives />
 
-      {/* 4. Note from Abe */}
-      <NoteFromAbe />
-
-      <Aside>Twelve tools in the box. We pick the right one for the job.</Aside>
-
-      {/* 5. Services: the toolbox */}
-      <section className="section" aria-labelledby="services-title" style={{ paddingTop: "3rem" }}>
+      {/* 3. The seven services */}
+      <section className="section section--sand" id="services" aria-labelledby="services-title">
         <div className="container">
           <SectionHead
-            eyebrow="The toolbox"
-            title="What we ((build with))"
-            intro="Once we know what’s holding you back, we pull from these. They are all on the table every month, for the same flat fee."
+            eyebrow="Seven services"
+            title="Everything your website ((should be doing))"
+            intro="Pick a pass and add what you need. Every service works on the website you already have."
             id="services-title"
           />
-          <ServiceCards />
-          <FlatFee />
+          <ServiceStack />
+        </div>
+      </section>
+
+      {/* 4. Meet the team */}
+      <MeetTeam />
+
+      {/* 5. How it works */}
+      <section className="section" aria-labelledby="how-title">
+        <div className="container">
+          <SectionHead eyebrow="How it works" title="Four steps. ((Every)) visitor." id="how-title" />
+          <HowSteps />
+        </div>
+      </section>
+
+      {/* 6. The Monday Field Report */}
+      <section className="section section--sand" aria-labelledby="report-title">
+        <div className="container split split--even report-split">
+          <div>
+            <p className="eyebrow">Every Monday</p>
+            <h2 className="h2" id="report-title">
+              <HandTitle text="The Monday ((Field Report))" />
+            </h2>
+            <p className="lead muted">
+              Visitors, conversations, leads, bookings and reviews. Plain numbers you can read on your phone in a
+              minute, every Monday morning.
+            </p>
+          </div>
+          <FieldReport />
+        </div>
+      </section>
+
+      {/* 7. Foxy's investigation */}
+      <Investigation />
+
+      <Aside align="right">The prices are right here. We like it that way.</Aside>
+
+      {/* 8. Pricing */}
+      <section className="section section--paper" id="pricing" aria-labelledby="price-title">
+        <div className="container">
+          <SectionHead
+            eyebrow="Trail Passes"
+            title="Pick ((your)) pass"
+            intro={
+              <>
+                Pick the pass that fits today and change it any month. <Link className="text-link" href="/pricing">See every detail</Link>.
+              </>
+            }
+            id="price-title"
+            center
+          />
+          <PassCards />
         </div>
       </section>
 
       <Aside align="left">Be honest. Nobody’s marking this.</Aside>
 
-      {/* 4. Fit checklist */}
-      <section className="section section--paper" id="fit" aria-labelledby="fit-title">
+      {/* 9. Are we a fit? */}
+      <section className="section" id="fit" aria-labelledby="fit-title">
         <div className="container">
           <SectionHead
             eyebrow="Are we a fit?"
@@ -123,67 +166,41 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 5. Before and after */}
-      <section className="section" aria-labelledby="ba-title">
-        <div className="container">
-          <SectionHead
-            eyebrow="Before and after"
-            title="From sticky notes to ((a map))"
-            intro="What usually changes in the first few months. Not magic, just a team that shows up every week."
-            id="ba-title"
-            center
-          />
-          <BeforeAfter />
-        </div>
-      </section>
-
-      {/* 6. Client quotes and results: hidden until real ones exist */}
-      <Quotes />
-
-      <Aside align="right">The price is on the ticket. We like it that way.</Aside>
-
-      {/* 7. Pricing */}
-      <section className="section section--sand" aria-labelledby="price-title" style={{ ["--ticket-bg" as string]: "var(--cream-deep)" }}>
-        <div className="container">
-          <SectionHead eyebrow="Pricing" title="One pass for ((the whole trail))" center />
-          <PricingTicket />
-        </div>
-      </section>
-
-      {/* 8. Four steps */}
-      <section className="section" aria-labelledby="steps-title">
-        <div className="container">
-          <SectionHead
-            eyebrow="After you say yes"
-            title="What happens ((next))"
-            intro="Four stops on the trail, from hello to a steady monthly rhythm."
-            id="steps-title"
-          />
-          <TrailSteps />
-        </div>
-      </section>
-
-      <Aside>Questions people ask us around the fire.</Aside>
-
-      {/* 9. FAQs */}
-      <section className="section section--paper" aria-labelledby="faq-title">
+      {/* 10. Getting started */}
+      <section className="section section--sand" aria-labelledby="start-title">
         <div className="container container--narrow">
-          <SectionHead eyebrow="FAQs" title="Good ((questions))" id="faq-title" />
-          <Faqs items={homeFaqs} />
+          <SectionHead
+            eyebrow="Getting started"
+            title="From audit to ((live)) in about a week"
+            intro="Here is what happens after you say yes."
+            id="start-title"
+          />
+          <StartTimeline />
+        </div>
+      </section>
+
+      {/* 11. Founder note */}
+      <NoteFromAbe />
+
+      {/* 12. FAQ */}
+      <section className="section section--paper" id="faq" aria-labelledby="faq-title">
+        <div className="container container--narrow">
+          <SectionHead eyebrow="FAQ" title="Good ((questions))" id="faq-title" />
+          <Faqs items={offerFaqs} />
           <p style={{ marginTop: "2rem" }}>
-            Still curious? Read the <Link className="text-link" href="/pricing">pricing details</Link> or{" "}
-            <Underlined>just ask Abe</Underlined>.
+            More about money on the <Link className="text-link" href="/pricing">pricing page</Link>.
           </p>
         </div>
-        <FaqSchema items={homeFaqs} />
+        <FaqSchema items={offerFaqs} />
       </section>
 
-      {/* 10. Closing call to action */}
+      {/* 13. Closing call to action */}
       <ClosingCta />
 
-      {/* 11. Newsletter */}
+      {/* 14. Field Notes */}
       <NewsletterSignup />
-      {/* 12. Footer comes from PageShell */}
+
+      <ServiceSchema />
     </PageShell>
   );
 }

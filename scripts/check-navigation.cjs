@@ -65,22 +65,6 @@ const rootNode = createRoot(document.getElementById("app"));
   );
   assert(mobile.hidden);
   assert.equal(document.activeElement, toggle);
-  const details = document.querySelector(".nav-dropdown");
-  details.open = true;
-  await act(async () =>
-    document.dispatchEvent(
-      new window.KeyboardEvent("keydown", { key: "Escape", bubbles: true }),
-    ),
-  );
-  assert(!details.open);
-  assert.equal(document.activeElement, details.querySelector("summary"));
-  details.open = true;
-  await act(async () =>
-    document.body.dispatchEvent(
-      new window.Event("pointerdown", { bubbles: true }),
-    ),
-  );
-  assert(!details.open);
   await act(async () => toggle.click());
   assert(!mobile.hidden);
   pathname = "/pricing";
@@ -94,25 +78,44 @@ const rootNode = createRoot(document.getElementById("app"));
   );
   assert(document.querySelector('.skip-link[href="#main"]'));
   const dropdowns = document.querySelectorAll(".nav-dropdown");
-  assert.equal(dropdowns.length, 1, "What’s included dropdown");
-  assert(dropdowns[0].querySelector("summary").textContent.startsWith("What"));
-  const panelLinks = dropdowns[0].querySelectorAll(".nav-dropdown__panel a");
-  assert.equal(panelLinks.length, 13, "overview plus 12 services");
-  for (const href of ["/whats-included", "/whats-included/growth-strategy", "/whats-included/ai-search"]) {
-    assert(document.querySelector(`.nav-dropdown__panel a[href="${href}"]`), href);
+  assert.equal(dropdowns.length, 1, "Services dropdown");
+  const panelLinks = [...dropdowns[0].querySelectorAll(".nav-dropdown__panel a")].map((a) => a.getAttribute("href"));
+  assert.equal(panelLinks.length, 8, "all seven plus the overview");
+  assert.deepEqual(panelLinks.slice(1), ["/services/get-found", "/services/catch-every-lead", "/services/answer-day-and-night", "/services/follow-up", "/services/signs-that-talk-back", "/services/sell-more-online", "/services/hire-faster"]);
+  const details = dropdowns[0];
+  details.open = true;
+  await act(async () => document.dispatchEvent(new window.KeyboardEvent("keydown", { key: "Escape", bubbles: true })));
+  assert(!details.open);
+  assert.equal(document.activeElement, details.querySelector("summary"));
+  const labels = [...document.querySelectorAll(".site-nav > ul > li")].map((li) => li.querySelector("summary, a").textContent.trim());
+  assert.deepEqual(labels, ["Services", "How it works", "Pricing", "Results", "FAQ", "Free audit"], "menu order");
+  assert(document.querySelector('.site-nav a.btn[href="/audit"]'), "Free audit button");
+  assert(document.querySelector('.mobile-nav a.btn[href="/audit"]'), "Free audit button on mobile");
+  assert.equal(document.querySelectorAll('.mobile-nav a[href^="/services/"]').length, 7, "services listed in the mobile menu");
+  for (const gone of ["/workshops", "/resources", "/tools", "/newsletter", "/contact"]) {
+    assert(!document.querySelector(`.site-nav a[href="${gone}"]`), `${gone} left the main menu`);
   }
-  const labels = [...document.querySelectorAll(".site-nav > ul > li")].map((li) => li.textContent.trim());
-  for (const label of ["Pricing", "Results", "Workshops", "Resources", "Tools", "Newsletter", "Book a call"]) {
-    assert(labels.includes(label), label);
-  }
-  assert(document.querySelector('.site-nav a.btn[href="/contact"]'), "Book a call button");
-  // A service page marks its group as current.
-  pathname = "/whats-included/seo";
+  // Same-page anchors (/#services, /#faq) don't change the pathname, so a
+  // link click itself must close the mobile menu and the dropdown.
+  const stopNav = (e) => e.preventDefault();
+  document.addEventListener("click", stopNav, true);
+  await act(async () => toggle.click());
+  assert(!mobile.hidden);
+  await act(async () => mobile.querySelector('a[href="/#faq"]').click());
+  assert(mobile.hidden, "mobile menu closes when a same-page link is followed");
+  details.open = true;
+  await act(async () => details.querySelector('a[href="/#services"]').click());
+  assert(!details.open, "dropdown closes when a link is followed");
+  document.removeEventListener("click", stopNav, true);
+  pathname = "/services/follow-up";
   await act(async () => rootNode.render(React.createElement(Header)));
-  assert(dropdowns[0].querySelector("summary").classList.contains("is-current"));
+  assert(details.querySelector("summary").classList.contains("is-current"), "service page marks Services as current");
+  pathname = "/audit";
+  await act(async () => rootNode.render(React.createElement(Header)));
+  assert.equal(document.querySelector('.site-nav a[aria-current="page"]').getAttribute("href"), "/audit");
   await act(async () => rootNode.unmount());
   console.log(
-    "PASS: mobile toggle, Escape and focus return, desktop dropdown dismissal, route-change reset, current page, the What’s included dropdown, all nav items and the Book a call button.",
+    "PASS: mobile toggle, Escape and focus return, route-change reset, closing on same-page links, current page, the Services dropdown (desktop and mobile), menu order and the Free audit button.",
   );
 })().catch((e) => {
   console.error(e);

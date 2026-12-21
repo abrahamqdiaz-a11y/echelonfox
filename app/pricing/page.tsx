@@ -1,144 +1,169 @@
 import Link from "next/link";
 import PageShell from "@/components/site/PageShell";
-import { Aside, ClosingCta, FaqSchema, Faqs, PageHero, PricingTicket, SectionHead } from "@/components/site/sections";
-import { PencilArrow } from "@/components/site/art";
-import type { Faq } from "@/lib/content-types";
-import { PRICE } from "@/lib/site";
+import { Aside, ClosingCta, FaqSchema, Faqs, PageHero, SectionHead } from "@/components/site/sections";
+import { EveryPass, FoxyNote, PassCards, PassTerms, ServiceSchema } from "@/components/site/offer";
+import { Cross, Tick } from "@/components/site/art";
+import { AUDIT, addOns, offerServices, passes, pricingFaqs } from "@/lib/offer";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata(
-  "Pricing: one flat monthly fee",
-  "EchelonFox starts at $3,200 a month, month to month. All 12 marketing services included. Software and ad spend are paid separately, straight to the provider.",
+  "Trail Pass pricing: Starter $300, Plus $500, Pro $1,000 a month",
+  "Three Trail Passes and two add-ons. $500 setup, half to start and half at go-live. Your monthly fee starts when it’s live. Cancel any month with one email.",
   "/pricing",
 );
 
-const extras = [
-  { title: "Software", body: "Your email platform, CRM, hosting, design tools and so on. You hold the accounts, so you keep everything if we ever part ways." },
-  { title: "Ad spend", body: "Paid straight to Google, Reddit or OpenAI from your card. We never mark it up or take a cut." },
-  { title: "Big one-off builds", body: "A full custom web app or a location photo shoot sits outside the plan. We’ll quote it separately, and only if you ask." },
-];
-
-const compare = [
-  ["Hiring in-house", "Salary, benefits, recruiting time and tools, for one person who can’t be expert at everything.", "Months to hire and ramp up"],
-  ["A string of freelancers", "Each one is good at their bit. You become the project manager holding it together.", "Quick to start, slow to join up"],
-  ["A traditional agency", "Often priced per channel, with retainers that grow as the scope does.", "Usually a longer contract"],
-  ["EchelonFox", `${PRICE.from} ${PRICE.label} ${PRICE.period} for all twelve services, one plan and one point of contact.`, "Start this month, stop any month"],
-];
-
-const faqs: Faq[] = [
-  {
-    q: "Why one flat fee instead of hourly billing?",
-    a: "Hourly billing makes people nervous to ask questions. A flat fee means you can send the ‘quick thought’ email without doing maths first, and we can focus on outcomes rather than timesheets.",
-  },
-  {
-    q: "How do you decide what gets done each month?",
-    a: "Together. On the monthly planning call we look at what’s working, what’s stuck and what’s coming up, then agree a short list of priorities. You can change your mind mid-month and we’ll reshuffle.",
-  },
-  {
-    q: "How do I cancel?",
-    a: "Tell us before your next month starts. We finish the month’s work, hand over anything in progress and make sure every login and file is in your name.",
-  },
-  {
-    q: "Is there a setup fee?",
-    a: "No. The first month includes getting set up: kick-off, access, audit and the plan.",
-  },
-  {
-    q: "Do nonprofits pay the same?",
-    a: "The plan is the same. Have a look at our nonprofit page for how we usually shape the work around donor and volunteer goals.",
-  },
-];
-
 export default function Pricing() {
+  const core = offerServices.filter((s) => !s.addOn);
   return (
     <PageShell>
       <PageHero
-        title="One price. ((No small print))."
-        intro={`${PRICE.from} ${PRICE.label} ${PRICE.period}, month to month. Every service included. Software and ad spend are extra, paid by you directly.`}
+        title="Pick your ((Trail Pass))"
+        intro="Three passes, two add-ons and no long contract. Your monthly fee starts when it’s live, not before."
         eyebrow="Pricing"
         trail={[["Pricing"]]}
-        aside="Yes, the actual number is on the actual page."
+        aside="Yes, the actual numbers are on the actual page."
       />
 
-      <section className="section section--sand" aria-labelledby="price-title" style={{ ["--ticket-bg" as string]: "var(--cream-deep)" }}>
+      <section className="section section--paper" id="passes" aria-labelledby="plans-title">
         <div className="container">
-          <PricingTicket />
+          <SectionHead eyebrow="The passes" title="Three ((passes))" id="plans-title" center />
+          <PassCards withTerms={false} />
         </div>
       </section>
 
-      <Aside align="left">The things you pay for separately, and why.</Aside>
+      <Aside align="left">Here’s every service, pass by pass.</Aside>
 
-      <section className="section" aria-labelledby="extras-title">
+      <section className="section" aria-labelledby="compare-title">
         <div className="container">
-          <SectionHead eyebrow="What’s extra" title="Paid by you, ((owned by you))" id="extras-title" />
-          <div className="grid-3">
-            {extras.map((e, i) => (
-              <div key={e.title} className="card card--pastel" data-pastel={["butter", "rose", "sky"][i]}>
-                <h3>{e.title}</h3>
-                <p>{e.body}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section section--paper" aria-labelledby="compare-title">
-        <div className="container">
-          <SectionHead eyebrow="Compared with" title="The other ((paths))" intro="Every route works for someone. Here’s how they tend to stack up." id="compare-title" />
+          <SectionHead eyebrow="In detail" title="What each pass ((includes))" id="compare-title" />
           <div className="table-scroll">
-            <table className="compare">
+            <table className="compare pass-compare">
+              <caption className="sr-only">Which services each Trail Pass includes</caption>
               <thead>
                 <tr>
-                  <th scope="col">Option</th>
-                  <th scope="col">What you get</th>
-                  <th scope="col">Speed and commitment</th>
+                  <th scope="col">Service</th>
+                  {passes.map((p) => (
+                    <th scope="col" key={p.id} id={p.id}>
+                      {p.name}
+                      <br />
+                      <small>{p.priceLabel}/month</small>
+                    </th>
+                  ))}
                 </tr>
               </thead>
               <tbody>
-                {compare.map(([name, what, speed]) => (
-                  <tr key={name} className={name === "EchelonFox" ? "us" : undefined}>
-                    <th scope="row">{name}</th>
-                    <td>{what}</td>
-                    <td>{speed}</td>
+                {core.map((s) => (
+                  <tr key={s.slug}>
+                    <th scope="row">
+                      <Link href={`/services/${s.slug}`}>{s.title}</Link>
+                    </th>
+                    {passes.map((p) => (
+                      <td key={p.id}>
+                        {s.passes.includes(p.id) ? (
+                          <>
+                            <Tick className="pass-compare__yes" />
+                            <span className="sr-only">Included</span>
+                          </>
+                        ) : (
+                          <>
+                            <Cross className="pass-compare__no" />
+                            <span className="sr-only">Not included</span>
+                          </>
+                        )}
+                      </td>
+                    ))}
                   </tr>
                 ))}
+                <tr>
+                  <th scope="row">Phone answering</th>
+                  {passes.map((p) => (
+                    <td key={p.id}>
+                      {p.id === "starter" ? (
+                        <>
+                          <Cross className="pass-compare__no" />
+                          <span className="sr-only">Not included</span>
+                        </>
+                      ) : (
+                        <>
+                          <Tick className="pass-compare__yes" />
+                          <span className="sr-only">Included</span>
+                        </>
+                      )}
+                    </td>
+                  ))}
+                </tr>
+                <tr>
+                  <th scope="row">Monday Field Report, support from Abe, regular improvements</th>
+                  {passes.map((p) => (
+                    <td key={p.id}>
+                      <Tick className="pass-compare__yes" />
+                      <span className="sr-only">Included</span>
+                    </td>
+                  ))}
+                </tr>
               </tbody>
             </table>
           </div>
+          <p className="muted" style={{ marginTop: "1rem" }}>
+            Answer day and night includes website chat in every pass. Phone answering starts with Plus.
+          </p>
         </div>
       </section>
 
-      <section className="section section--orange" aria-labelledby="try-title">
-        <div className="container split split--even" style={{ alignItems: "center" }}>
-          <div>
-            <p className="eyebrow" style={{ color: "var(--navy)" }}>Not ready for the full plan?</p>
-            <h2 className="h2" id="try-title">
-              Try us for one task.
-            </h2>
-          </div>
-          <div>
-            <p className="lead">
-              Pick one job. We agree a fixed price up front. If you’re not happy with what we hand over, you get your
-              money back.
-            </p>
-            <div className="btn-row">
-              <Link className="btn btn--cream" href="/try-one-task">
-                How the trial works
-              </Link>
-              <PencilArrow label="low risk" flip />
-            </div>
+      <section className="section section--sand" aria-labelledby="addons-title">
+        <div className="container">
+          <SectionHead eyebrow="Add-ons" title="Add to ((any)) pass" id="addons-title" />
+          <div className="grid-2">
+            {addOns.map((a) => {
+              const s = offerServices.find((x) => x.slug === a.slug)!;
+              return (
+                <div key={a.slug} className="card card--pastel" data-pastel={s.pastel}>
+                  <h3>
+                    {s.title} <span className="addon-price">{a.priceLabel}/month</span>
+                  </h3>
+                  <p>{s.description}</p>
+                  <FoxyNote>{s.note}</FoxyNote>
+                  <Link className="text-link" href={`/services/${s.slug}`}>
+                    How {s.title.toLowerCase()} works
+                  </Link>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      <section className="section" aria-labelledby="faq-title">
+      <section className="section" aria-labelledby="terms-title">
         <div className="container container--narrow">
-          <SectionHead eyebrow="FAQs" title="Money ((questions))" id="faq-title" />
-          <Faqs items={faqs} />
+          <SectionHead eyebrow="The terms" title="The ((small print)), in big print" id="terms-title" />
+          <PassTerms />
+          <h3 style={{ marginTop: "2.4rem" }}>In every pass</h3>
+          <EveryPass />
+          <div className="btn-row" style={{ marginTop: "2rem" }}>
+            <Link className="btn" href={AUDIT.href}>
+              {AUDIT.label}
+            </Link>
+          </div>
         </div>
-        <FaqSchema items={faqs} />
+      </section>
+
+      <section className="section section--paper" aria-labelledby="faq-title">
+        <div className="container container--narrow">
+          <SectionHead eyebrow="FAQ" title="Money ((questions))" id="faq-title" />
+          <Faqs items={pricingFaqs} />
+          <p style={{ marginTop: "2rem" }}>
+            Need something bigger than a Trail Pass? We take on a few{" "}
+            <Link className="text-link" href="/custom">
+              custom growth clients
+            </Link>
+            .
+          </p>
+        </div>
+        <FaqSchema items={pricingFaqs} />
       </section>
 
       <ClosingCta />
+      <ServiceSchema />
     </PageShell>
   );
 }

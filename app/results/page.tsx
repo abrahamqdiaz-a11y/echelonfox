@@ -5,8 +5,8 @@ import { publishedCases } from "@/lib/work-data";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata(
-  "Results: field reports from client work",
-  "What clients asked EchelonFox for, what we found once we looked closer, and what we built. Facts only, with no made-up numbers.",
+  "Results: real field reports, no made-up numbers",
+  "What clients asked EchelonFox for, what we found once we looked closer, and what we built. Website-leads results are posted once clients pass 60 days.",
   "/results",
 );
 
@@ -93,9 +93,19 @@ export default function Results() {
         </div>
       </section>
 
-      <Aside>More reports are on their way. We only post what we can stand behind.</Aside>
+      <section className="section section--paper" aria-labelledby="more-title">
+        <div className="container container--narrow">
+          <h2 className="h3" id="more-title" style={{ marginTop: 0 }}>
+            What about the Trail Pass?
+          </h2>
+          <p className="lead">More results coming as our first clients pass 60 days.</p>
+          <p className="muted">We only post what a client’s own numbers back up. No made-up figures, ever.</p>
+        </div>
+      </section>
 
-      <ClosingCta note="Tell us what you’d ask for. We’ll tell you what we’d look at first." />
+      <Aside>We only post what we can stand behind.</Aside>
+
+      <ClosingCta />
     </PageShell>
   );
 }

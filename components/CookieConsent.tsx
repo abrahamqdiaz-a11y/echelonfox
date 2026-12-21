@@ -37,6 +37,8 @@ export default function CookieConsent() {
       // Ignore — hiding it for this session is still better than nothing.
     }
     setDismissedNow(true);
+    // Lets the website-check pill appear once this is gone.
+    window.dispatchEvent(new Event("ef:cookie-dismissed"));
   };
 
   if (stored || dismissedNow) return null;

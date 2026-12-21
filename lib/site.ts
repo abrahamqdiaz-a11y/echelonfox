@@ -1,22 +1,22 @@
-import { services } from "./services";
+import { offerServices } from "./offer";
 
 /** Approved public contact details, the price and navigation. */
 export const SITE = {
   name: "EchelonFox",
   publicName: "EchelonFox",
   displayName: "EchelonFox",
-  tagline: "A small, friendly marketing team for one flat monthly fee.",
-  headline: "Marketing that gets done, by people who care how it turns out.",
+  tagline: "Turn your website into your best salesperson.",
+  headline: "Stop losing the customers already on your website.",
   url: "https://echelonfox.com",
   description:
-    "EchelonFox is a small marketing team led by Abe Quinn. Strategy, leads, email, content, ads, SEO and your website, all for one flat monthly fee.",
+    "Get found, catch every lead, answer customers day and night in English and Spanish, and follow up until they book. Free website audit.",
   email: "abe.quinn@echelonfox.com",
   bookingUrl: "https://cal.com/abe-quinn/growth-meeting",
   linkedin: "https://www.linkedin.com/company/echelonfox/",
   founder: "Abe Quinn",
 } as const;
 
-/** The one plan. Change it here and it changes everywhere. */
+/** The custom growth work price (shown on /custom). The Trail Pass prices live in lib/offer.ts. */
 export const PRICE = {
   amount: 3200,
   from: "Starting at",
@@ -35,20 +35,15 @@ export type NavItem = {
   children?: { label: string; href: string; color?: string }[];
 };
 
+/** Main menu. "Free audit" is added by the header as the main button. */
 export const PRIMARY_NAV: NavItem[] = [
   {
-    label: "What’s included",
-    href: "/whats-included",
-    children: services.map((s) => ({
-      label: s.name,
-      href: `/whats-included/${s.slug}`,
-      color: s.color,
-    })),
+    label: "Services",
+    href: "/#services",
+    children: offerServices.map((s) => ({ label: s.title, href: `/services/${s.slug}`, color: s.pastel })),
   },
+  { label: "How it works", href: "/how-it-works" },
   { label: "Pricing", href: "/pricing" },
   { label: "Results", href: "/results" },
-  { label: "Workshops", href: "/workshops" },
-  { label: "Resources", href: "/resources" },
-  { label: "Tools", href: "/tools" },
-  { label: "Newsletter", href: "/newsletter" },
+  { label: "FAQ", href: "/#faq" },
 ];
