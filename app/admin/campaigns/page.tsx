@@ -33,6 +33,8 @@ export default function CampaignsPage() {
   }
 
   useEffect(() => {
+    // Fetch-on-mount: load() sets state after an async request, not synchronously.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     load();
   }, []);
 

@@ -49,23 +49,29 @@ const nextConfig: NextConfig = {
       moved("/blog", "/resources"),
       moved("/blog/:slug*", "/resources/:slug*"),
 
+      // Dec 2026 website-leads relaunch: the 12-service overview moved to /custom.
+      // The individual service pages stay at /whats-included/<service>.
+      moved("/whats-included", "/custom"),
+      moved("/custom-growth", "/custom"),
+      moved("/free-audit", "/audit"),
+
       // Dec 2026 "field notes" redesign: service URLs now live under /whats-included.
-      moved("/services", "/whats-included"),
-      ...retiredServices.map((s) => moved(`/services/${s}`, "/whats-included")),
-      ...olderServices.map((s) => moved(`/services/${s}`, "/whats-included")),
-      moved("/services/:path*", "/whats-included"),
-      moved("/what-we-do", "/whats-included"),
+      moved("/services", "/custom"),
+      ...retiredServices.map((s) => moved(`/services/${s}`, "/custom")),
+      ...olderServices.map((s) => moved(`/services/${s}`, "/custom")),
+      moved("/services/:path*", "/custom"),
+      moved("/what-we-do", "/custom"),
       moved("/websites", "/whats-included/website-design"),
-      moved("/ai-agents", "/whats-included"),
-      moved("/embedded-growth-team", "/pricing"),
-      moved("/our-approach", "/whats-included"),
+      moved("/ai-agents", "/how-it-works"),
+      moved("/embedded-growth-team", "/custom"),
+      moved("/our-approach", "/custom"),
       moved("/about", "/"),
       moved("/work", "/results"),
       moved("/work/:slug", "/results"),
-      moved("/ecommerce", "/whats-included"),
-      moved("/saas", "/whats-included"),
-      moved("/industries", "/whats-included"),
-      moved("/industries/:slug", "/whats-included"),
+      moved("/ecommerce", "/custom"),
+      moved("/saas", "/custom"),
+      moved("/industries", "/custom"),
+      moved("/industries/:slug", "/custom"),
     ];
   },
 };

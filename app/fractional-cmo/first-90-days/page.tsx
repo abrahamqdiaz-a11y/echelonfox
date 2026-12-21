@@ -91,7 +91,7 @@ export default function First90() {
           <p>If you spot two or more of these, it’s fair to ask some direct questions. A good partner will welcome them.</p>
         </div>
       </section>
-      <ClosingCta />
+      <ClosingCta variant="custom" />
     </PageShell>
   );
 }

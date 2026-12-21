@@ -95,7 +95,7 @@ export default function TryOneTask() {
         </div>
         <FaqSchema items={faqs} />
       </section>
-      <ClosingCta note="Tell us the task. We’ll come back with a scope and a fixed price." />
+      <ClosingCta variant="custom" note="Tell us the task. We’ll come back with a scope and a fixed price." />
     </PageShell>
   );
 }
