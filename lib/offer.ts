@@ -418,7 +418,7 @@ export const addOns = [
 /** The short terms under the homepage plan cards. Everything else lives on /pricing. */
 export const keyTerms = ["One-time setup fee", "Cancel monthly", "Texting and calling billed at cost"];
 
-export const everyPass = ["The Monday Field Report", "Real-person support, with a direct line to our founder", "Regular improvements"];
+export const everyPass = ["The Monday Field Report", "Real-person support", "Regular improvements"];
 
 export const terms = [
   "One-time setup fee.",

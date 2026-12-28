@@ -957,94 +957,6 @@ h4,
   text-decoration: underline;
 }
 
-/* ---------- Postcard (note from Abe) ---------- */
-.note-band {
-  background: var(--fox);
-  padding: clamp(4rem, 8vw, 7rem) 0;
-  position: relative;
-}
-.postcard {
-  position: relative;
-  max-width: 980px;
-  margin: 0 auto;
-  background: var(--paper);
-  border-radius: 10px;
-  padding: clamp(1.75rem, 4vw, 3.25rem);
-  box-shadow: 0 30px 50px -30px rgba(12, 21, 41, 0.7), 0 2px 0 rgba(12, 21, 41, 0.1);
-  transform: rotate(-1.2deg);
-  display: grid;
-  gap: clamp(1.5rem, 4vw, 3rem);
-}
-@media (min-width: 820px) {
-  .postcard {
-    grid-template-columns: 1.45fr 1fr;
-  }
-  .postcard__right {
-    border-left: 2px solid var(--rule);
-    padding-left: clamp(1.5rem, 3vw, 2.5rem);
-  }
-}
-.postcard__body p {
-  font-size: 1.1rem;
-}
-.postcard__body h2 {
-  font-size: clamp(1.9rem, 1.4rem + 1.8vw, 2.8rem);
-}
-.postcard__right {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-}
-.postcard__doodle {
-  width: 120px;
-  align-self: center;
-  opacity: 0.9;
-  transform: rotate(-6deg);
-}
-.postcard__stamp {
-  align-self: flex-end;
-  width: 140px;
-  transform: rotate(5deg);
-}
-.postcard__lines {
-  display: grid;
-  gap: 1.4rem;
-  margin-top: auto;
-}
-.postcard__lines span {
-  display: block;
-  border-bottom: 2px solid var(--rule);
-  font-family: var(--font-hand);
-  font-size: 1.4rem;
-  line-height: 1.1;
-  color: var(--ink-soft);
-  padding-bottom: 0.15rem;
-}
-.signature {
-  margin-top: 1.4rem;
-  color: var(--navy);
-}
-.signature svg {
-  width: 170px;
-  height: auto;
-  display: block;
-}
-.signature path {
-  stroke-dasharray: 1;
-  animation: draw 1.6s 0.2s ease-out both;
-}
-.signature small {
-  display: block;
-  font-size: 0.92rem;
-  color: var(--ink-soft);
-  font-weight: 600;
-}
-.postcard .tape {
-  top: -12px;
-  left: 42%;
-  transform: rotate(-4deg);
-}
-
 /* ---------- Notebook service cards ---------- */
 .notebook-grid {
   display: grid;
@@ -2592,21 +2504,10 @@ a.card:hover {
     grid-template-columns: 1fr 1fr;
   }
 }
-@media (min-width: 1000px) {
-  .team {
-    grid-template-columns: repeat(3, 1fr);
-    max-width: none;
-  }
-}
 .team__card {
   display: flex;
   gap: 1.2rem;
   align-items: flex-start;
-}
-@media (min-width: 1000px) {
-  .team__card {
-    flex-direction: column;
-  }
 }
 .team__card h3 {
   margin-top: 0.2rem;
@@ -2619,18 +2520,6 @@ a.card:hover {
 .team__avatar--fox {
   aspect-ratio: 140 / 150;
   height: auto;
-}
-.team__initials {
-  display: grid;
-  place-items: center;
-  border: 2.5px solid var(--navy);
-  border-radius: 50%;
-  background: var(--navy);
-  color: var(--cream);
-  font-family: var(--font-display);
-  font-size: 1.8rem;
-  font-weight: 800;
-  box-shadow: 3px 3px 0 var(--fox);
 }
 
 /* How it works: four steps */
@@ -4947,7 +4836,6 @@ a.card:hover {
   flex: none;
   width: 58px;
   height: 58px;
-  font-size: 1.2rem;
 }
 
 /* 5. Pricing */

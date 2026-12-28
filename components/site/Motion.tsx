@@ -10,7 +10,7 @@ export default function Motion() {
     if (preference.matches || !("IntersectionObserver" in window)) return;
     const candidates = Array.from(
       document.querySelectorAll<HTMLElement>(
-        ".section-head, .before-after, .ticket, .trail-steps, .included, .phases, .postcard",
+        ".section-head, .before-after, .ticket, .trail-steps, .included, .phases",
       ),
     );
     const targets = candidates.filter(

@@ -1,12 +1,12 @@
 import PageShell from "@/components/site/PageShell";
 import FitChecklist from "@/components/site/FitChecklist";
-import { ClosingCta, NoteFromAbe, PageHero, SectionHead } from "@/components/site/sections";
+import { ClosingCta, PageHero, SectionHead } from "@/components/site/sections";
 import { MeetTeam } from "@/components/site/offer";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata(
   "About EchelonFox: the team behind your website tools",
-  "EchelonFox is the team behind your website’s sales tools, with direct access to founder Abe Quinn. We set up and manage lead capture, AI chat and follow-up on the websites small businesses already have.",
+  "EchelonFox is the team behind your website’s sales tools. We set up and manage lead capture, AI chat and follow-up on the websites small businesses already have.",
   "/about",
 );
 
@@ -15,14 +15,12 @@ export default function About() {
     <PageShell>
       <PageHero
         title="Real people. ((Useful)) tools."
-        intro="We set up and manage the tools that help small businesses win more customers from the website they already have. You get a team that handles the work, and a founder you can talk to."
+        intro="We set up and manage the tools that help small businesses win more customers from the website they already have. You run your business."
         eyebrow="About"
         trail={[["About"]]}
       />
 
       <MeetTeam />
-
-      <NoteFromAbe />
 
       <section className="section" id="fit" aria-labelledby="fit-title">
         <div className="container">

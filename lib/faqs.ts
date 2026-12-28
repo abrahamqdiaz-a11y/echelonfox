@@ -19,7 +19,7 @@ export const homeFaqs: Faq[] = [
   },
   {
     q: "Who will I actually work with?",
-    a: "A small team of specialists for things like design, ads and development, led by our founder, Abe Quinn. You get one place to send questions and a named person who answers them.",
+    a: "A small team of specialists for things like design, ads and development. You get one place to send questions and a named person who answers them.",
   },
   {
     q: "How quickly will we see results?",

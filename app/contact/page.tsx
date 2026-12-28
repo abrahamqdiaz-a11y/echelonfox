@@ -7,7 +7,7 @@ import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata(
   "Book a call with EchelonFox",
-  "Book a free 20-minute call with EchelonFox founder Abe Quinn, or send a note about your business. We reply within one business day.",
+  "Book a free 20-minute call with EchelonFox, or send a note about your business. We reply within one business day.",
   "/contact",
 );
 
@@ -16,7 +16,7 @@ export default function Contact() {
     <PageShell>
       <PageHero
         title="Pull up ((a log))"
-        intro="Book a 20-minute call with our founder, Abe Quinn, or send a note and we’ll reply within one business day. No slides, no hard sell."
+        intro="Book a 20-minute call with us, or send a note and we’ll reply within one business day. No slides, no hard sell."
         eyebrow="Book a call"
         trail={[["Contact"]]}
       >

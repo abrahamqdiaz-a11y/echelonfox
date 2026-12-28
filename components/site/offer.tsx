@@ -128,12 +128,12 @@ export function ServiceStack() {
   );
 }
 
-/* ---------- 4. The team, and a direct line to the founder ---------- */
+/* ---------- 4. The team ---------- */
 export function MeetTeam() {
   return (
     <section className="section section--paper" aria-labelledby="team-title">
       <div className="container">
-        <SectionHead eyebrow="How we work" title="A team on it. A ((founder)) you can reach." id="team-title" center />
+        <SectionHead eyebrow="How we work" title="A team on it, ((day and night))" id="team-title" center />
         <ul className="team clean-list">
           <li className="team__card card card--pastel" data-pastel="mint">
             <ServiceIcon name="handshake" className="team__avatar" />
@@ -147,15 +147,6 @@ export function MeetTeam() {
             <div>
               <h3>Foxy, our AI assistant</h3>
               <p>Works the night shift. Answers your site, catches every lead and never forgets a follow-up.</p>
-            </div>
-          </li>
-          <li className="team__card card card--pastel" data-pastel="sky">
-            <span className="team__avatar team__initials" aria-hidden="true">
-              AQ
-            </span>
-            <div>
-              <h3>{SITE.founder}, founder</h3>
-              <p>Sets the standard and answers for the results. Clients can reach the founder directly, not just a help desk.</p>
             </div>
           </li>
         </ul>

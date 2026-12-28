@@ -13,7 +13,8 @@ export const SITE = {
   email: "abe.quinn@echelonfox.com",
   bookingUrl: "https://cal.com/abe-quinn/growth-meeting",
   linkedin: "https://www.linkedin.com/company/echelonfox/",
-  founder: "Abe Quinn",
+  /** Byline on Resources articles only. The rest of the site speaks as the company. */
+  articleAuthor: "Abe Quinn",
 } as const;
 
 /** The custom growth work price (shown on /custom). The Trail Pass prices live in lib/offer.ts. */
