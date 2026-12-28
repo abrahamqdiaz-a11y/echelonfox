@@ -139,9 +139,9 @@ export function ManagedImplementation() {
             AQ
           </span>
           <p>
-            You’ll work directly with {SITE.founder.split(" ")[0]}, from setup to ongoing support.{" "}
+            Our team runs it. Our founder, {SITE.founder}, is always within reach.{" "}
             <Link className="text-link" href="/about">
-              Meet the team <Arrow />
+              Meet EchelonFox <Arrow />
             </Link>
           </p>
         </div>

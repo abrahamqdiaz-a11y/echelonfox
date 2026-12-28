@@ -16,7 +16,7 @@ export default function HowItWorks() {
     <PageShell>
       <PageHero
         title="From visitor to ((booked))"
-        intro="Foxy works the night shift: answering your site, catching leads and following up until people book. Abe sends you a Field Report every Monday. Here is the whole journey, step by step."
+        intro="Foxy works the night shift: answering your site, catching leads and following up until people book. Our team sends you a Field Report every Monday. Here is the whole journey, step by step."
         eyebrow="How it works"
         trail={[["How it works"]]}
         aside="Grab a coffee. It takes about a minute."

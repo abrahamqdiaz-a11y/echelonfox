@@ -2592,10 +2592,21 @@ a.card:hover {
     grid-template-columns: 1fr 1fr;
   }
 }
+@media (min-width: 1000px) {
+  .team {
+    grid-template-columns: repeat(3, 1fr);
+    max-width: none;
+  }
+}
 .team__card {
   display: flex;
   gap: 1.2rem;
   align-items: flex-start;
+}
+@media (min-width: 1000px) {
+  .team__card {
+    flex-direction: column;
+  }
 }
 .team__card h3 {
   margin-top: 0.2rem;

@@ -8,7 +8,7 @@ import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata(
   "Trail Pass pricing: Starter $300, Plus $500, Pro $1,000 a month",
-  "Three Trail Passes and two add-ons. $500 setup, half to start and half at go-live. Your monthly fee starts when it’s live. Cancel any month with one email.",
+  "Three Trail Passes and two add-ons. One-time setup fee. Your monthly fee starts when it’s live. Cancel any month with one email.",
   "/pricing",
 );
 
@@ -93,7 +93,7 @@ export default function Pricing() {
                   ))}
                 </tr>
                 <tr>
-                  <th scope="row">Monday Field Report, support from Abe, regular improvements</th>
+                  <th scope="row">Monday Field Report, real-person support, regular improvements</th>
                   {passes.map((p) => (
                     <td key={p.id}>
                       <Tick className="pass-compare__yes" />

@@ -193,12 +193,12 @@ export function NoteFromAbe() {
               quote went out and nobody followed up.
             </p>
             <p>
-              So here’s the deal. My AI and I run it for you. Foxy works the night shift. I set it up, write your
-              messages, check the conversations and answer for the results. And if it isn’t working for you, you can
-              leave any month.
+              So we built a company that handles it for you. Our team sets it up, writes your messages and checks the
+              conversations. Foxy, our AI assistant, works the night shift. I answer for the results, and if something
+              isn’t right, you can come straight to me.
             </p>
             <p>
-              Curious where your customers go? Ask for the free audit. Foxy loves a mystery, and I’ll send you what we
+              Curious where your customers go? Ask for the free audit. Foxy loves a mystery, and we’ll send you what we
               find.
             </p>
             <div className="signature">

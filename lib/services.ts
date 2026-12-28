@@ -12,7 +12,7 @@ export const services: Service[] = [
     title: "A marketing plan you’ll ((actually use))",
     intro:
       "We work out where your next customers are likely to come from, then turn that into a short plan with clear priorities for each month.",
-    aside: "Abe’s rule: if the plan won’t fit on one page, it’s two plans.",
+    aside: "House rule: if the plan won’t fit on one page, it’s two plans.",
     problem: {
       heading: "Busy isn’t the same as going somewhere",
       body: [
@@ -94,7 +94,7 @@ export const services: Service[] = [
     title: "More good meetings, ((less chasing))",
     intro:
       "We find the right people, reach out by email and LinkedIn, handle the follow-up, and pass you conversations worth having.",
-    aside: "I’d rather book five good calls than fifty awkward ones.",
+    aside: "We’d rather book five good calls than fifty awkward ones.",
     problem: {
       heading: "Outreach is a job, and nobody has the time",
       body: [
@@ -180,7 +180,7 @@ export const services: Service[] = [
     title: "Emails people ((actually open))",
     intro:
       "We plan, write and send the emails that turn sign-ups into customers and customers into regulars, with automation doing the repetitive bits.",
-    aside: "If I wouldn’t read it on my phone, it doesn’t get sent.",
+    aside: "If we wouldn’t read it on our phones, it doesn’t get sent.",
     problem: {
       heading: "Your list is quietly going cold",
       body: [
@@ -422,7 +422,7 @@ export const services: Service[] = [
     title: "Campaigns people ((stop for))",
     intro:
       "We come up with campaign ideas and make the designs, graphics and short videos that carry them across ads, social and email.",
-    aside: "If it looks like everyone else’s ad, I bin it and start again.",
+    aside: "If it looks like everyone else’s ad, we bin it and start again.",
     problem: {
       heading: "Your ads look like a template, because they are",
       body: [
@@ -743,7 +743,7 @@ export const services: Service[] = [
     title: "Ad spend with ((a purpose))",
     intro:
       "We plan, set up and manage paid campaigns across Google, Reddit and ChatGPT, starting small and growing what works.",
-    aside: "Abe’s rule: if it can’t be measured, it gets a second look.",
+    aside: "House rule: if it can’t be measured, it gets a second look.",
     problem: {
       heading: "Ads are easy to start and easy to waste",
       body: [
@@ -825,7 +825,7 @@ export const services: Service[] = [
     title: "Easier to find on ((search))",
     intro:
       "We fix what’s holding your site back, write pages that answer what people search for, and build your reputation online, one steady step at a time.",
-    aside: "SEO is a slow trail. I keep walking it anyway.",
+    aside: "SEO is a slow trail. We keep walking it anyway.",
     problem: {
       heading: "People are searching. They’re finding someone else.",
       body: [
@@ -988,7 +988,7 @@ export const adChannels: Service[] = [
     title: "Google Ads without ((the waste))",
     intro:
       "We build and manage Google Ads campaigns that reach people searching for what you do, and we keep a close watch on where the money goes.",
-    aside: "I read the search terms report so you don’t have to.",
+    aside: "We read the search terms report so you don’t have to.",
     parent: "paid-ads",
     problem: {
       heading: "Google will spend your budget whether it works or not",
@@ -1067,7 +1067,7 @@ export const adChannels: Service[] = [
     title: "Reddit ads that ((fit in))",
     intro:
       "We run Reddit campaigns that reach people through the communities and interests they care about, with ads that read like a useful post, not a billboard.",
-    aside: "I read the comments first. They tell you everything.",
+    aside: "We read the comments first. They tell you everything.",
     parent: "paid-ads",
     problem: {
       heading: "Reddit users can spot a lazy ad from a mile off",

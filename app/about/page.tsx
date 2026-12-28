@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata(
   "About EchelonFox: the team behind your website tools",
-  "EchelonFox is run by founder Abe Quinn. We set up and manage lead capture, AI chat and follow-up on the websites small businesses already have.",
+  "EchelonFox is the team behind your website’s sales tools, with direct access to founder Abe Quinn. We set up and manage lead capture, AI chat and follow-up on the websites small businesses already have.",
   "/about",
 );
 
@@ -15,7 +15,7 @@ export default function About() {
     <PageShell>
       <PageHero
         title="Real people. ((Useful)) tools."
-        intro="EchelonFox is run by Abe Quinn. We set up and manage the tools that help small businesses win more customers from the website they already have."
+        intro="We set up and manage the tools that help small businesses win more customers from the website they already have. You get a team that handles the work, and a founder you can talk to."
         eyebrow="About"
         trail={[["About"]]}
       />

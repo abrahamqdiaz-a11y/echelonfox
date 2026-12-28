@@ -34,7 +34,7 @@ const notYet = [
 const faqs: Faq[] = [
   { q: "What does ‘fractional’ mean?", a: "Part-time, ongoing and senior. A fractional CMO works with several businesses at once, giving each a slice of their week rather than a full-time seat." },
   { q: "How is that different from a consultant?", a: "A consultant typically advises and leaves. A fractional CMO stays, owns the plan and is accountable for the results alongside your team." },
-  { q: "Do I still need people to do the work?", a: "Usually, yes. Most fractional CMOs lead rather than do. That’s the gap EchelonFox fills: Abe leads the strategy and our team does the work, under one flat fee." },
+  { q: "Do I still need people to do the work?", a: "Usually, yes. Most fractional CMOs lead rather than do. That’s the gap EchelonFox fills: our founder, Abe Quinn, leads the strategy and our team does the work, under one flat fee." },
   { q: "How long should I keep one?", a: "As long as they’re useful. Some businesses use one for a year to build the engine, then hire full-time. Others keep the arrangement for good." },
 ];
 
@@ -115,8 +115,8 @@ export default function FractionalCmoGuide() {
           </ul>
           <h2>Where EchelonFox fits</h2>
           <p>
-            We sit between a fractional CMO and an agency. Abe leads the strategy like a fractional CMO would, and our
-            team does the work across all twelve services. One plan, one fee, month to month. See{" "}
+            We sit between a fractional CMO and an agency. Our founder, Abe Quinn, leads the strategy like a fractional CMO would, and
+            our team does the work across all twelve services. One plan, one fee, month to month. See{" "}
             <Link href="/fractional-cmo/cost">what that costs compared with the alternatives</Link>, or{" "}
             <Link href="/fractional-cmo/first-90-days">what the first 90 days look like</Link>.
           </p>

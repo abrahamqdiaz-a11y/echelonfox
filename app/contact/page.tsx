@@ -7,7 +7,7 @@ import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata(
   "Book a call with EchelonFox",
-  "Book a free 20-minute call with Abe at EchelonFox, or send a note about your business. We reply within one business day.",
+  "Book a free 20-minute call with EchelonFox founder Abe Quinn, or send a note about your business. We reply within one business day.",
   "/contact",
 );
 
@@ -16,7 +16,7 @@ export default function Contact() {
     <PageShell>
       <PageHero
         title="Pull up ((a log))"
-        intro="Book a 20-minute call with Abe, or send a note and we’ll reply within one business day. No slides, no hard sell."
+        intro="Book a 20-minute call with our founder, Abe Quinn, or send a note and we’ll reply within one business day. No slides, no hard sell."
         eyebrow="Book a call"
         trail={[["Contact"]]}
       >
@@ -36,7 +36,7 @@ export default function Contact() {
             <ol className="included" data-pastel="mint" style={{ gridTemplateColumns: "1fr" }}>
               <li>
                 <h3>A person reads your note</h3>
-                <p>Abe, usually. Within one business day.</p>
+                <p>A real one, on our team. Within one business day.</p>
               </li>
               <li>
                 <h3>A short call</h3>

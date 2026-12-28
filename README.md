@@ -1,6 +1,6 @@
 # EchelonFox
 
-Marketing website for EchelonFox, run by Abe Quinn. It sells one packaged service, the monthly Trail Pass: seven services that turn a small business's website into its best salesperson, run by Abe and his AI assistant, Foxy. Passes: Starter $300, Plus $500, Pro $1,000 a month, plus two add-ons. The older custom growth offer (twelve services) lives at /custom. Built with Next.js 16, React and TypeScript.
+Marketing website for EchelonFox, founded by Abe Quinn. It sells one packaged service, the monthly Trail Pass: seven services that turn a small business's website into its best salesperson, run by the EchelonFox team and its AI assistant, Foxy. Passes: Starter $300, Plus $500, Pro $1,000 a month, plus two add-ons. The older custom growth offer (twelve services) lives at /custom. Built with Next.js 16, React and TypeScript.
 
 The look is "field notes from a fox": deep navy, fox orange, warm cream and moss green, with soft pastels for the notebook pages. Headlines use Bricolage Grotesque, body text uses Figtree and side comments use Caveat. All three are bundled at build time by `next/font/google`, so no font requests reach Google from a visitor's browser. Every illustration is hand-built SVG in `components/site/art.tsx`.
 
@@ -56,6 +56,8 @@ The checks inspect every sitemap page in the production build (one H1, unique ti
 
 ## Content rules
 
+- Speak as a company ("we", "our team"). Abe Quinn appears as the founder clients can reach, not as the person doing every task. First person is only for the signed founder note and bylined articles.
+- Don’t publish the setup fee amount. Say "one-time setup fee".
 - Use British spelling and plain English.
 - All wording, images and code are original. Don’t copy from other agencies’ sites.
 - Don’t publish client names, quotes or performance figures without evidence and written permission.

@@ -51,7 +51,7 @@ export default function Audit() {
                 </li>
               ))}
             </ul>
-            <p className="muted">Abe sends your audit within 2 business days. You decide what happens next.</p>
+            <p className="muted">We send your audit within 2 business days. You decide what happens next.</p>
             <div style={{ marginTop: "2rem" }}>
               <CaseFile />
             </div>
