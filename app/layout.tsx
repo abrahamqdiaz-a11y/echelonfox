@@ -91,7 +91,6 @@ const organizationSchema = {
   description: SITE.description,
   email: SITE.email,
   sameAs: [SITE.linkedin],
-  founder: { "@type": "Person", name: SITE.founder },
   areaServed: { "@type": "Country", name: "United States" },
   knowsLanguage: ["en", "es"],
 };

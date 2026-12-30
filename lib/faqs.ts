@@ -11,7 +11,7 @@ export const homeFaqs: Faq[] = [
   },
   {
     q: "Do you use AI?",
-    a: "Yes, every day. It speeds up research, drafting and building, which is how we keep the price flat. It does not replace judgment. Abe or a named specialist decides what to do and checks the work before it reaches your customers.",
+    a: "Yes, every day. It speeds up research, drafting and building, which is how we keep the price flat. It does not replace judgment. A named person on our team decides what to do and checks the work before it reaches your customers.",
   },
   {
     q: "Is there a contract or a minimum term?",
@@ -19,7 +19,7 @@ export const homeFaqs: Faq[] = [
   },
   {
     q: "Who will I actually work with?",
-    a: "Abe leads every account, with a small team of specialists for things like design, ads and development. You get one place to send questions and a named person who answers them.",
+    a: "A small team of specialists for things like design, ads and development. You get one place to send questions and a named person who answers them.",
   },
   {
     q: "How quickly will we see results?",

@@ -152,10 +152,17 @@ for path in paths:
     for word in banned:
         check(word.lower() not in text.lower(), f'{path}: banned phrase "{word}"')
 
-# Prices: the three plans, the add-on, setup and the custom price, nothing invented.
+# Prices: the three plans, the add-ons and the custom price, nothing invented.
 home, pricing = ' '.join(pages['/'].text), ' '.join(pages['/pricing'].text)
 for price in ['$300', '$500', '$1,000', '$150', '$200']:
     check(price in home and price in pricing, f'{price} missing from home or pricing')
+for path, page in pages.items():
+    t = ' '.join(page.text) + ' ' + page.meta.get('description', '')
+    check(not re.search(r'\$500[^.$]{0,20}set-?up|set-?up[^.$]{0,20}\$500', t, re.I), f'{path}: the setup fee amount should not be published')
+    if not path.startswith('/resources/'):
+        check(not re.search(r'\bAbe\b|\bour founder|\ba founder you', t), f'{path}: speak as a company, no founder mentions')
+for path in ['/', '/pricing']:
+    check('One-time setup fee' in ' '.join(pages[path].text), f'{path}: one-time setup fee missing')
 check('$3,200' in ' '.join(pages['/custom'].text), 'custom price missing from /custom')
 allowed = {'300', '500', '1,000', '150', '200', '3,200'}
 # The demo's example cleaning business quotes its own (example) prices.

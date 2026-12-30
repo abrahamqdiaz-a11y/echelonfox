@@ -79,7 +79,7 @@ export default function ContactForm({
           Thanks, your note has landed.
         </p>
         <p style={{ margin: "0 0 1.5rem" }}>
-          Abe will reply within one business day. If you&apos;d rather pick a
+          We&apos;ll reply within one business day. If you&apos;d rather pick a
           time now, the calendar is open.
         </p>
         <a

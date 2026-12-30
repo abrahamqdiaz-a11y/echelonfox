@@ -17,7 +17,7 @@ import { SITE } from "@/lib/site";
 import Arrow from "./Arrow";
 import ExampleScreen from "./ExampleScreen";
 import { SectionHead } from "./sections";
-import { Barcode, FoxDetective, FoxHead, StepIcon, Tick } from "./art";
+import { Barcode, FoxDetective, FoxHead, ServiceIcon, StepIcon, Tick } from "./art";
 
 /**
  * Placeholder for content that still needs a fact from Abe. It shows on local
@@ -128,27 +128,25 @@ export function ServiceStack() {
   );
 }
 
-/* ---------- 4. My AI and I ---------- */
+/* ---------- 4. The team ---------- */
 export function MeetTeam() {
   return (
     <section className="section section--paper" aria-labelledby="team-title">
       <div className="container">
-        <SectionHead eyebrow="Meet the team" title="My AI ((and I))" id="team-title" center />
+        <SectionHead eyebrow="How we work" title="A team on it, ((day and night))" id="team-title" center />
         <ul className="team clean-list">
+          <li className="team__card card card--pastel" data-pastel="mint">
+            <ServiceIcon name="handshake" className="team__avatar" />
+            <div>
+              <h3>Our team</h3>
+              <p>Sets everything up, writes your messages, reviews conversations and keeps improving what works.</p>
+            </div>
+          </li>
           <li className="team__card card card--pastel" data-pastel="peach">
             <FoxDetective className="team__avatar team__avatar--fox" />
             <div>
-              <h3>Foxy, the AI</h3>
+              <h3>Foxy, our AI assistant</h3>
               <p>Works the night shift. Answers your site, catches every lead and never forgets a follow-up.</p>
-            </div>
-          </li>
-          <li className="team__card card card--pastel" data-pastel="sky">
-            <span className="team__avatar team__initials" aria-hidden="true">
-              AQ
-            </span>
-            <div>
-              <h3>Abe, the human</h3>
-              <p>Sets it up, writes your messages, checks the conversations and is accountable for results.</p>
             </div>
           </li>
         </ul>

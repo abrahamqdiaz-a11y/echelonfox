@@ -87,7 +87,7 @@ export default function WebsiteCheck({ onClose }: { onClose?: () => void }) {
 
         {mail === "done" ? (
           <p className="form-success" role="status">
-            Sent. Abe will email your full report within 2 business days.
+            Sent. We’ll email your full report within 2 business days.
           </p>
         ) : (
           <form
@@ -112,7 +112,7 @@ export default function WebsiteCheck({ onClose }: { onClose?: () => void }) {
             </div>
             <div className="field">
               <label htmlFor={`${uid}-email`}>
-                Want the full report from Abe? <span className="muted">(optional)</span>
+                Want the full report by email? <span className="muted">(optional)</span>
               </label>
               <input id={`${uid}-email`} name="email" type="email" required autoComplete="email" inputMode="email" placeholder="you@yourbusiness.com" />
             </div>

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Faq, Pastel } from "@/lib/content-types";
 import { services } from "@/lib/services";
-import { BOOK_CALL, PRICE, SITE } from "@/lib/site";
+import { BOOK_CALL, PRICE } from "@/lib/site";
 import Arrow from "./Arrow";
 import {
   Barcode,
@@ -15,9 +15,7 @@ import {
   Plus,
   ScribbleArrow,
   ServiceIcon,
-  SignatureSwash,
   Squiggle,
-  Stamp,
   Stars,
   Tick,
 } from "./art";
@@ -172,50 +170,6 @@ export function ProofStory() {
             Read how it played out <Arrow />
           </Link>
         </p>
-      </div>
-    </section>
-  );
-}
-
-/* ---------- Note from Abe ---------- */
-export function NoteFromAbe() {
-  return (
-    <section className="note-band" aria-labelledby="note-title" id="note">
-      <div className="container">
-        <article className="postcard">
-          <span className="tape" aria-hidden="true" />
-          <div className="postcard__body">
-            <p className="eyebrow">A note from the founder</p>
-            <h2 id="note-title">Hello from the edge of the woods.</h2>
-            <p>
-              I started EchelonFox because I kept meeting good businesses losing customers they had already won. People
-              found the website, liked what they saw, then left. A call came in during a job and went to voicemail. A
-              quote went out and nobody followed up.
-            </p>
-            <p>
-              So here’s the deal. My AI and I run it for you. Foxy works the night shift. I set it up, write your
-              messages, check the conversations and answer for the results. And if it isn’t working for you, you can
-              leave any month.
-            </p>
-            <p>
-              Curious where your customers go? Ask for the free audit. Foxy loves a mystery, and I’ll send you what we
-              find.
-            </p>
-            <div className="signature">
-              <SignatureSwash />
-              <small>{SITE.founder}, founder</small>
-            </div>
-          </div>
-          <div className="postcard__right">
-            <Stamp className="postcard__stamp" />
-            <FoxDetective className="postcard__doodle" />
-            <div className="postcard__lines" aria-hidden="true">
-              <span>To: whoever’s reading this</span>
-              <span>Re: the customers who got away</span>
-              <span>P.S. the fox is real (ish)</span>
-            </div>
-          </div>
-        </article>
       </div>
     </section>
   );

@@ -37,8 +37,8 @@ export default function AuditForm() {
       <div className="form-success audit-success" role="status" aria-live="polite">
         <FoxDetective className="audit-success__fox" />
         <div>
-          <p className="big">Got it. I’m on the case.</p>
-          <p style={{ margin: 0 }}>Abe will send your audit within 2 business days.</p>
+          <p className="big">Got it. We’re on the case.</p>
+          <p style={{ margin: 0 }}>We’ll send your audit within 2 business days.</p>
           <p className="hand" style={{ margin: "0.6rem 0 0" }}>Foxy, EchelonFox’s AI assistant</p>
         </div>
       </div>

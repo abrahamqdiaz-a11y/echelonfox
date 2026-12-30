@@ -58,7 +58,7 @@ export const offerServices: OfferService[] = [
     included: [
       "SEO, meaning work that helps you show up higher on Google",
       "AI search, meaning showing up when people ask ChatGPT and other AI tools",
-      "New articles written for your site, checked by Abe",
+      "New articles written for your site, checked by our team",
       "Google Business Profile updates",
     ],
     faqs: [
@@ -131,7 +131,7 @@ export const offerServices: OfferService[] = [
       "AI chat on your website, in English and Spanish",
       "Booking into your calendar",
       "Phone answering (Plus and Pro passes)",
-      "A weekly review of conversations by Abe",
+      "A weekly review of conversations by our team",
     ],
     faqs: [
       {
@@ -165,7 +165,7 @@ export const offerServices: OfferService[] = [
       "Sends seasonal offers to the customers you already have.",
     ],
     included: [
-      "Follow-up texts and emails, written by Abe in your voice",
+      "Follow-up texts and emails, written by our team in your voice",
       "Review requests after every job",
       "Rebooking reminders",
       "A yearly calendar of seasonal campaigns",
@@ -175,7 +175,7 @@ export const offerServices: OfferService[] = [
         q: "Won’t people get annoyed?",
         a: "Messages stop as soon as someone books or says no, and anyone can opt out with one reply. We keep it friendly and short.",
       },
-      { q: "Who writes the messages?", a: "Abe writes them in your voice. You approve them before anything goes out." },
+      { q: "Who writes the messages?", a: "Our team writes them in your voice. You approve them before anything goes out." },
       {
         q: "Why does texting take a week or two?",
         a: "US phone carriers require businesses to register before sending texts. We handle the paperwork. Approval usually takes from a few days to two weeks.",
@@ -414,16 +414,14 @@ export const addOns = [
   { slug: "hire-faster", name: "Hire faster", price: 150, priceLabel: "$150" },
 ];
 
-/** One-time setup. The same figure appears in `terms` and the pricing FAQs. */
-export const SETUP = { price: 500, priceLabel: "$500" } as const;
-
+/** The setup fee amount is deliberately not published: say "One-time setup fee" only. */
 /** The short terms under the homepage plan cards. Everything else lives on /pricing. */
-export const keyTerms = [`${SETUP.priceLabel} one-time setup`, "Cancel monthly", "Texting and calling billed at cost"];
+export const keyTerms = ["One-time setup fee", "Cancel monthly", "Texting and calling billed at cost"];
 
-export const everyPass = ["The Monday Field Report", "Real-person support from Abe", "Regular improvements"];
+export const everyPass = ["The Monday Field Report", "Real-person support", "Regular improvements"];
 
 export const terms = [
-  `One-time setup: ${SETUP.priceLabel}. Half to start, half when you go live.`,
+  "One-time setup fee.",
   "Your monthly fee starts when it’s live, not before.",
   "You get your go-live date in writing.",
   "No long contract. Cancel any month with one email.",
@@ -490,7 +488,7 @@ export const homepageFaqs: Faq[] = [
   },
   {
     q: "What does it cost to get started?",
-    a: `A ${SETUP.priceLabel} one-time setup, half to start and half when you go live. Plans start at ${passes[0].priceLabel} a month, and your monthly fee only starts once everything is live. Texting and calling are billed at cost.`,
+    a: `A one-time setup fee, then your monthly plan. Plans start at ${passes[0].priceLabel} a month, and your monthly fee only starts once everything is live. Texting and calling are billed at cost.`,
   },
   { q: "Can I cancel at any time?", a: "Yes. There’s no long contract. Cancel any month with one email, and we export your contacts for you." },
 ];
@@ -512,7 +510,7 @@ export const offerFaqs: Faq[] = [
     q: "What’s the texting registration?",
     a: "US phone carriers require businesses to register before sending texts. We handle the paperwork. Approval usually takes from a few days to two weeks.",
   },
-  { q: "When do I start paying monthly?", a: "When it’s live. Before that you only pay the first half of setup." },
+  { q: "When do I start paying monthly?", a: "When it’s live. Before that, the only cost is the one-time setup fee." },
   { q: "Is there a contract?", a: "No long contract. Cancel any month with one email." },
   {
     q: "What if my site doesn’t get many visitors?",
@@ -522,10 +520,10 @@ export const offerFaqs: Faq[] = [
 
 export const pricingFaqs: Faq[] = [
   {
-    q: "What does the $500 setup cover?",
-    a: "We set up your tools, train the AI on your business, write your first messages and handle the texting registration. You pay half to start and half when you go live.",
+    q: "What does the one-time setup fee cover?",
+    a: "We set up your tools, train the AI on your business, write your first messages and handle the texting registration. You pay it once, and we confirm the amount before you start.",
   },
-  { q: "When do I start paying monthly?", a: "When it’s live. Before that you only pay the first half of setup." },
+  { q: "When do I start paying monthly?", a: "When it’s live. Before that, the only cost is the one-time setup fee." },
   {
     q: "What does “texting and calls billed at cost” mean?",
     a: "Phone companies charge a small fee for each text and call minute. We pass that on at exactly what we pay, with no markup.",

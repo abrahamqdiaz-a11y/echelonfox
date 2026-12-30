@@ -44,7 +44,7 @@ export type Service = {
   title: string;
   /** Hero standfirst, 1–2 sentences. */
   intro: string;
-  /** A handwritten side comment, under 14 words, first person from the fox or Abe. */
+  /** A handwritten side comment, under 14 words, in the company voice ("we"), or from the fox. */
   aside: string;
   problem: {
     heading: string;

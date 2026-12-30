@@ -254,55 +254,6 @@ export function Chevron({ className }: SvgProps) {
   );
 }
 
-/* ---------- Postcard bits ---------- */
-
-export function Stamp({ className }: SvgProps) {
-  return (
-    <svg viewBox="0 0 150 160" className={className} aria-hidden="true" focusable="false">
-      <rect x="8" y="8" width="112" height="136" fill="#f7d2d8" />
-      <rect x="8" y="8" width="112" height="136" fill="none" stroke="#fffaf0" strokeWidth="10" strokeDasharray="0 11" strokeLinecap="round" />
-      <rect x="18" y="18" width="92" height="116" fill={NAVY} />
-      <Stars className="" count={0} />
-      <circle cx="88" cy="38" r="9" fill={BUTTER} />
-      <circle cx="30" cy="34" r="1.4" fill="#fff6dc" />
-      <circle cx="50" cy="28" r="1" fill="#fff6dc" />
-      <circle cx="66" cy="44" r="1.2" fill="#fff6dc" />
-      <path d="M18 112 L36 82 L50 104 L64 74 L84 108 L96 92 L110 112 V134 H18 Z" fill="#4f6b3a" />
-      <g transform="translate(44 92) scale(0.62)">
-        <path d="M5 7 L16 17 Q24 15 32 17 L43 7 Q44 22 39 30 Q32 43 24 44 Q16 43 9 30 Q4 22 5 7 Z" fill={FOX} stroke={NAVY} strokeWidth="2" />
-        <path d="M9.5 29 Q17 31 24 37 Q31 31 38.5 29 Q33 41 24 43 Q15 41 9.5 29 Z" fill={CREAM} />
-        <circle cx="17.5" cy="26" r="2" fill={NAVY} />
-        <circle cx="30.5" cy="26" r="2" fill={NAVY} />
-      </g>
-      <text x="64" y="129" textAnchor="middle" fontFamily="Arial, sans-serif" fontWeight="700" fontSize="9" letterSpacing="1.5" fill={CREAM}>FIELD POST</text>
-      {/* postmark */}
-      <g fill="none" stroke={NAVY} strokeWidth="2" opacity="0.55">
-        <circle cx="112" cy="118" r="26" />
-        <circle cx="112" cy="118" r="20" />
-        <path d="M60 60 q10 -6 20 0 t20 0 t20 0 t20 0" />
-        <path d="M60 70 q10 -6 20 0 t20 0 t20 0 t20 0" />
-        <path d="M60 80 q10 -6 20 0 t20 0 t20 0 t20 0" />
-      </g>
-      <text x="112" y="121" textAnchor="middle" fontFamily="Arial, sans-serif" fontWeight="700" fontSize="7" letterSpacing="1" fill={NAVY} opacity="0.65">TRAIL MAIL</text>
-    </svg>
-  );
-}
-
-export function SignatureSwash({ className }: SvgProps) {
-  return (
-    <svg viewBox="0 0 220 90" className={className} aria-hidden="true" focusable="false" fill="none" stroke={NAVY} strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round">
-      {/* A */}
-      <path pathLength={1} d="M10 70 C 22 50, 34 22, 44 10 C 48 30, 52 52, 58 70 M24 46 C 34 44, 44 44, 54 46" />
-      {/* b */}
-      <path pathLength={1} d="M70 12 C 70 32, 68 52, 68 70 C 72 54, 92 50, 94 60 C 96 70, 82 74, 70 68" />
-      {/* e */}
-      <path pathLength={1} d="M108 60 C 120 58, 128 52, 122 46 C 114 42, 104 54, 108 64 C 112 72, 124 70, 132 64" />
-      {/* swash */}
-      <path pathLength={1} d="M14 82 C 70 74, 140 72, 210 60 C 190 70, 170 74, 150 76" stroke={FOX} />
-    </svg>
-  );
-}
-
 /* ---------- Map pin ---------- */
 
 export function MapPin({ className, fill = FOX }: SvgProps & { fill?: string }) {

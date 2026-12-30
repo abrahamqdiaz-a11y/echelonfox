@@ -1,6 +1,6 @@
 # EchelonFox
 
-> EchelonFox turns a small business's website into its best salesperson. Sold as a monthly Trail Pass, it helps people find the business on Google and AI tools, catches every lead from the website, answers customers day and night in English and Spanish, and follows up automatically until they book. The owner gets a Field Report every Monday. Abe Quinn and his AI assistant, Foxy, run it. Passes: Starter $300/month, Plus $500/month, Pro $1,000/month. Add-ons: Sell more online $200/month, Hire faster $150/month. One-time setup $500 (half to start, half at go-live); the monthly fee starts when it's live; no long contract.
+> EchelonFox turns a small business's website into its best salesperson. Sold as a monthly Trail Pass, it helps people find the business on Google and AI tools, catches every lead from the website, answers customers day and night in English and Spanish, and follows up automatically until they book. The owner gets a Field Report every Monday. The EchelonFox team sets it up and manages it, with an AI assistant called Foxy. Passes: Starter $300/month, Plus $500/month, Pro $1,000/month. Add-ons: Sell more online $200/month, Hire faster $150/month. One-time setup fee; the monthly fee starts when it's live; no long contract.
 
 ## The Trail Pass
 

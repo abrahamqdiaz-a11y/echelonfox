@@ -30,7 +30,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
     headline: a.title,
     description: a.excerpt,
     datePublished: a.date,
-    author: { "@type": "Person", name: SITE.founder },
+    author: { "@type": "Person", name: SITE.articleAuthor },
     publisher: { "@type": "Organization", name: SITE.publicName, url: SITE.url },
     mainEntityOfPage: `${SITE.url}/resources/${a.slug}`,
   };
@@ -42,7 +42,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         trail={[["Resources", "/resources"], [CATEGORY_LABELS[a.category]]]}
       >
         <p className="small" style={{ margin: 0, opacity: 0.9 }}>
-          By {SITE.founder} · <time dateTime={a.date}>{fmt(a.date)}</time>
+          By {SITE.articleAuthor} · <time dateTime={a.date}>{fmt(a.date)}</time>
         </p>
       </PageHero>
       <article className="section">

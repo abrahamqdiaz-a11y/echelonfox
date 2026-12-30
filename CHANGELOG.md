@@ -1,3 +1,11 @@
+# Company voice and setup fee (28 December 2026)
+
+- The site now speaks as a company: "we" and "our team" do the work, with no founder mentions. The founder card, the founder note on About and the founder field in structured data are gone. Articles keep their byline.
+- About: "My AI and I" is now "A team on it, day and night".
+- The setup fee amount and its half-and-half split are no longer published. The site says "One-time setup fee". Monthly prices are unchanged.
+
+---
+
 # Homepage and navigation redesign (21 December 2026)
 
 - Homepage cut from 14 sections to 7: hero, three core benefits, a tabbed product showcase, managed implementation, plans, five FAQs and a closing audit call to action. Roughly half the words.

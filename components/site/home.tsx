@@ -1,11 +1,10 @@
 import Link from "next/link";
 import { AUDIT, keyTerms, offerServices, passes, productAreas } from "@/lib/offer";
-import { SITE } from "@/lib/site";
 import Arrow from "./Arrow";
 import ProductTabs from "./ProductTabs";
 import ProductScreen from "./ProductScreens";
 import { AddOnRow } from "./offer";
-import { MapPin, StepIcon, Tick } from "./art";
+import { MapPin, ServiceIcon, StepIcon, Tick } from "./art";
 
 /* ---------- 2. Three core benefits ---------- */
 const benefits: { icon: "search" | "chat" | "calendar"; pastel: string; title: string; body: string }[] = [
@@ -135,13 +134,11 @@ export function ManagedImplementation() {
           </ol>
         </div>
         <div className="managed__human">
-          <span className="team__initials managed__avatar" aria-hidden="true">
-            AQ
-          </span>
+          <ServiceIcon name="handshake" className="managed__avatar" />
           <p>
-            You’ll work directly with {SITE.founder.split(" ")[0]}, from setup to ongoing support.{" "}
+            Real people set it up, run it and answer when you need help.{" "}
             <Link className="text-link" href="/about">
-              Meet the team <Arrow />
+              Meet EchelonFox <Arrow />
             </Link>
           </p>
         </div>
