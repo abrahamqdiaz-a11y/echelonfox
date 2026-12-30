@@ -25,7 +25,7 @@ Production remains hosted on Netlify. Contact and newsletter submissions depend 
 - `components/site/WebsiteCheck.tsx`: the 2-minute website check (front-end scoring; optional email goes to Netlify form `website-check`).
 - `components/site/Floating.tsx`: the website-check pill (bottom right). It steps aside while it would cover text or a control.
 - `components/site/AuditForm.tsx`: the free audit form (Netlify form `audit`).
-- `components/site/ChatWidget.tsx`: empty slot for the future live chat; loads `NEXT_PUBLIC_CHAT_WIDGET_SRC` only when set.
+- `components/site/ChatWidget.tsx`: Foxy's question-and-answer chat (fixed answers, no AI). Edit the questions and answers in `lib/chat.ts`.
 - `lib/services.ts`: the 12 services and 3 ad-channel pages (problem, what’s included, exclusions, FAQs, pastel colour, icon). Pages are generated from this file.
 - `lib/articles.ts`: Resources articles and their categories.
 - `lib/workshops.ts`: the two workshops.
