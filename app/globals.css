@@ -5088,3 +5088,194 @@ a.card:hover {
     margin-left: 0;
   }
 }
+
+/* ---------- Foxy's question-and-answer chat ---------- */
+.foxchat__launcher {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 56px;
+  padding: 0.4rem 1.1rem 0.4rem 0.6rem;
+  border: 2.5px solid var(--navy);
+  border-radius: 999px;
+  background: var(--butter);
+  color: var(--navy);
+  font: inherit;
+  font-weight: 800;
+  font-size: 1rem;
+  box-shadow: 4px 4px 0 var(--navy);
+  cursor: pointer;
+}
+.foxchat__fox {
+  width: 38px;
+  height: 38px;
+  flex: none;
+}
+.foxchat__panel {
+  position: fixed;
+  right: 18px;
+  bottom: 88px;
+  z-index: 160;
+  display: flex;
+  flex-direction: column;
+  width: min(23rem, calc(100vw - 36px));
+  height: min(34rem, calc(100dvh - 110px));
+  overflow: hidden;
+  border: 2.5px solid var(--navy);
+  border-radius: var(--radius);
+  background: var(--paper);
+  box-shadow: 6px 6px 0 var(--navy);
+  font-size: 1rem;
+  line-height: 1.45;
+}
+.foxchat__panel:focus {
+  outline: none;
+}
+.foxchat__head {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.7rem 0.6rem 0.7rem 1rem;
+  background: var(--navy);
+  color: var(--cream);
+}
+.foxchat__head p {
+  flex: 1;
+  margin: 0;
+  line-height: 1.2;
+}
+.foxchat__head p span {
+  display: block;
+  font-size: 0.85rem;
+}
+.foxchat__close {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 1.7rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.foxchat__log {
+  position: relative;
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 1rem;
+}
+.foxchat__msg {
+  width: fit-content;
+  max-width: 88%;
+  margin: 0 0 0.7rem;
+  padding: 0.65rem 0.9rem;
+  border-radius: 16px 16px 16px 4px;
+  background: var(--sky);
+}
+.foxchat__msg--you {
+  margin-left: auto;
+  border-radius: 16px 16px 4px 16px;
+  background: var(--navy);
+  color: var(--cream);
+}
+.foxchat__msg a {
+  display: block;
+  margin-top: 0.4rem;
+  font-weight: 800;
+  text-decoration: underline;
+}
+.foxchat__topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.4rem;
+}
+.foxchat__topics button {
+  min-height: 44px;
+  padding: 0.4rem 0.9rem;
+  border: 2px solid var(--navy);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--navy);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.foxchat__topics button:hover,
+.foxchat__topics .is-other {
+  background: var(--butter);
+}
+.foxchat__form {
+  display: grid;
+  gap: 0.7rem;
+}
+.foxchat__form label {
+  display: grid;
+  gap: 0.2rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+.foxchat__form p {
+  margin: 0;
+}
+.foxchat__form input:not([type="checkbox"]),
+.foxchat__form textarea {
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  border: 2px solid var(--navy);
+  border-radius: var(--radius-sm);
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+}
+.foxchat__form .foxchat__consent {
+  grid-template-columns: auto 1fr;
+  gap: 0.6rem;
+  align-items: start;
+  font-weight: 400;
+}
+.foxchat__consent input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+}
+.foxchat__consent a,
+.foxchat__form p a {
+  text-decoration: underline;
+}
+.foxchat__back {
+  min-height: 44px;
+  border: 0;
+  background: none;
+  color: var(--navy);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+/* The website-check pill moves left, so the two never overlap. */
+.check-pill {
+  right: auto;
+  left: 18px;
+  max-width: calc(100vw - 114px);
+}
+@media (max-width: 760px) {
+  .foxchat__launcher {
+    padding: 0.4rem;
+  }
+  .foxchat__label {
+    display: none;
+  }
+}
+/* Phones: keep the button clear of the cookie notice. */
+@media (max-width: 560px) {
+  body:has(.cookie-notice) .foxchat__launcher {
+    display: none;
+  }
+}
