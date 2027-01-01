@@ -76,6 +76,9 @@ export const metadata: Metadata = {
   },
 };
 
+/** Refresh static pages daily, so the footer's copyright year rolls over without a redeploy. */
+export const revalidate = 86400;
+
 export const viewport: Viewport = {
   themeColor: "#14213d",
   width: "device-width",
